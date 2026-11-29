@@ -1,35 +1,40 @@
-open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (subst; _≡_; _≗_; module ≡-Reasoning) renaming (cong to ≡-cong; cong₂ to ≡-cong₂; refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level; _⊔_) renaming (zero to lzero; suc to lsuc)
+open import Relation.Binary.PropositionalEquality using (subst; inspect; [_]; _≡_; _≗_; module ≡-Reasoning) renaming (cong to ≡-cong; cong₂ to ≡-cong₂; refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary using (tri<; tri≈; tri>; Setoid; Rel; Decidable; IsEquivalence; Reflexive; Symmetric; Transitive; Trans; Irreflexive; Asymmetric; Antisymmetric)
 open import Relation.Nullary using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
+open import Relation.Nullary.Decidable using (Dec; yes; no) renaming (map to map-dec)
 open import Function using (_∘_; Congruent; Bijective)
 open import Data.Empty using (⊥; ⊥-elim; ⊥-elim-irr)
-open import Data.Bool using (Bool; true; false; if_then_else_)
-open import Data.Bool.Properties using (T?)
+open import Data.Bool using (Bool; true; false; not; if_then_else_)
+open import Data.Bool.Properties using (T?; not-involutive)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; _>_; _<_; _≤_; _≥_; _≤?_; _<?_; _≤ᵇ_; _<ᵇ_; _≡ᵇ_; z≤n; s≤s; s≤s⁻¹) renaming (zero to zeroℕ; suc to sucℕ; pred to predℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _*_ to _*ℕ_; _/_ to _/ℕ_; _%_ to _%ℕ_; _^_ to _^ℕ_; _⊓_ to _⊓ℕ_; _⊔_ to _⊔ℕ_)
-open import Data.Nat.Properties using (≤-refl; ≤-reflexive; ≤-trans; ≤-antisym; m≤n⇒m≤n+o; m≤o∸n⇒m+n≤o; <⇒≤; ≤⇒≤ᵇ; ≤ᵇ⇒≤; ≡⇒≡ᵇ; +-suc; ∸-mono; ∸-+-assoc; +-∸-assoc; m+n∸m≡n; m+n∸n≡m; n∸n≡0; m∸n≤m; ≰⇒>; ∸-monoˡ-≤; m≤m⊔n; m≤n⊔m; <-irrefl; <-cmp; +-mono-≤; *-mono-≤; n<1⇒n≡0; module ≤-Reasoning) renaming (+-comm to +ℕ-comm)
+open import Data.Nat using (ℕ; _>_; _<_; _≤_; _≥_; _≤?_; _<?_; _≤ᵇ_; _<ᵇ_; _≡ᵇ_; z≤n; s≤s; s≤s⁻¹) renaming (zero to zeroℕ; suc to sucℕ; pred to predℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _*_ to _*ℕ_; _/_ to _/ℕ_; _%_ to _%ℕ_; _^_ to _^ℕ_; _⊓_ to _⊓ℕ_; _⊔_ to _⊔ℕ_; _≟_ to _≟ℕ_; NonZero to NonZeroℕ; >-nonZero to >-nonZeroℕ)
+open import Data.Nat.Properties using (≤-refl; ≤-reflexive; ≤-trans; m≤n⇒m≤n+o; m≤o∸n⇒m+n≤o; ≮⇒≥; <⇒≤; ≤⇒≤ᵇ; ≤ᵇ⇒≤; ≡⇒≡ᵇ; +-suc; ∸-mono; ∸-+-assoc; +-∸-assoc; m+n∸m≡n; m+n∸n≡m; n∸n≡0; m∸n≤m; ≰⇒>; ∸-monoˡ-≤; m≤m⊔n; m≤n⊔m; <-irrefl; <-cmp; +-mono-≤; *-mono-≤; n<1⇒n≡0; module ≤-Reasoning) renaming (+-comm to +ℕ-comm)
 open import Data.Nat.DivMod using (%-congˡ; m%n<n; m<n*o⇒m/o<n; m≡m%n+[m/n]*n; [m+kn]%n≡m%n; m<n⇒m%n≡m; m<n⇒m/n≡0)
 open import Relation.Binary.Reasoning.Syntax using (module ≤-syntax; module end-syntax)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; SetoidFunction; _which-is-cong_; discrete-setoid; from-discrete-cong)
-open import Plasmaduck.Function.Properties using (Congruent₂; Associative; Commutative; LeftIdentity; RightIdentity; Identity; _DistributesOverˡ_; _DistributesOverʳ_; _DistributesOver_)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; SetoidFunction; _which-is-cong_; discrete-setoid; from-discrete-cong; property-subset-setoid)
+open import Plasmaduck.Function.Properties using (ExplicitlyCongruent; Congruent₂; Associative; Commutative; LeftIdentity; RightIdentity; Identity; _DistributesOverˡ_; _DistributesOverʳ_; _DistributesOver_)
 open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective)
-open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty)
+open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty; CongruentProperty')
 open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃)
+open import Plasmaduck.Relation.Binary using (_⇒'_)
 open import Plasmaduck.Data.Empty using (⊥-recompute)
-open import Plasmaduck.Data.Squash using (Squash; squash; squash-≡)
+open import Plasmaduck.Data.Squash using (Squash; squash; squash-≡; squash-function; squash-elim)
 open import Plasmaduck.Data.Bool using (if-force-true; if-force-false)
-open import Plasmaduck.Data.Nat using (≤-recompute; ≥-⊔-semilattice; ≤-cmp; <-≤-trans; ≤-<-trans; n≤sn; n≤spn; ≤-+-split; <-+-split; <-+-split₃; [m+kn]/n≡k+m/n; m∸n+n≡m; m∸n≤o⇒m≤o+n; ∸-suc; m∸[m∸n]≡n; [n∸m]∸[o∸m]=n∸o; m+[n∸m]≡n; m<n⇒n∸m-nonZero; m∸n+n≡m⊔n; ⊔≥₁; ≤⇒<≡)
+open import Plasmaduck.Data.Nat using (≤-recompute; ≥-⊔-semilattice; ≤-cmp; ≤-antisym; <-≤-trans; ≤-<-trans; n≤sn; n≤spn; m<n⇒m≤pn; ≤-+-split; <-+-split; <-+-split₃; [m+kn]/n≡k+m/n; m∸n+n≡m; m∸n≤o⇒m≤o+n; ∸-suc; m∸[m∸n]≡n; [n∸m]∸[o∸m]=n∸o; m+[n∸m]≡n; m<n⇒n∸m-nonZero; m∸n+n≡m⊔n; ⊔≥₁; ≤⇒<≡; n<sn; n=spn)
 open import Plasmaduck.Data.FakeFin using (FakeFin)
 open import Plasmaduck.Fold.Nat.Merge using (merge; merge-pop-first; merge-carrying-lemma; merge-merge; module MergeSubstitute; module MergeOnSetoid; module Reindex)
 open import Plasmaduck.Fold.Nat.InfiniteReindexing using (_≺_; all-index-vectors; InfiniteVector; IsNonZero; HasOneTail; LesserInfiniteVector; LesserInfiniteVectorSetoid; module FiniteVectorBijections; module Cube)
+open import Plasmaduck.Property.Defs using (any-type; all-type)
 open import Plasmaduck.Counting.Permutation.Defs using (swp)
+open import Plasmaduck.Counting.Counting using (any; all; IsFinite; module Range; FakeFin-finite)
+open import Plasmaduck.Counting.GeneralizedMinimum using (IsMinimum; NoValueBelow)
 open import Plasmaduck.Algebra.Ring.Defs using (Ring; RawRing; IsRing; IsCommutativeRing; CommutativeRing; opposite-ring)
 open import Plasmaduck.Algebra.Group.Defs using (Group)
-open import Plasmaduck.Util.Case using (case_of_)
+open import Plasmaduck.Util.Case using (case_of_; inspect-case_of_)
+open import Plasmaduck.Util.Negation using (¬¬-lift; dec⇒¬¬-flatten; dec-¬-lift)
 
 open import Plasmaduck.Algebra.Ring.FormalPolynomialRing using (module RawFormalPolynomial; module FormalPolynomial; module CommutativeFormalPolynomial)
 
@@ -41,8 +46,9 @@ variable
     c ℓ : Level
 
 module Polynomial (ring : Ring c ℓ) where
-    open Ring ring using (IsZero; NonZero; NonZero-cong; Carrier; S) renaming (
-        zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_;
+    rawRing = Ring.rawRing ring
+    open Ring ring using (IsZero; NonZero; NonZero-cong; Carrier; S; HasSidedInverse) renaming (
+        zero to zeroR; one to oneR; _≈_ to _≈R_; _≉_ to _≉R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_; _∣_ to _∣R_; divides to dividesR;
         +-op to +R-op;
         +-cong to +R-cong;
         +-assoc to +R-assoc;
@@ -62,7 +68,14 @@ module Polynomial (ring : Ring c ℓ) where
         *-+-distributive to *R-+R-distributive
         )
     open IsEquivalence (S .Setoid.isEquivalence)
-    open RawFormalPolynomial (ring .Ring.rawRing) using (FormalPolynomial; FormalPolynomialSetoid) renaming (_≈_ to _≈'_; _+_ to _+'_; -_ to -'_; _∸_ to _∸'_; _*_ to _*'_; _*-alt_ to _*'-alt_; _*x^_ to _*x^'_; zero to zero'; one to one'; +-cong to +'-cong; ∸-cong to ∸'-cong; negate-cong to negate'-cong; *-cong to *'-cong; constant-polynomial to constant-polynomial')
+    open RawFormalPolynomial rawRing using () renaming (
+        _≈_ to _≈'_; ≈-refl to ≈'-refl; ≈-sym to ≈'-sym; ≈-trans to ≈'-trans;
+        _+_ to _+'_; -_ to -'_; _∸_ to _∸'_; _*_ to _*'_; _*-alt_ to _*'-alt_; _⋆_ to _⋆'_; _⋆-alt_ to _⋆'-alt_; _*x^_ to _*x^'_;
+        zero to zero'; one to one';
+        +-cong to +'-cong; ∸-cong to ∸'-cong; negate-cong to negate'-cong; *-cong to *'-cong;
+        constant-polynomial to constant-polynomial'; linear-polynomial to linear-polynomial';
+        evalFrom to evalFrom'
+        )
     open FormalPolynomial ring using () renaming (
         *-flip to *'-flip;
         *-identity to *-identity';
@@ -72,69 +85,15 @@ module Polynomial (ring : Ring c ℓ) where
     open MergeSubstitute S using (merge-local-substitute-generate; merge-substitute-generate; merge-substitute; merge-substitute-start; merge-substitute-op)
     open MergeOnSetoid S using (merge-pop-last; merge-distribute-theorem; merge-zipper-lemma)
 
-    {-
-        This one is clunkier to use conceptually,
-        but is capable of expressing that
-        a zero polynomial has lower degree
-        than a constant polynomial.
-    -}
-    HasDegree< : FormalPolynomial → ℕ → Set ℓ
-    HasDegree< p n = ∀ {m} → .(n ≤ m) → IsZero (p m)
+    open import Plasmaduck.Data.PointedSequence.Formal S zeroR hiding (_≈_; ≈-refl; ≈-sym; ≈-trans; ≈-isEquivalence; zero) renaming (FormalSequence to FormalPolynomial; FormalSequenceSetoid to FormalPolynomialSetoid)
+    open import Plasmaduck.Data.PointedSequence.Terminating S zeroR public using (_≈_; ≈-refl; ≈-sym; ≈-trans; ≈-eq; zero) renaming (TerminatingSequence to Polynomial; StrictSequence to StrictPolynomial; TerminatingSequenceSetoid to PolynomialSetoid)
 
-    HasDegree≤ : FormalPolynomial → ℕ → Set ℓ
-    HasDegree≤ p n = HasDegree< p (sucℕ n)
+    one : Polynomial
+    one = one' , sucℕ zeroℕ , λ { {sucℕ _} _ → refl }
 
-    -- not tight
-    HasDegree<⇒HasDegree≤ : ∀ p m → HasDegree< p m → HasDegree≤ p (predℕ m)
-    HasDegree<⇒HasDegree≤ p m p[≥m]=0 {i} i>pm = p[≥m]=0 {i} (≤-trans (n≤spn m) i>pm)
-
-    HasDegree : FormalPolynomial → ℕ → Set ℓ
-    HasDegree p n = NonZero (p n) × HasDegree≤ p n
-
-    IsBoundedDegree : FormalPolynomial → Set ℓ
-    IsBoundedDegree p = Σ ℕ (HasDegree< p)
-
-    HasDegree<-cong : ∀ n → CongruentProperty FormalPolynomialSetoid (λ p → HasDegree< p n)
-    HasDegree<-cong n {p} {q} p≈q p[≥n]=zero {m} n≤m = trans (sym (p≈q m)) (p[≥n]=zero n≤m)
-
-    HasDegree-cong : ∀ n → CongruentProperty FormalPolynomialSetoid (λ p → HasDegree p n)
-    HasDegree-cong n {p} {q} p≈q (p[n]-nonZero , p[>n]=zero) = NonZero-cong (p≈q n) p[n]-nonZero , λ {i} n<i → trans (sym (p≈q i)) (p[>n]=zero n<i)
-
-    IsBoundedDegree-cong : CongruentProperty FormalPolynomialSetoid IsBoundedDegree
-    IsBoundedDegree-cong {p} {q} p≈q (p-bound , p-high-zero) = p-bound , λ {i} pb≤i → trans (sym (p≈q i)) (p-high-zero pb≤i)
-
-    Polynomial : Set (c ⊔ ℓ)
-    Polynomial = Σ FormalPolynomial IsBoundedDegree
-
-    get : (p : Polynomial) → ℕ → Carrier
-    get p = p .proj₁
-
-    infix 4 _≈_
     infixl 5 _+_ _∸_
     infixl 6 _*_ _*-alt_
     infix 7 -_
-
-    _≈_ : Rel Polynomial ℓ
-    (p , _) ≈ (q , _) = p ≈' q
-
-    ≈-refl : Reflexive _≈_
-    ≈-refl n = refl
-
-    ≈-sym : Symmetric _≈_
-    ≈-sym z n = sym (z n)
-
-    ≈-trans : Transitive _≈_
-    ≈-trans z z₁ n = trans (z n) (z₁ n)
-
-    ≈-eq : IsEquivalence _≈_
-    ≈-eq = record {
-        refl = λ {x} → ≈-refl {x};
-        sym = λ {x} {y} → ≈-sym {x} {y};
-        trans = λ {x} {y} {z} → ≈-trans {x} {y} {z}
-        }
-
-    PolynomialSetoid : Setoid (c ⊔ ℓ) ℓ
-    PolynomialSetoid = record { isEquivalence = ≈-eq }
 
     +-degree-bound : (p q : FormalPolynomial) {m n : ℕ} → (HasDegree< p m) → (HasDegree< q n) → HasDegree< (p +' q) (m ⊔ℕ n)
     +-degree-bound p q {m} {n} p[>m]=0 q[>n]=0 {o} m⊔n≤o = begin
@@ -181,7 +140,7 @@ module Polynomial (ring : Ring c ℓ) where
             open import Relation.Binary.Reasoning.Setoid S
 
     *-degree-bound : (p q : FormalPolynomial) {m n : ℕ} → (HasDegree< p m) → (HasDegree< q n) → HasDegree< (p *' q) (sucℕ (predℕ m +ℕ predℕ n))
-    *-degree-bound p q {m} {n} p-bound q-bound = *-degree-bound' p q {predℕ m} {predℕ n} (HasDegree<⇒HasDegree≤ p m p-bound) (HasDegree<⇒HasDegree≤ q n q-bound)
+    *-degree-bound p q {m} {n} p-bound q-bound = *-degree-bound' p q {predℕ m} {predℕ n} (HasDegree<⇒HasDegree≤ p {m} p-bound) (HasDegree<⇒HasDegree≤ q {n} q-bound)
 
     _*_ : Polynomial → Polynomial → Polynomial
     (p , m , p[>m]=0) * (q , n , q[>n]=0) = p *' q , sucℕ (predℕ m +ℕ predℕ n) , *-degree-bound p q p[>m]=0 q[>n]=0
@@ -189,11 +148,18 @@ module Polynomial (ring : Ring c ℓ) where
     constant-polynomial'-degree-bound : ∀ x → HasDegree< (constant-polynomial' x) 1
     constant-polynomial'-degree-bound x {sucℕ i} 0<i = refl
 
-    zero : Polynomial
-    zero = zero' , zeroℕ , λ _ → refl
+    linear-polynomial'-degree-bound : ∀ x → HasDegree< (linear-polynomial' x) 2
+    linear-polynomial'-degree-bound x {sucℕ zeroℕ} 2≤1 = ⊥-elim-irr (<-irrefl ≡-refl (≤-<-trans 2≤1 (s≤s (s≤s z≤n))))
+    linear-polynomial'-degree-bound x {sucℕ (sucℕ i)} _ = refl
 
-    one : Polynomial
-    one = one' , sucℕ zeroℕ , λ { {sucℕ _} _ → refl }
+    constant-polynomial : Carrier → Polynomial
+    constant-polynomial x = constant-polynomial' x , 1 , constant-polynomial'-degree-bound x
+
+    linear-polynomial : Carrier → Polynomial
+    linear-polynomial x = linear-polynomial' x , 2 , linear-polynomial'-degree-bound x
+
+    -- linear-polynomial'-strict-degree-bound : ∀ x → ZeroTailAt (linear-polynomial' x) 2
+    -- linear-polynomial'-strict-degree-bound x = (λ { ≡-refl → {!   !} }) , linear-polynomial'-degree-bound x
 
     _*-alt_ : Polynomial → Polynomial → Polynomial
     p@(p' , p-bound , p-high-zero) *-alt q@(q' , q-bound , q-high-zero) = p' *'-alt q' , IsBoundedDegree-cong (*'-flip p' q') ((p * q) .proj₂)
@@ -209,6 +175,29 @@ module Polynomial (ring : Ring c ℓ) where
 
     _*x^_ : Polynomial → ℕ → Polynomial
     (p , m , p[>m]=0) *x^ n = p *x^' n , n +ℕ m , *x^'-degree-bound p p[>m]=0 n
+
+    ⋆-preserves-degree-bound : ∀ p {n} → HasDegree< p n → ∀ x → HasDegree< (x ⋆' p) n
+    ⋆-preserves-degree-bound p {n} p[≥n]=0 x {i} n≤i = begin
+        (x ⋆' p) i  ≈⟨ refl ⟩
+        x *R p i    ≈⟨ *R-cong {x} refl (p[≥n]=0 n≤i) ⟩
+        x *R zeroR  ≈⟨ zeroR-is-*R-right-absorber x ⟩
+        zeroR       ∎
+        where open import Relation.Binary.Reasoning.Setoid S
+
+    _⋆_ : Carrier → Polynomial → Polynomial
+    x ⋆ p@(p' , m , p[≥m]=0) = x ⋆' p' , m , ⋆-preserves-degree-bound p' p[≥m]=0 x
+
+    ⋆-alt-preserves-degree-bound : ∀ p {n} → HasDegree< p n → ∀ x → HasDegree< (x ⋆'-alt p) n
+    ⋆-alt-preserves-degree-bound p {n} p[≥n]=0 x {i} n≤i = begin
+        (x ⋆'-alt p) i  ≈⟨ refl ⟩
+        p i *R x        ≈⟨ *R-cong (p[≥n]=0 n≤i) refl ⟩
+        zeroR *R x      ≈⟨ zeroR-is-*R-left-absorber x ⟩
+        zeroR           ∎
+        where open import Relation.Binary.Reasoning.Setoid S
+
+    _⋆-alt_ : Carrier → Polynomial → Polynomial
+    x ⋆-alt p@(p' , m , p[≥m]=0) = x ⋆'-alt p' , m , ⋆-alt-preserves-degree-bound p' p[≥m]=0 x
+
 
     record IsMonic (p : FormalPolynomial) : Set ℓ where
         field
@@ -228,145 +217,43 @@ module Polynomial (ring : Ring c ℓ) where
             isMonic : IsMonic poly
         open IsMonic isMonic public
 
+    strict-leading-coefficient : StrictPolynomial → Carrier
+    strict-leading-coefficient (p , k , _) = p (predℕ k)
 
-    -------------------------
-    --- More Degree Stuff ---
-    -------------------------
+    strict-to-monic' : (p : StrictPolynomial) → HasSidedInverse (strict-leading-coefficient p) → FormalPolynomial
+    strict-to-monic' p@(p' , _) (inj₁ (x , x-is-left-inv)) = x ⋆' p'
+    strict-to-monic' p@(p' , _) (inj₂ (y , y-is-right-inv)) = y ⋆'-alt p'
 
-    HasDegree≥ : FormalPolynomial → ℕ → Set ℓ
-    HasDegree≥ p m = Σ ℕ λ n → Squash (n ≥ m) × NonZero (p n)
+    strict-to-monic'-is-monic : ∀ p eq → IsMonic (strict-to-monic' p eq)
+    strict-to-monic'-is-monic p@(p' , m , deg[p]=m) (inj₁ (x , x-is-left-inv)) = record {
+        degree = predℕ m;
+        monic = x-is-left-inv;
+        bounded = λ {k} pm<k → begin
+            (x ⋆' p') k     ≈⟨ refl ⟩
+            x *R p' k       ≈⟨ *R-cong {x} refl (deg[p]=m .proj₂ (≤-trans (n≤spn m) pm<k)) ⟩
+            x *R zeroR      ≈⟨ zeroR-is-*R-right-absorber x ⟩
+            zeroR           ∎
+        }
+        where open import Relation.Binary.Reasoning.Setoid S
+    strict-to-monic'-is-monic p@(p' , m , deg[p]=m) (inj₂ (y , y-is-right-inv)) = record {
+        degree = predℕ m;
+        monic = y-is-right-inv;
+        bounded = λ {k} pm<k → begin
+            (y ⋆'-alt p') k     ≈⟨ refl ⟩
+            p' k *R y           ≈⟨ *R-cong (deg[p]=m .proj₂ (≤-trans (n≤spn m) pm<k)) refl ⟩
+            zeroR *R y          ≈⟨ zeroR-is-*R-left-absorber y ⟩
+            zeroR               ∎
+        }
+        where open import Relation.Binary.Reasoning.Setoid S
 
-    HasDegree> : FormalPolynomial → ℕ → Set ℓ
-    HasDegree> p m = HasDegree≥ p (sucℕ m)
+    strict-to-monic : (p : StrictPolynomial) → HasSidedInverse (strict-leading-coefficient p) → MonicPolynomial
+    strict-to-monic p has-inv = record {
+        poly = strict-to-monic' p has-inv;
+        isMonic = strict-to-monic'-is-monic p has-inv
+        }
 
-    HasDegree<-raise : ∀ p {m} → HasDegree< p m → ∀ {n} → .(m ≤ n) → HasDegree< p n
-    HasDegree<-raise p {m} p[≥m]=0 {n} m≤n {i} i≥n = p[≥m]=0 {i} (≤-trans m≤n i≥n)
-
-    HasDegree≥-lower : ∀ p {m} → HasDegree≥ p m → ∀ {n} → .(m ≥ n) → HasDegree≥ p n
-    HasDegree≥-lower p {m} (k , squash k≥m , p[k]-nonZero) {n} m≥n = k , squash (≤-trans m≥n k≥m) , p[k]-nonZero
-
-    HasDegree-fixed : ∀ p {m n} → .(HasDegree p m) → .(HasDegree p n) → m ≡ n
-    HasDegree-fixed p {m} {n} deg[p]=m deg[p]=n with <-cmp m n
-    ... | tri< m<n _ _ = ⊥-elim-irr (deg[p]=n .proj₁ (deg[p]=m .proj₂ m<n))
-    ... | tri≈ _ m=n _ = m=n
-    ... | tri> _ _ m>n = ⊥-elim-irr (deg[p]=m .proj₁ (deg[p]=n .proj₂ m>n))
-
-    HasDegree⇒HasDegree≤ : ∀ p {n} → HasDegree p n → HasDegree≤ p n
-    HasDegree⇒HasDegree≤ p deg[p]=n = deg[p]=n .proj₂
-
-    HasDegree⇒HasDegree≥ : ∀ p {n} → HasDegree p n → HasDegree≥ p n
-    HasDegree⇒HasDegree≥ p {n} deg[p]=n = n , squash ≤-refl , deg[p]=n .proj₁
-
-    HasDegree≤≥⇒HasDegree : ∀ p {n} → HasDegree≤ p n → HasDegree≥ p n → HasDegree p n
-    HasDegree≤≥⇒HasDegree p {n} p[>n]=0 (k , squash k≥n , p[k]-nonZero) with ≤⇒<≡ k≥n
-    ... | inj₁ n<k = ⊥-elim (p[k]-nonZero (p[>n]=0 n<k))
-    ... | inj₂ ≡-refl = p[k]-nonZero , p[>n]=0
-
-    HasDegree<≥-degree-bind : ∀ p {m n} → HasDegree< p m → HasDegree≥ p n → n < m
-    HasDegree<≥-degree-bind p {m} {n} p[≥m]=0 (k , squash k≥n , p[k]-nonZero) with ≤-cmp m k
-    ... | inj₁ m≤k = ⊥-elim-irr (p[k]-nonZero (p[≥m]=0 m≤k))
-    ... | inj₂ m>k = ≤-<-trans k≥n m>k
-
-    HasDegree≤≥-degree-bind : ∀ p {m n} → HasDegree≤ p m → HasDegree≥ p n → n ≤ m
-    HasDegree≤≥-degree-bind p {m} {n} deg[p]≤m deg[p]≥n = s≤s⁻¹ (HasDegree<≥-degree-bind p {sucℕ m} {n} deg[p]≤m deg[p]≥n)
-
-    HasDegree<≥-contradict : ∀ p {n} → HasDegree< p n → HasDegree≥ p n → ⊥
-    HasDegree<≥-contradict p {n} p[≥n]=0 (k , squash k≥n , p[k]-nonZero) = p[k]-nonZero (p[≥n]=0 {k} k≥n)
-
-    HasDegree≤>-contradict : ∀ p {n} → HasDegree≤ p n → HasDegree> p n → ⊥
-    HasDegree≤>-contradict p {n} p[>n]=0 (k , squash k>n , p[k]-nonZero) = p[k]-nonZero (p[>n]=0 {k} k>n)
-
-    _≈deg_ : Rel FormalPolynomial ℓ
-    p ≈deg q = Σ ℕ λ n → HasDegree p n × HasDegree q n
-
-    _≤deg_ : Rel FormalPolynomial ℓ
-    p ≤deg q = Σ ℕ λ n → HasDegree≤ p n × HasDegree≥ q n
-
-    _<deg_ : Rel FormalPolynomial ℓ
-    p <deg q = Σ ℕ λ n → HasDegree< p n × HasDegree≥ q n
-
-    _>deg_ = Function.flip _<deg_
-    _≥deg_ = Function.flip _≤deg_
-
-    infix 2 _≈deg_ _≤deg_ _≥deg_ _<deg_ _>deg_
-
-    <deg⇒≤deg : ∀ {p q} → p <deg q → p ≤deg q
-    <deg⇒≤deg {p} {q} (n , deg[p]<n , deg[q]≥n) = n , HasDegree<-raise p deg[p]<n n≤sn , deg[q]≥n
-
-    ≤>deg-contradict : ∀ {p q} → p ≤deg q → p >deg q → ⊥
-    ≤>deg-contradict {p} {q} (m , deg[p]≤m , deg[q]≥m) (n , deg[q]<n , deg[p]≥n) = <-irrefl ≡-refl (≤-<-trans m≥n m<n)
-        where
-            m<n : m < n
-            m<n = HasDegree<≥-degree-bind q deg[q]<n deg[q]≥m
-
-            m≥n : m ≥ n
-            m≥n = HasDegree≤≥-degree-bind p deg[p]≤m deg[p]≥n
-
-    -- Oops, _≈deg_ is not reflexive because knowing p ≈deg p amounts to knowing the degree of p, which we can't do.
-    -- (There are some formal polynomials without degrees, even!)
-
-    ≈deg-sym : Symmetric _≈deg_
-    ≈deg-sym (n , deg[p]=n , deg[q]=n) = n , deg[q]=n , deg[p]=n
-
-    ≈deg-trans : Transitive _≈deg_
-    ≈deg-trans {p} {q} {r} (m , deg[p]=m , deg[q]=m) (n , deg[q]=n , deg[r]=n) with HasDegree-fixed q deg[q]=m deg[q]=n
-    ... | ≡-refl = m , deg[p]=m , deg[r]=n
-
-    ≤deg-reflexive : _≈deg_ Relation.Binary.⇒ _≤deg_
-    ≤deg-reflexive {p} {q} (n , deg[p]=n , deg[q]=n) = n , HasDegree⇒HasDegree≤ p deg[p]=n , HasDegree⇒HasDegree≥ q deg[q]=n
-
-    ≤deg-trans : Transitive _≤deg_
-    ≤deg-trans {p} {q} {r} (m , deg[p]≤m , deg[q]≥m) (n , deg[q]≤n , deg[r]≥n) = m , deg[p]≤m , HasDegree≥-lower r deg[r]≥n (HasDegree≤≥-degree-bind q deg[q]≤n deg[q]≥m)
-
-    <deg-≤deg-trans : Trans _<deg_ _≤deg_ _<deg_
-    <deg-≤deg-trans {p} {q} {r} (m , deg[p]<m , deg[q]≥m) (n , deg[q]≤n , deg[r]≥n) = n , HasDegree<-raise p deg[p]<m (HasDegree≤≥-degree-bind q deg[q]≤n deg[q]≥m) , deg[r]≥n
-
-    ≤deg-<deg-trans : Trans _≤deg_ _<deg_ _<deg_
-    ≤deg-<deg-trans {p} {q} {r} (m , deg[p]≤m , deg[q]≥m) (n , deg[q]<n , deg[r]≥n) = n , HasDegree<-raise p deg[p]≤m (HasDegree<≥-degree-bind q deg[q]<n deg[q]≥m) , deg[r]≥n
-
-    <deg-irrefl : Irreflexive _≈deg_ _<deg_
-    <deg-irrefl p-≈deg-q p-<deg-q = ≤>deg-contradict (≤deg-reflexive (≈deg-sym p-≈deg-q)) p-<deg-q
-
-    <deg-asym : Asymmetric _<deg_
-    <deg-asym p-<deg-q p->deg-q = ≤>deg-contradict (<deg⇒≤deg p-<deg-q) p->deg-q
-
-    <deg-trans : Transitive _<deg_
-    <deg-trans p-<deg-q = ≤deg-<deg-trans (<deg⇒≤deg p-<deg-q)
-
-    -- --------------------------
-    -- --- Decidability stuff ---
-    -- --------------------------
-    -- {-
-    --     TODO, outside of the decidability module:
-    --     - if HasDegree p n, then p is limited to n items
-    --     - if HasDegree p n and HasDegree p m, then m = n
-    --     - if minimal property below, then HasDegree p n
-    -- -}
-    -- private
-    --     module _ (p : Polynomial) where
-    --         P : ℕ → Set ℓ
-    --         P i = ∀ j → i ≤ j → get p j ≈R zeroR
-
-    -- module _ (≈R-dec : Decidable _≈R_) where
-    --     {-
-    --         If equality is decidable then:
-    --         - there is a function determining degree
-    --         - polynomial equality is decidable
-    --         note that if you can tell the difference between two specific elements, then you can tell the difference between any two elements, I think.
-    --     -}
-
-    --     module _ (p : Polynomial) where
-    --         open import Plasmaduck.Counting.GeneralizedMinimum (λ i → ∀ j → i ≤ j → get p j ≈R zeroR) (λ i → Σ ℕ λ j → ¬ (get p j ≈R zeroR)) using ()
-
-    --         deg : Polynomial → ℕ
-    --         deg = {!   !}
-
-    --         deg-gets-degree : HasDegree p (deg p)
-    --         deg-gets-degree = {!   !}
-
-    --     ≈-dec : Decidable _≈_
-    --     ≈-dec = {!   !}
-
+    eval : Polynomial → Carrier → Carrier
+    eval (p , n , _) x = evalFrom' p n x
 
     ------------------------------------
     --- Proving that it forms a ring ---

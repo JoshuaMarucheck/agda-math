@@ -42,7 +42,7 @@ open import Plasmaduck.Algebra.Ring.PolynomialRing using (module Polynomial)
     and would have no guarantee of converging to anything in the usual polynomial sense. (Also you can't really
     define a modulus on that sense of division.)
 -}
-module Plasmaduck.Algebra.Ring.Polynomial.DivMod {α ℓ : Level} (ring : Ring α ℓ) (dec : IsDecidableEqualityRawRing (Ring.rawRing ring)) where
+module Plasmaduck.Algebra.Ring.Polynomial.DivMod {α ℓ : Level} (ring : Ring α ℓ) where
 
 open FormalPolynomial ring using (FormalPolynomial; FormalPolynomialSetoid; FormalPolynomialRing) renaming (_≈_ to _≈'_; _+_ to _+'_; _∸_ to _∸'_; -_ to -'_; _*_ to _*'_; _⋆_ to _⋆'_; _*x^_ to _*x^'_; one to one'; zero to zero'; constant-polynomial to constant-polynomial'; *x^-force≥ to *x^'-force≥;
     *-const-is-⋆ˡ to *-const-is-⋆ˡ';
@@ -53,11 +53,10 @@ open FormalPolynomial ring using (FormalPolynomial; FormalPolynomialSetoid; Form
     ⋆-*x^-assoc to ⋆-*x^-assoc';
     *x^-cong' to *x^'-cong'
     )
-open Polynomial ring using (MonicPolynomial; Polynomial; HasDegree≤; HasDegree<; HasDegree<-cong;
+open Polynomial ring using (MonicPolynomial; Polynomial;
     zero;
     *x^'-degree-bound;
-    constant-polynomial'-degree-bound;
-    HasDegree<-raise
+    constant-polynomial'-degree-bound
     ) renaming (
     +-degree-bound to +'-degree-bound
     )
@@ -84,7 +83,6 @@ open Ring ring using (IsZero; Carrier; S) renaming (
     neg-is-+-left-inv to neg-is-+R-left-inv;
     neg-is-+-right-inv to neg-is-+R-right-inv
     )
-open IsEquivalence (Setoid.isEquivalence S)
 open Ring FormalPolynomialRing using () renaming (
     ≈-refl to ≈'-refl;
     ≈-sym to ≈'-sym;
@@ -110,6 +108,9 @@ open Ring FormalPolynomialRing using () renaming (
     neg-is-+-left-inv to neg-is-+'-left-inv;
     neg-is-+-right-inv to neg-is-+'-right-inv
     )
+open IsEquivalence (Setoid.isEquivalence S)
+open import Plasmaduck.Data.PointedSequence.Formal S zeroR
+
 
 module Modulus (d : MonicPolynomial) where
     private

@@ -19,6 +19,10 @@ dec⇒¬¬-flatten : Dec A → ¬ ¬ A → A
 dec⇒¬¬-flatten (no ¬a) ¬¬a = ⊥-elim (¬¬a ¬a)
 dec⇒¬¬-flatten (yes a) _ = a
 
+dec-¬-lift : Dec A → Dec (¬ A)
+dec-¬-lift (no ¬a) = yes ¬a
+dec-¬-lift (yes a) = no (¬¬-lift a)
+
 module DependentInversion where
     variable
         b : Level

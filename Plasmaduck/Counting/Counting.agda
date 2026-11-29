@@ -11,22 +11,23 @@ open import Data.Maybe using (Maybe; just; nothing)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Nat using (ℕ; _+_; _*_; _∸_; _/_; _≤_; _≥_; _<_; z≤n; s≤s; s≤s⁻¹; NonZero) renaming (zero to zero-ℕ; suc to suc-ℕ)
-open import Data.Nat.Properties using (≤-reflexive; <-trans; ≤-trans; ≤-<-trans; _<?_; m+[n∸m]≡n)
+open import Data.Nat using (ℕ; _+_; _*_; _∸_; _/_; _≤_; _≥_; _<_; z≤n; s≤s; s≤s⁻¹; NonZero; >-nonZero⁻¹; >-nonZero) renaming (zero to zero-ℕ; suc to suc-ℕ)
+open import Data.Nat.Properties using (≤-reflexive; <-trans; ≤-trans; ≤-<-trans; _<?_; m+[n∸m]≡n; m≤n+m; +-mono-≤; <⇒≤; m+n∸n≡m)
 open import Data.Fin using (Fin; zero; suc; _↑ˡ_; _↑ʳ_; splitAt; join; combine; toℕ; fromℕ<)
 open import Data.Fin.Properties using (join-splitAt; splitAt-↑ˡ; splitAt-↑ʳ; toℕ-↑ˡ; combine-injective; combine-surjective; toℕ-fromℕ<; fromℕ<-toℕ; fromℕ<-cong; toℕ<n)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; ⊎-setoid; ×-setoid; maybe-setoid; rel₁; rel₂; property-subset-setoid)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; ⊎-setoid; ×-setoid; maybe-setoid; rel₁; rel₂; property-subset-setoid; _which-is-cong_)
 open import Plasmaduck.Function.Bijection using (invert-bijection; _∘-bijection_; ⊎-bijection; ×-bijection; ⊎-discrete-distributivity; ×-discrete-distributivity; invert-is-left-inverse; invert-is-right-inverse)
-open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection; _∘-surjection_)
+open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection; _∘-surjection_; both-inv→bijective)
 open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty; rel-property)
 open import Plasmaduck.Property.Defs using (DecidableProperty; any-type; all-type)
-open import Plasmaduck.Data.Nat using (n<sn; n≤sn; ≤⇒<≡; s≡s⁻¹; n≤n)
+open import Plasmaduck.Data.Nat using (n<sn; n≤sn; ≤⇒<≡; s≡s⁻¹; n≤n; m∸n+n≡m; m∸n-nonZero⇒n<m; ∸-mono; ∸-suc)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Util.Negation using (¬¬-lift)
 open import Plasmaduck.Util.TypeChange using (change-type; change-type-input-dependence-irrelevance)
 open import Plasmaduck.Function.Surjectionish using (Surjectionish; _∘-surjectionish_)
 open import Plasmaduck.Fold.Fin.Foldl using () renaming (fold to fold-fin; fold-carrying-theorem to fold-fin-carrying-theorem; fold-all-theorem to fold-fin-all-theorem)
+open import Plasmaduck.Data.FakeFin using (FakeFin; falsify-bijection)
 
 
 
@@ -582,3 +583,50 @@ module Folding {S-setoid : Setoid c ℓ} {n : ℕ} (n-S-bij : HasSize S-setoid n
                 (invert-bijection n-S-bij .Bijection.to k)
             )
 open Folding public
+
+module Range (m n : ℕ) where
+    InRange : Setoid lzero lzero
+    InRange = property-subset-setoid (discrete-setoid ℕ) (λ k → m ≤ k × k < n)
+
+    RangeFinite : IsFinite InRange
+    RangeFinite = n ∸ m , bij ∘-bijection fin-nat-bijection (n ∸ m)
+        where
+            A-setoid = property-subset-setoid (discrete-setoid ℕ) (_< n ∸ m)
+            A = Carrier A-setoid
+            _≈A_ = _≈_ A-setoid
+
+            B-setoid = InRange
+            B = Carrier B-setoid
+            _≈B_ = _≈_ B-setoid
+
+            sep : A → m < n
+            sep (k , k<n∸m) = m∸n-nonZero⇒n<m n m {{>-nonZero (≤-<-trans z≤n k<n∸m)}}
+
+            to : A → B
+            to x@(k , k<n∸m) = k + m , m≤n+m m k , ≤-trans (+-mono-≤ {u = m} k<n∸m n≤n) (≤-reflexive (m∸n+n≡m {n} {m} (<⇒≤ (sep x))))
+
+            inv : B → A
+            inv (k , m≤k , k<n) = k ∸ m , ≤-trans (≤-reflexive (∸-suc k m m≤k)) (∸-mono {o = m} k<n n≤n)
+
+            to-inv : ∀ x → to (inv x) ≈B x
+            to-inv (k , m≤k , _) = m∸n+n≡m m≤k
+
+            inv-to : ∀ x → inv (to x) ≈A x
+            inv-to (k , _) = m+n∸n≡m k m
+
+            to-cong : Congruent _≈A_ _≈B_ to
+            to-cong ≡-refl = ≡-refl
+
+            inv-cong : Congruent _≈B_ _≈A_ inv
+            inv-cong ≡-refl = ≡-refl
+
+            bij : Bijection A-setoid B-setoid
+            bij = record {
+                to = to;
+                cong = λ {x} {y} → to-cong {x} {y};
+                bijective = both-inv→bijective A-setoid B-setoid (to which-is-cong λ {x} {y} → to-cong {x} {y}) (inv which-is-cong (λ {x} {y} → inv-cong {x} {y}) , inv-to , to-inv)
+                }
+open Range public
+
+FakeFin-finite : ∀ n → IsFinite (discrete-setoid (FakeFin n))
+FakeFin-finite n = n , falsify-bijection {n}

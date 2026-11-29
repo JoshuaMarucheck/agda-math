@@ -11,7 +11,7 @@ open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid)
 module Plasmaduck.Relation.Defs where
 
 variable
-    ℓ₂ : Level
+    ℓ₁ ℓ₂ : Level
 
 open Setoid using (Carrier)
 
@@ -49,6 +49,22 @@ module BasicDefs
         (λ x₁≈x₂ → ~-cong x₁≈x₂ refl)
 
 open BasicDefs public
+
+module _ {a : Level} {A : Set a} where
+
+    -- eventually i want to replace CongruentRel and CongruentProperty with these definitions
+    CongruentRel' : Rel A ℓ₁ → Rel A ℓ₂ → Set _
+    CongruentRel' _≈_ _~_ = ∀ {x₁ x₂ y₁ y₂ : A} → (x₁ ≈ x₂) → (y₁ ≈ y₂) → (x₁ ~ y₁) → (x₂ ~ y₂)
+
+    CongruentProperty' : Rel A ℓ₁ → (A → Set ℓ₂) → Set _
+    CongruentProperty' _≈_ P = ∀ {x y : A} → x ≈ y → P x → P y
+
+    ExplicitlyCongruentRel' : Rel A ℓ₁ → Rel A ℓ₂ → Set _
+    ExplicitlyCongruentRel' _≈_ _~_ = ∀ (x₁ x₂ y₁ y₂ : A) → (x₁ ≈ x₂) → (y₁ ≈ y₂) → (x₁ ~ y₁) → (x₂ ~ y₂)
+
+    ExplicitlyCongruentProperty' : Rel A ℓ₁ → (A → Set ℓ₂) → Set _
+    ExplicitlyCongruentProperty' _≈_ P = ∀ (x y : A) → x ≈ y → P x → P y
+
 
 module _
     {a : Level} (A : Set a)

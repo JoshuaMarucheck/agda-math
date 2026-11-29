@@ -16,7 +16,7 @@ open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂; uncurry)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Algebra.Definitions {A = ℕ} _≡_ using (_DistributesOver_; _DistributesOverʳ_; _DistributesOverˡ_)
-open import Function using (Bijection; Injective; _∋_)
+open import Function using (Bijection; Injective; _∋_; _∘_)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; SetoidFunction₂; from-discrete-cong₂)
 open import Plasmaduck.Util.TypeChange using (change-type)
@@ -148,6 +148,10 @@ m≤n⇒m≤pn {m = m@(suc m')} {n = n} m≤n = ≤-trans n≤sn m≤n
 
 m<n⇒n∸m-nonZero : .(m < n) → NonZero (n ∸ m)
 m<n⇒n∸m-nonZero m<n = >-nonZero (m<n⇒0<n∸m m<n)
+
+m∸n-nonZero⇒n<m : ∀ m n → .{{_ : NonZero (m ∸ n)}} → n < m
+m∸n-nonZero⇒n<m (suc m) zero = s≤s z≤n
+m∸n-nonZero⇒n<m (suc m) (suc n) = s≤s (m∸n-nonZero⇒n<m m n)
 
 m<o∧n<p⇒s[m+o]<n+p : .(m < o) → .(n < p) → suc (m + n) < o + p
 m<o∧n<p⇒s[m+o]<n+p {m = m} {n = n} m<o n<p = ≤-trans (≤-reflexive (cong suc (≡-sym (+-suc m n)))) (+-mono-≤ m<o n<p)
@@ -364,6 +368,9 @@ n=spn {suc n} = ≡-refl
 n≤spn : ∀ n → n ≤ suc (pred n)
 n≤spn zero = z≤n
 n≤spn (suc n) = ≤-refl
+
+m<n⇒m≤pn : ∀ {m n} → m < n → m ≤ pred n
+m<n⇒m≤pn {m} {suc n} m<n = s≤s⁻¹ m<n
 
 m/n/o=m/[n*o] : ∀ m n o  .{{_ : NonZero n}} .{{_ : NonZero o}} .{{_ : NonZero (n * o)}} →
     n * o ∣ m →
@@ -871,3 +878,10 @@ n<n! n@(suc n'@(suc n''@(suc n'''))) n≠1 n≠2 = begin
 
 ¬<ᵇ⇒≥ : (m <ᵇ n) ≡ false → m ≥ n
 ¬<ᵇ⇒≥ ¬m<ᵇn = ≮⇒≥ λ m<n → form-T-false ¬m<ᵇn (<⇒<ᵇ m<n)
+
+-- In particular, n is the predecessor of m
+IsStrongPred : ℕ → ℕ → Set
+IsStrongPred m n = m ≡ suc n
+
+StrongPred : ℕ → Set
+StrongPred n = Σ ℕ (Squash ∘ IsStrongPred n)

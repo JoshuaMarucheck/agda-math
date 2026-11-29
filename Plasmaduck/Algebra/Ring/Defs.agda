@@ -25,6 +25,7 @@ variable
 
 record RawRing (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where
     field
+        -- TODO rename S to CarrierSetoid
         S : Setoid c ℓ
 
     open Setoid S using () renaming (
@@ -127,6 +128,15 @@ record RawRing (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where
 
         IsUnit : Set (c ⊔ ℓ)
         IsUnit = Σ Carrier λ y → AreInverses x y
+
+        HasLeftInverse : Set (c ⊔ ℓ)
+        HasLeftInverse = Σ Carrier λ y → AreSidedInverses y x
+
+        HasRightInverse : Set (c ⊔ ℓ)
+        HasRightInverse = Σ Carrier λ y → AreSidedInverses x y
+
+        HasSidedInverse : Set (c ⊔ ℓ)
+        HasSidedInverse = HasLeftInverse ⊎ HasRightInverse
 
         IsLeftCancellative : Set (c ⊔ ℓ)
         IsLeftCancellative = ∀ y z → x * y ≈ x * z → y ≈ z
@@ -521,6 +531,15 @@ record IsRing (rawRing : RawRing c ℓ) : Set (c ⊔ ℓ) where
         one * w         ≈⟨ one-is-*-left-id w ⟩
         w               ∎
 
+    inverses-coincide : ∀ {x y z} → AreSidedInverses x y → AreSidedInverses y z → x ≈ z
+    inverses-coincide {x} {y} {z} xy=1 yz=1 = begin
+        x               ≈⟨ sym (one-is-*-right-id x) ⟩
+        x * one         ≈⟨ *-cong {x} refl (sym yz=1) ⟩
+        x * (y * z)     ≈⟨ sym (*-assoc x y z) ⟩
+        (x * y) * z     ≈⟨ *-cong xy=1 refl ⟩
+        one * z         ≈⟨ one-is-*-left-id z ⟩
+        z               ∎
+
     swap-inverse : {x y : Carrier} → AreInverses x y → AreInverses y x
     swap-inverse {x} {y} (x*y=1 , y*x=1) = y*x=1 , x*y=1
 
@@ -805,6 +824,9 @@ record GCDDomain (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where
         isRing : IsRing R
         isGCDDomain : IsGCDDomain R
 
+    ring : Ring c ℓ
+    ring = record { isRing = isRing }
+
     open RawRing R public
     open IsRing isRing public
     open IsGCDDomain isGCDDomain public
@@ -959,6 +981,17 @@ record IsField (rawRing : RawRing c ℓ) : Set (c ⊔ ℓ) where
 
     all-unit : ∀ {x : NonzeroCarrier} → IsUnit (x .proj₁)
     all-unit {x'@(x , x≄0)} = (x' ⁻¹') , inv-gives-inverse
+
+record Field (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where
+    field
+        rawRing : RawRing c ℓ
+        isField : IsField rawRing
+
+    open RawRing rawRing public
+    open IsField isField public
+
+    ring : Ring c ℓ
+    ring = record { rawRing = rawRing; isRing = isRing }
 
 
 -----------------------

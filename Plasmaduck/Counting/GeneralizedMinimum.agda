@@ -116,14 +116,14 @@ module FindMinimum (PQ-dec : ∀ m → P m ⊎ Q m) where
 
 
 module IsMinimum (not-both-PQ : ∀ {m} → P m → Q m → ⊥) where
-    minimum-is-minimum : ∀ {m n} → m < n → IsMinimum n → P m → ⊥
-    minimum-is-minimum {m = m} m<n n-is-minimum P[m] = not-both-PQ P[m] (n-is-minimum .proj₂ (m , m<n))
+    minimum-is-minimum : ∀ {n} → IsMinimum n → ∀ {m} → m < n → P m → ⊥
+    minimum-is-minimum n-is-minimum {m = m} m<n P[m] = not-both-PQ P[m] (n-is-minimum .proj₂ (m , m<n))
 
     minimum-unique : ∀ m n → .(IsMinimum m) → .(IsMinimum n) → m ≡ n
     minimum-unique m n m-min n-min with <-cmp m n
-    ... | Relation.Binary.tri< m<n ¬m=n ¬m>n = ⊥-elim-irr (minimum-is-minimum m<n n-min (m-min .proj₁))
+    ... | Relation.Binary.tri< m<n ¬m=n ¬m>n = ⊥-elim-irr (minimum-is-minimum n-min m<n (m-min .proj₁))
     ... | Relation.Binary.tri≈ ¬m<n m=n ¬m>n = m=n
-    ... | Relation.Binary.tri> ¬m<n ¬m=n m>n = ⊥-elim-irr (minimum-is-minimum m>n m-min (n-min .proj₁))
+    ... | Relation.Binary.tri> ¬m<n ¬m=n m>n = ⊥-elim-irr (minimum-is-minimum m-min m>n (n-min .proj₁))
 
     minimum-contradict : ∀ {n} → IsMinimum n → IsNotMinimum n → ⊥
     minimum-contradict (P[n] , Q[<n]) (inj₁ Q[n]) = not-both-PQ P[n] Q[n]

@@ -24,12 +24,12 @@ open import Plasmaduck.Data.Bool using (if-force-true; if-force-false)
 open import Plasmaduck.Data.Nat using (≤-recompute; ≥-⊔-semilattice; ≤-cmp; <-≤-trans; ≤-<-trans; n≤sn; <-+-split₃; [m+kn]/n≡k+m/n; m∸n+n≡m; m∸n≤o⇒m≤o+n; ∸-suc; m∸[m∸n]≡n; [n∸m]∸[o∸m]=n∸o; m+[n∸m]≡n; m<n⇒n∸m-nonZero)
 open import Plasmaduck.Data.FakeFin using (FakeFin)
 open import Plasmaduck.Fold.Nat.Merge using (merge; merge-pop-first; merge-carrying-lemma; merge-merge; module MergeSubstitute; module MergeOnSetoid; module Reindex)
+open import Plasmaduck.Fold.Nat.Foldl using (foldl; foldl-pop-first-lemma; foldl-carrying-lemma; foldl-local-carrying-lemma; foldl-all-lemma)
 open import Plasmaduck.Fold.Nat.InfiniteReindexing using (_≺_; all-index-vectors; InfiniteVector; IsNonZero; HasOneTail; LesserInfiniteVector; LesserInfiniteVectorSetoid; module FiniteVectorBijections; module Cube)
 open import Plasmaduck.Counting.Permutation.Defs using (swp)
 open import Plasmaduck.Algebra.Ring.Defs using (Ring; RawRing; IsRing; IsCommutativeRing; CommutativeRing; opposite-ring)
-open import Plasmaduck.Algebra.Group.Defs using (Group)
+open import Plasmaduck.Algebra.Group.Defs using (Group; IsAbelianGroup)
 open import Plasmaduck.Util.Case using (case_of_)
-
 
 
 
@@ -49,40 +49,16 @@ variable
     c ℓ : Level
 
 module RawFormalPolynomial (ring : RawRing c ℓ) where
-    open RawRing ring using (IsZero; Carrier; S; neg-cong) renaming (zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_; +-cong to +R-cong; *-cong to *R-cong)
+    open RawRing ring using (Carrier; S; neg-cong)
+    open RawRing ring using () renaming (zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_; +-cong to +R-cong; *-cong to *R-cong)
     open IsEquivalence (S .Setoid.isEquivalence)
 
     open MergeSubstitute S using (merge-local-substitute-generate; merge-substitute-generate)
     open MergeOnSetoid S using (merge-pop-last)
 
+    open import Plasmaduck.Data.PointedSequence.Formal S zeroR public using (_≈_; ≈-refl; ≈-sym; ≈-trans) renaming (FormalSequence to FormalPolynomial; FormalSequenceSetoid to FormalPolynomialSetoid)
 
-    FormalPolynomial : Set c
-    FormalPolynomial = ℕ → Carrier
-
-    _≈_ : Rel FormalPolynomial ℓ
-    p ≈ q = ∀ n → p n ≈R q n
-
-    ≈-refl : Reflexive _≈_
-    ≈-refl n = refl
-
-    ≈-sym : Symmetric _≈_
-    ≈-sym z n = sym (z n)
-
-    ≈-trans : Transitive _≈_
-    ≈-trans z z₁ n = trans (z n) (z₁ n)
-
-    ≈-eq : IsEquivalence _≈_
-    ≈-eq = record {
-        refl = ≈-refl;
-        sym = ≈-sym;
-        trans = ≈-trans
-        }
-
-    FormalPolynomialSetoid : Setoid c ℓ
-    FormalPolynomialSetoid = record { isEquivalence = ≈-eq }
-
-    infix 4 _≈_
-    infixl 5 _+_ _∸_
+    infixl 5 _+_
     infixl 6 _*_ _*-alt_
     infixl 7 _*x^_
     infixl 8 _⋆_
@@ -93,9 +69,6 @@ module RawFormalPolynomial (ring : RawRing c ℓ) where
 
     -_ : FormalPolynomial → FormalPolynomial
     -_ p i = -R (p i)
-
-    _∸_ : FormalPolynomial → FormalPolynomial → FormalPolynomial
-    p ∸ q = p + - q
 
     _*_ : FormalPolynomial → FormalPolynomial → FormalPolynomial
     _*_ p q i = merge _+R_ zeroR (λ j → (p j *R q (i ∸ℕ j))) (sucℕ i)
@@ -119,6 +92,11 @@ module RawFormalPolynomial (ring : RawRing c ℓ) where
     constant-polynomial x zeroℕ = x
     constant-polynomial x (sucℕ _) = zeroR
 
+    linear-polynomial : Carrier → FormalPolynomial
+    linear-polynomial x zeroℕ = -R x
+    linear-polynomial x (sucℕ zeroℕ) = oneR
+    linear-polynomial x (sucℕ (sucℕ _)) = zeroR
+
     zero : FormalPolynomial
     zero _ = zeroR
 
@@ -127,6 +105,10 @@ module RawFormalPolynomial (ring : RawRing c ℓ) where
 
     constant-polynomial-force-nonZero : ∀ x i → {{_ : NonZero i}} → constant-polynomial x i ≡ zeroR
     constant-polynomial-force-nonZero _ (sucℕ i) = ≡-refl
+
+    -- folds over all terms with degree less than n
+    evalFrom : FormalPolynomial → ℕ → Carrier → Carrier
+    evalFrom p n x = foldl (λ acc i → p i +R x *R acc) zeroR n
 
 
     ------------------------------------
@@ -149,15 +131,6 @@ module RawFormalPolynomial (ring : RawRing c ℓ) where
     negate-op = record {
         func = -_;
         respects = λ p i → neg-cong (p i)
-        }
-
-    ∸-cong : Congruent₂ _≈_ _≈_ _≈_ _∸_
-    ∸-cong p≈ q≈ = +-cong p≈ (negate-cong q≈)
-
-    ∸-op : SetoidFunction₂ FormalPolynomialSetoid FormalPolynomialSetoid FormalPolynomialSetoid
-    ∸-op = record {
-        func = _∸_;
-        respects = ∸-cong
         }
 
     *-cong : Congruent₂ _≈_ _≈_ _≈_ _*_
@@ -212,10 +185,30 @@ module RawFormalPolynomial (ring : RawRing c ℓ) where
     ... | no ¬i<n = constant-polynomial-force-nonZero x (i ∸ℕ n) {{m<n⇒n∸m-nonZero {n} {i} (≤∧≢⇒< (≮⇒≥ ¬i<n) n≠i)}}
         where open ≡-Reasoning
 
+    FormalPolynomialRawRing : RawRing c ℓ
+    FormalPolynomialRawRing = record {
+        S = FormalPolynomialSetoid;
+        +-op = +-op;
+        +-inverse = negate-op;
+        zero = zero;
+        *-op = *-op;
+        one = one
+        }
+
+    open RawRing FormalPolynomialRawRing hiding (
+        _+_; +-cong; +-op;
+        _*_; *-cong; *-op;
+        -_; neg-cong;
+        _≈_; ≈-refl; ≈-sym; ≈-trans; ≈-isEquivalence;
+        one; zero;
+        Carrier; S
+        ) public
+
 
 module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
-    open Ring ring using (IsZero; Carrier; S) renaming (
-        zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_;
+    open RawFormalPolynomial (ring .Ring.rawRing)
+    open Ring ring using (Carrier; S) renaming (
+        zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_; IsZero to IsZeroR;
         +-op to +R-op;
         +-cong to +R-cong;
         +-assoc to +R-assoc;
@@ -237,7 +230,6 @@ module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
     open IsEquivalence (S .Setoid.isEquivalence)
     open MergeSubstitute S using (merge-local-substitute-generate; merge-substitute-generate; merge-substitute; merge-substitute-start; merge-substitute-op)
     open MergeOnSetoid S using (merge-pop-last; merge-distribute-theorem; merge-zipper-lemma)
-    open RawFormalPolynomial (ring .Ring.rawRing)
 
     -- This is the core of the proof of commutativity of _*_ (given commutativity of _*R_),
     -- but it shows up in many of the proofs of right versions of properties
@@ -345,7 +337,7 @@ module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
             p (i ∸ℕ n)                                                          ∎
             where open import Relation.Binary.Reasoning.Setoid S
 
-        is-zero⇒left-identity : ∀ {x} → IsZero x → LeftIdentity _≈R_ _+R_ x
+        is-zero⇒left-identity : ∀ {x} → IsZeroR x → LeftIdentity _≈R_ _+R_ x
         is-zero⇒left-identity {x} x≈0 y = begin
             x +R y      ≈⟨ +R-cong x≈0 refl ⟩
             zeroR +R y  ≈⟨ zeroR-is-+R-left-id y ⟩
@@ -528,7 +520,7 @@ module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
                 u i                                             ∎))
                 where open ≡-Reasoning
 
-            _~_ = IndexSetoid .Setoid._≈_
+            _~index_ = IndexSetoid .Setoid._≈_
 
             shuffle : InfiniteVector → InfiniteVector
             shuffle u 0 = u 1
@@ -550,7 +542,7 @@ module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
                 gen' (j %ℕ i*) ((j /ℕ i*) -mod (j %ℕ i*))       ∎
                 where open import Relation.Binary.Reasoning.Setoid S
 
-            shuffle-func-cong : Congruent _~_ _~_ shuffle-func
+            shuffle-func-cong : Congruent _~index_ _~index_ shuffle-func
             shuffle-func-cong x~y (sucℕ (sucℕ _)) = ≡-refl
             shuffle-func-cong x~y 0 = x~y 1
             shuffle-func-cong {x@(u , u≺bases)} {y@(v , v≺bases)} x~y 1 =
@@ -611,7 +603,7 @@ module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
             shuffle-inv-func : Index → Index
             shuffle-inv-func (u , u≺bases) = shuffle-inv u , shuffle-inv≺ u u≺bases
 
-            shuffle-inv-func-cong : Congruent _~_ _~_ shuffle-inv-func
+            shuffle-inv-func-cong : Congruent _~index_ _~index_ shuffle-inv-func
             shuffle-inv-func-cong x~y (sucℕ (sucℕ _)) = ≡-refl
             shuffle-inv-func-cong x~y 1 = x~y 0
             shuffle-inv-func-cong {x@(u , u≺bases)} {y@(v , v≺bases)} x~y 0 =
@@ -665,8 +657,8 @@ module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
         where open import Relation.Binary.Reasoning.Setoid FormalPolynomialSetoid
 
 module FormalPolynomial (ring : Ring c ℓ) where
-    open Ring ring using (IsZero; Carrier; S) renaming (
-        zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_;
+    open Ring ring using (Carrier; S) renaming (
+        zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_; _∣_ to _∣R_; divides to dividesR;
         ≈-refl to ≈R-refl;
         +-op to +R-op;
         +-cong to +R-cong;
@@ -695,7 +687,7 @@ module FormalPolynomial (ring : Ring c ℓ) where
         open LeftFormalPolynomialLemmas (opposite-ring ring) using (*-+-left-distributive; one-is-*-left-id; *-const-is-⋆ˡ; *-raised-one-is-*x^ˡ; *-*x^-selectiveˡ)
         open RawFormalPolynomial (opposite-ring ring .Ring.rawRing) using () renaming (one to one-flip; _*_ to _*-flip_; _*-alt_ to _*-alt-flip_; _+_ to _+-flip_; _⋆_ to _⋆-flip_; _*x^_ to _*x^-flip_; constant-polynomial to constant-polynomial-flip)
         open LeftFormalPolynomialLemmas ring using () renaming (*-flip to *-flip-to-alt)
-        open RawFormalPolynomial (ring .Ring.rawRing) using (FormalPolynomial; FormalPolynomialSetoid; _≈_; _+_; _∸_; _*_; _*-alt_; _⋆_; _⋆-alt_; zero; one; constant-polynomial; _*x^_; +-cong; ∸-cong; negate-cong; *-cong; *x^-cong'; ≈-refl)
+        open RawFormalPolynomial (ring .Ring.rawRing) using (FormalPolynomial; FormalPolynomialSetoid; _≈_; _+_; _*_; _*-alt_; _⋆_; _⋆-alt_; zero; one; constant-polynomial; _*x^_; +-cong; negate-cong; *-cong; *x^-cong'; ≈-refl)
 
         +-is-flip-+-flipped : ∀ p q → p + q ≈ q +-flip p
         +-is-flip-+-flipped p q i = refl
@@ -779,6 +771,44 @@ module FormalPolynomial (ring : Ring c ℓ) where
     open LeftFormalPolynomialLemmas ring public
     open RawFormalPolynomial (ring .Ring.rawRing) public
 
+
+    *-distrib-+ : _DistributesOver_ _≈_ _*_ _+_
+    *-distrib-+ = *-+-left-distributive , *-+-right-distributive
+
+    *-identity : Identity _≈_ _*_ one
+    *-identity = one-is-*-left-id , one-is-*-right-id
+
+    +-isAbelianGroup : IsAbelianGroup (RawRing.+-raw-group FormalPolynomialRawRing)
+    +-isAbelianGroup = record {
+        isGroup = record {
+            id-is-left-id = λ x n → zeroR-is-+R-left-id (x n);
+            inv-is-left-inv = λ x n → Ring.neg-is-+-left-inv ring (x n);
+            assoc = λ x y z n → Ring.+-assoc ring (x n) (y n) (z n)
+            };
+        abelian = λ x y n → Ring.+-comm ring (x n) (y n)
+        }
+
+    FormalPolynomialIsRing : IsRing FormalPolynomialRawRing
+    FormalPolynomialIsRing = record {
+        +-isAbelianGroup = +-isAbelianGroup;
+        one-is-*-id = *-identity;
+        *-assoc = *-assoc;
+        *-+-distributive = *-distrib-+
+        }
+
+    FormalPolynomialRing : Ring c ℓ
+    FormalPolynomialRing = record {
+        rawRing = FormalPolynomialRawRing;
+        isRing = FormalPolynomialIsRing
+        }
+
+    -- Hiding the things we defined in the process of making the ring in the first place
+    open IsRing FormalPolynomialIsRing hiding (
+        +-isAbelianGroup;
+        *-assoc; one-is-*-left-id; one-is-*-right-id;
+        *-+-left-distributive; *-+-right-distributive
+        ) public
+
     ⋆-*x^-assoc : ∀ x p n → (x ⋆ p) *x^ n ≈ x ⋆ (p *x^ n)
     ⋆-*x^-assoc x p n = begin
         (x ⋆ p) *x^ n                               ≈⟨ *x^-cong' n (≈-sym (*-const-is-⋆ˡ x p)) ⟩
@@ -794,46 +824,13 @@ module FormalPolynomial (ring : Ring c ℓ) where
         p * q *x^ n     ∎
         where open import Relation.Binary.Reasoning.Setoid FormalPolynomialSetoid
 
-    *-distrib-+ : _DistributesOver_ _≈_ _*_ _+_
-    *-distrib-+ = *-+-left-distributive , *-+-right-distributive
-
-    *-identity : Identity _≈_ _*_ one
-    *-identity = one-is-*-left-id , one-is-*-right-id
-
-    FormalPolynomialRawRing : RawRing c ℓ
-    FormalPolynomialRawRing = record {
-        S = FormalPolynomialSetoid;
-        +-op = +-op;
-        +-inverse = negate-op;
-        zero = zero;
-        *-op = *-op;
-        one = one
-        }
-
-    FormalPolynomialIsRing : IsRing FormalPolynomialRawRing
-    FormalPolynomialIsRing = record {
-        +-isAbelianGroup = record {
-            isGroup = record {
-                id-is-left-id = λ x n → zeroR-is-+R-left-id (x n);
-                inv-is-left-inv = λ x n → Ring.neg-is-+-left-inv ring (x n);
-                assoc = λ x y z n → Ring.+-assoc ring (x n) (y n) (z n)
-                };
-            abelian = λ x y n → Ring.+-comm ring (x n) (y n)
-            };
-        one-is-*-id = *-identity;
-        *-assoc = *-assoc;
-        *-+-distributive = *-distrib-+
-        }
-
-    FormalPolynomialRing : Ring c ℓ
-    FormalPolynomialRing = record {
-        rawRing = FormalPolynomialRawRing;
-        isRing = FormalPolynomialIsRing
-        }
 
 
 module CommutativeFormalPolynomial (ring : CommutativeRing c ℓ) where
-    open CommutativeRing ring using (IsZero; Carrier; S) renaming (
+    open FormalPolynomial (CommutativeRing.ring ring) using (*-const-is-⋆ʳ; *-raised-one-is-*x^ʳ; one-is-*-right-id; *-+-right-distributive; *-*x^-selectiveʳ; ⋆-*x^-assoc; *-*x^-exchange; *-distrib-+; *-identity; +-isAbelianGroup; FormalPolynomialIsRing) public
+    open LeftFormalPolynomialLemmas (CommutativeRing.ring ring) public
+    open RawFormalPolynomial (CommutativeRing.rawRing ring) public
+    open CommutativeRing ring using (Carrier; S) renaming (
         zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_;
         +-op to +R-op;
         +-cong to +R-cong;
@@ -859,8 +856,6 @@ module CommutativeFormalPolynomial (ring : CommutativeRing c ℓ) where
     open MergeSubstitute S using (merge-local-substitute-generate; merge-substitute-generate; merge-substitute; merge-substitute-start; merge-substitute-op)
     open MergeOnSetoid S using (merge-pop-last; merge-distribute-theorem; merge-zipper-lemma)
 
-    open FormalPolynomial (CommutativeRing.ring ring) public
-
 
     *-comm : Commutative _≈_ _*_
     *-comm p q i = begin
@@ -875,7 +870,7 @@ module CommutativeFormalPolynomial (ring : CommutativeRing c ℓ) where
 
     FormalPolynomialIsCommutativeRing : IsCommutativeRing FormalPolynomialRawRing
     FormalPolynomialIsCommutativeRing = record {
-        +-isAbelianGroup = IsRing.+-isAbelianGroup FormalPolynomialIsRing;
+        +-isAbelianGroup = +-isAbelianGroup;
         one-is-*-left-id = one-is-*-left-id;
         *-assoc = *-assoc;
         *-+-left-distributive = *-+-left-distributive;
@@ -887,3 +882,10 @@ module CommutativeFormalPolynomial (ring : CommutativeRing c ℓ) where
         rawRing = FormalPolynomialRawRing;
         isCommutativeRing = FormalPolynomialIsCommutativeRing
         }
+
+    -- Hiding the things we defined in the process of making the ring in the first place
+    open IsCommutativeRing FormalPolynomialIsCommutativeRing public hiding (
+        +-isAbelianGroup;
+        *-comm; *-assoc; one-is-*-left-id; one-is-*-right-id;
+        *-+-left-distributive; *-+-right-distributive
+        )

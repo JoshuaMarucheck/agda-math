@@ -1,6 +1,7 @@
 open import Level using (Level)
 open import Relation.Binary.PropositionalEquality using (_≡_; cong; refl; sym; trans; Reveal_·_is_; [_])
 open import Relation.Nullary using (Irrelevant)
+import Relation.Unary as Unary
 open import Function using (_∘_)
 open import Data.Product using (Σ; _,_)
 
@@ -31,6 +32,10 @@ squash-function : {A : Set a} {B : .A → Set b}
     (f : .(x : A) → B x) → ((squash x) : Squash A) → B x
 squash-function f (squash x) = f x
 
+squash-elim : {A : Set a} ((squash x) : Squash A) →
+    {B : .A → Set b} → (.(x : A) → B x) → B x
+squash-elim x f = squash-function f x
+
 unsquash-function : {A : Set a} {B : .A → Set b}
     (f : ((squash x) : Squash A) → B x) → .(x : A) → B x
 unsquash-function f x = f (squash x)
@@ -45,3 +50,10 @@ squash-proj f (squash x) = f x
 squash-≡ : {A : Set a} {B : A → Set b} →
     {x-pair@(x , _) y-pair@(y , _) : Σ A (Squash ∘ B)} → x ≡ y → x-pair ≡ y-pair
 squash-≡ {x-pair = (x , squash _)} {(y , squash _)} refl = refl
+
+-- {-
+--     I know you can use squash in place of irrelevant things
+--     due to squash-elim above
+-- -}
+-- squash-recompute : Unary.Recomputable (Squash {ℓ})
+-- squash-recompute {ℓ} {A} x = {!   !}
