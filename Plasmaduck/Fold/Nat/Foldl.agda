@@ -1,19 +1,14 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; _≗_; cong; cong-app; inspect; [_]; ≢-sym) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; IsDecTotalOrder; tri<; tri≈; tri>)
-open import Relation.Nullary using (¬_; Dec; yes; no)
-open import Function using (_∘_; _∋_; ∣_⟩-_; id; Bijective; Bijection; Injective; Surjective)
-open import Data.Bool using (true; false)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Unit using (⊤; tt)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _<_; _>_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_; NonZero; >-nonZero)
-open import Data.Nat.Properties using (module ≤-Reasoning; <-cmp; suc-pred; ≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; ≰⇒≥; <⇒≱; ≮⇒≥; <⇒≤; ≰⇒>; ≤-antisym; <-irrefl; +-mono-≤; +-mono-<; +-mono-≤-<; ∸-mono; +-suc; +-comm; +-assoc; n>0⇒n≢0; n∸n≡0; ≤∧≢⇒<; m≤n+m; m∸n≤m; m≤m+n; m+n≤o⇒m≤o; m+n≤o⇒n≤o; m<n⇒0<n∸m; m+n∸n≡m; m+[n∸m]≡n; +-∸-assoc; ∸-monoʳ-<; m∸[m∸n]≡n; m∸n+n≡m)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; [_]) renaming (refl to ≡-refl; sym to ≡-sym)
+open import Relation.Binary using (Setoid; Rel)
+open import Relation.Nullary using (Dec; no)
+open import Function using (id)
+open import Data.Product using (_,_)
+open import Data.Sum using (inj₁; inj₂)
+open import Data.Nat using (ℕ; zero; suc; pred; _≤_; _<_; _>_; s≤s; _∸_; _+_)
+open import Data.Nat.Properties using (≤-trans)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid)
-open import Plasmaduck.Relation.Equivalence using (irrelevant-cong; irrelevant-cong₂)
 open import Plasmaduck.Data.Nat using (n≤sn; n<sn; ≤⇒<≡; s≡s⁻¹)
 open import Plasmaduck.Util.TypeChange using (change-type)
 
@@ -37,10 +32,7 @@ foldl combine start i@(suc i') = foldl combine (combine start i') i'
 
 module _ (A-setoid : Setoid c ℓ) where
     open Setoid A-setoid using (_≈_) renaming (
-        Carrier to A;
-        refl to ≈-refl;
-        sym to ≈-sym;
-        trans to ≈-trans
+        Carrier to A
         )
 
     foldl-substitute :

@@ -1,33 +1,21 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; cong-app; refl; sym; trans; inspect; [_]; ≢-sym)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; refl; sym; trans; [_]; ≢-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; IsDecTotalOrder; tri<; tri≈; tri>)
+open import Relation.Binary using (Setoid; Rel)
 open import Relation.Nullary using (¬_; Dec; yes; no)
-open import Function using (_∘_; _∋_; ∣_⟩-_; id; Bijective; Bijection; Injective; Surjective)
-open import Data.Bool using (true; false)
+open import Function using (_∘_; id; Bijective; Bijection; Injective; Surjective)
 open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Unit using (⊤; tt)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _≥_; _<_; _>_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_; NonZero; >-nonZero)
-open import Data.Nat.Properties using (module ≤-Reasoning; <-cmp; suc-pred; ≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; ≰⇒≥; <⇒≱; ≮⇒≥; <⇒≤; ≰⇒>; ≤-antisym; <-irrefl; +-mono-≤; +-mono-<; +-mono-≤-<; ∸-mono; +-suc; +-comm; +-assoc; n>0⇒n≢0; n∸n≡0; ≤∧≢⇒<; m≤n+m; m∸n≤m; m≤m+n; m+n≤o⇒m≤o; m+n≤o⇒n≤o; m<n⇒0<n∸m; m+n∸n≡m; m+[n∸m]≡n; +-∸-assoc; ∸-monoʳ-<; m∸[m∸n]≡n; m∸n+n≡m)
-open import Data.List using (List; foldl; _∷_; []; _∷ʳ_; length; lookup; drop; _++_; reverse; tabulate; map)
-open import Data.List.Properties using (drop-drop; reverse-++; ++-identity; foldl-map; foldl-∷ʳ; foldl-cong; map-++)
+open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _≥_; _<_; _>_; _∸_; _+_)
+open import Data.Nat.Properties using (≤-<-trans; <-trans; <-irrefl)
+open import Data.List using (List; foldl; _∷_; _∷ʳ_; lookup; drop; _++_; reverse; map)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; SetoidFunction₂; _which-is-cong₂_; _←₂_; SetoidFunction; _which-is-cong_; _←_; property-subset-setoid; discrete-function-setoid)
-open import Plasmaduck.Function.Properties using (module SingleOperator)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (from-discrete-cong)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Data.Empty using (¬-recompute)
-open import Plasmaduck.Data.FakeFin using (FakeFin; realize; falsify)
-open import Plasmaduck.Data.Squash using (Squash; squash; squash-irrelevant)
-open import Plasmaduck.Data.Nat using (≤-recompute; ≤-cmp; n≤n; n≤sn; n<sn; m≤n⇒m≤pn; m<n⇒m≢n; ≤⇒<≡; ≤≥⇒≡; ∸-suc; m∸n∸o≡m∸o∸n; m∸n∸o≡m∸[n+o]; m>0⇒m=sn; m≡spm; s≡s⁻¹; m<o∧n<p⇒s[m+o]<n+p)
-open import Plasmaduck.Data.Fin using (toℕ<<n; _↑ˡ-inverted_; fromℕ<-↑ˡ-inverted)
-open import Plasmaduck.Data.List using (drop-lookup; foldl-pop)
-open import Plasmaduck.Data.Product using (Σ≡; ×≡; proj₁≡; proj₂≡; uncurry; curry)
-open import Plasmaduck.Util.TypeChange using (change-type; change-type-input-dependence-irrelevance; change-type-output-dependence-commute; change-type-proof-irrelevance; cong₂-dependent)
-open import Plasmaduck.Relation.Equivalence using (irrelevant-cong; irrelevant-cong₂)
-open import Plasmaduck.Function.Bijection using (_∘-bijective_; id-bijective; bijective-is-functional)
-open import Plasmaduck.Function using (_≈_; ≈-sym)
+open import Plasmaduck.Data.FakeFin using (FakeFin)
+open import Plasmaduck.Data.Squash using (squash; squash-irrelevant)
+open import Plasmaduck.Data.Product using (Σ≡; proj₁≡)
+open import Plasmaduck.Function using (_≈_)
 
 open import Plasmaduck.Counting.Permutation.Defs using (FakeFinPermutation; fakefin-setoid; IsNFuncLower; IsNFuncUpper; IsNFunc; swp≤; swp<)
 
@@ -36,7 +24,7 @@ open import Plasmaduck.Counting.Permutation.Defs using (FakeFinPermutation; fake
     Some basic properties of swp.
 -}
 module Plasmaduck.Counting.Permutation.Swap where
-open import Plasmaduck.Counting.Permutation.Defs using (swp; swp-fakefin) public
+open import Plasmaduck.Counting.Permutation.Defs public using (swp; swp-fakefin)
 
 variable
     a b c : Level

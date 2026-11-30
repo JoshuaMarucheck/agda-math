@@ -1,24 +1,24 @@
-open import Relation.Binary.PropositionalEquality using (_≢_; ≢-sym; _≡_; inspect; cong; cong₂; subst; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Relation.Binary.PropositionalEquality using (_≢_; ≢-sym; _≡_; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Data.Nat using (ℕ; zero; suc; _+_; _∸_; _*_; _/_; _%_; _≤_; _≥_; _<_; _>_; s≤s; z≤n; s≤s⁻¹; NonZero)
-open import Data.Nat.Properties using (m+n∸n≡m; n∸n≡0; m∸n≤m; +-suc; +-comm; m≤n+m; ≤-refl; module ≤-Reasoning)
+open import Data.Nat.Properties using (m+n∸n≡m; n∸n≡0; m∸n≤m; +-suc; m≤n+m; ≤-refl; module ≤-Reasoning)
 open import Agda.Builtin.Nat using ()
-  renaming (div-helper to divₕ; mod-helper to modₕ)
+    renaming (div-helper to divₕ)
 
-open import Relation.Unary as U using (Pred)
+open import Relation.Unary as U using ()
 open import Relation.Binary.Core
-  using (_⇒_; _Preserves_⟶_; _Preserves₂_⟶_⟶_)
+    using (_⇒_)
 open import Relation.Binary.Bundles
 open import Relation.Binary.Definitions
 open import Relation.Binary.Consequences
-  using (mono₂⇒monoˡ; mono₂⇒monoʳ; flip-Connex; wlog)
+    using (flip-Connex)
 open import Relation.Binary.PropositionalEquality
 open import Relation.Binary.Structures
 
 open import Algebra.Definitions {A = ℕ} _≡_
-  hiding (LeftCancellative; RightCancellative; Cancellative)
+    hiding (LeftCancellative; RightCancellative; Cancellative)
 open import Algebra.Definitions
-  using (LeftCancellative; RightCancellative; Cancellative)
+    using (LeftCancellative; RightCancellative; Cancellative)
 open import Algebra.Structures {A = ℕ} _≡_
 
 

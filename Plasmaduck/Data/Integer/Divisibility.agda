@@ -11,7 +11,7 @@ open import Data.Nat.DivMod using (m%n<n)
 open import Data.Nat.Divisibility using (m%n≡0⇒n∣m) renaming (divides to dividesℕ)
 open import Data.Sign.Base as Sign using (Sign)
 import Data.Sign.Properties as SignProperties
-open import Data.Integer using (ℤ; 0ℤ; 1ℤ; +_; -_; -[1+_]; _+_; _-_; _*_; _/_; _%_; _/ℕ_; _%ℕ_; _≟_; NonZero; ≢-nonZero; ∣_∣; sign; _◃_)
+open import Data.Integer using (ℤ; 0ℤ; 1ℤ; +_; -_; -[1+_]; _+_; _-_; _*_; _/_; _%_; _%ℕ_; _≟_; NonZero; ≢-nonZero; ∣_∣; sign; _◃_)
 open import Data.Integer.Properties using (◃-inverse; +-identity; *-assoc; *-comm; *-identity; *-zero; *-cancelʳ-≡; abs-*; neg-distribˡ-*; ◃-distrib-*)
 open import Data.Integer.Divisibility using () renaming (_∣_ to _∣'_)
 

@@ -1,5 +1,5 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence)
 open import Function using (Congruent)
@@ -33,7 +33,7 @@ module RawFunctorEquality (𝔸 : RawCategory a b c) (𝔹 : RawCategory α β �
     -- This is a normal and sane thing to do, I assure you
     private
         module _ {ℓ₁ ℓ₂ : Level} {A : Set ℓ₁} {B : Set ℓ₂} where
-            open IsEquivalence (≈-isEquivalence {A = A} {B = λ _ → B}) using () renaming (refl to ≈-refl; sym to ≈-sym; trans to ≈-trans) public
+            open IsEquivalence (≈-isEquivalence {A = A} {B = λ _ → B}) public using () renaming (refl to ≈-refl; sym to ≈-sym; trans to ≈-trans)
 
     -- If we just jump into defining things, we need to use change-type to show that the functors are acting on the same items,
     -- which makes proving the equality hard at the end.
@@ -79,7 +79,7 @@ module RawFunctorEquality (𝔸 : RawCategory a b c) (𝔹 : RawCategory α β �
         where
             module _ {X Y : Object₂} where
                 open import Relation.Binary.Reasoning.Setoid (RawCategory.Morphism' 𝔹 X Y) public
-                open IsEquivalence (RawCategory.Morphism' 𝔹 X Y .Setoid.isEquivalence) using (reflexive) public
+                open IsEquivalence (RawCategory.Morphism' 𝔹 X Y .Setoid.isEquivalence) public using (reflexive)
 
     strong-≈-morph-map-eq : IsEquivalence strong-≈-morph-map
     strong-≈-morph-map-eq = record {
@@ -96,7 +96,7 @@ module RawFunctorEquality (𝔸 : RawCategory a b c) (𝔹 : RawCategory α β �
         where
             module _ {X Y : Object₂} where
                 open import Relation.Binary.Reasoning.Setoid (RawCategory.Morphism' 𝔹 X Y) public
-                open IsEquivalence (RawCategory.Morphism' 𝔹 X Y .Setoid.isEquivalence) using (reflexive) public
+                open IsEquivalence (RawCategory.Morphism' 𝔹 X Y .Setoid.isEquivalence) public using (reflexive)
 
 
     -- And now we define the actual relation we're using
@@ -130,7 +130,7 @@ module RawFunctorEquality (𝔸 : RawCategory a b c) (𝔹 : RawCategory α β �
         where
             module _ {X Y : Object₂} where
                 open import Relation.Binary.Reasoning.Setoid (RawCategory.Morphism' 𝔹 X Y) public
-                open IsEquivalence (RawCategory.Morphism' 𝔹 X Y .Setoid.isEquivalence) using (reflexive) public
+                open IsEquivalence (RawCategory.Morphism' 𝔹 X Y .Setoid.isEquivalence) public using (reflexive)
 
     ≈'-eq : IsEquivalence SameRawFunctor
     ≈'-eq = IsEquivalence-transferrable (discrete-setoid (RawFunctor 𝔸 𝔹)) same-rel-pf strong-≈-morph-map-eq
@@ -157,7 +157,7 @@ module RawFunctorEquality (𝔸 : RawCategory a b c) (𝔹 : RawCategory α β �
         where
             module _ {X Y : Object₂} where
                 open import Relation.Binary.Reasoning.Setoid (RawCategory.Morphism' 𝔹 X Y) public
-                open IsEquivalence (RawCategory.Morphism' 𝔹 X Y .Setoid.isEquivalence) using (reflexive) public
+                open IsEquivalence (RawCategory.Morphism' 𝔹 X Y .Setoid.isEquivalence) public using (reflexive)
 open RawFunctorEquality
 
 _≈'_ : {𝔸 : RawCategory a b c} {𝔹 : RawCategory α β γ} → Rel (RawFunctor 𝔸 𝔹) _
@@ -193,7 +193,7 @@ module RawFunctorComposition {𝔸 : RawCategory a b c} {𝔹 : RawCategory α �
     open RawFunctor using (mapₒ; mapₘ)
 
     module _ {ℓ₁' ℓ₂' : Level} {A : Set ℓ₁'} {B : Set ℓ₂'} where
-        open IsEquivalence (≈-isEquivalence {A = A} {B = λ _ → B}) using () renaming (refl to ≈-refl; sym to ≈-sym; trans to ≈-trans) public
+        open IsEquivalence (≈-isEquivalence {A = A} {B = λ _ → B}) public using () renaming (refl to ≈-refl; sym to ≈-sym; trans to ≈-trans)
 
     _∘'_ : RawFunctor 𝔹 ℂ → RawFunctor 𝔸 𝔹 → RawFunctor 𝔸 ℂ
     _∘'_ G F = record {
@@ -221,7 +221,7 @@ module RawFunctorComposition {𝔸 : RawCategory a b c} {𝔹 : RawCategory α �
 
             module _ {X Y : Object₃} where
                 open import Relation.Binary.Reasoning.Setoid (RawCategory.Morphism' ℂ X Y) public
-                open IsEquivalence (RawCategory.Morphism' ℂ X Y .Setoid.isEquivalence) using (reflexive) public
+                open IsEquivalence (RawCategory.Morphism' ℂ X Y .Setoid.isEquivalence) public using (reflexive)
 
             FG-same-morph-map : ≈-morph-map 𝔸 ℂ (G₁ ∘' F₁) (G₂ ∘' F₂) FG-same-obj-map
             FG-same-morph-map {X} {Y} f = begin
@@ -261,7 +261,7 @@ module FunctorComposition {𝔸 : Category a b c} {𝔹 : Category α β γ} {�
     open Functor using (mapₒ; mapₘ)
 
     module _ {ℓ₁' ℓ₂' : Level} {A : Set ℓ₁'} {B : Set ℓ₂'} where
-        open IsEquivalence (≈-isEquivalence {A = A} {B = λ _ → B}) using () renaming (refl to ≈-refl; sym to ≈-sym; trans to ≈-trans) public
+        open IsEquivalence (≈-isEquivalence {A = A} {B = λ _ → B}) public using () renaming (refl to ≈-refl; sym to ≈-sym; trans to ≈-trans)
 
     _∘_ : Functor 𝔹 ℂ → Functor 𝔸 𝔹 → Functor 𝔸 ℂ
     _∘_ G F = record {
@@ -306,8 +306,8 @@ open FunctorComposition
 ∘-right-id {𝔸 = 𝔸} {𝔹} {F} = (λ _ → ≡-refl) , (λ {X} {Y} f → Category.~-refl 𝔹)
 
 
-open RawFunctorEquality using (≈'-eq; RawFunctorSetoid) public
-open RawFunctorComposition using (_∘'_; ∘'-respects; RawFunctor-compose-func) public
+open RawFunctorEquality public using (≈'-eq; RawFunctorSetoid)
+open RawFunctorComposition public using (_∘'_; ∘'-respects; RawFunctor-compose-func)
 
-open FunctorEquality using (≈-eq; FunctorSetoid) public
-open FunctorComposition using (_∘_; ∘-respects; Functor-compose-func) public
+open FunctorEquality public using (≈-eq; FunctorSetoid)
+open FunctorComposition public using (_∘_; ∘-respects; Functor-compose-func)

@@ -1,12 +1,12 @@
 open import Level using (Level) renaming (zero to lzero)
 open import Relation.Binary.PropositionalEquality using (_≡_; cong; cong₂; subst; inspect; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Nullary using (¬_; Dec; yes; no)
+open import Relation.Nullary using (¬_; yes; no)
 open import Function using ()
 open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _*_; _/_; _%_; NonZero; ≢-nonZero; ≢-nonZero⁻¹; >-nonZero; _≟_; _≤_; _≥_; _<_; _>_; z≤n; s≤s; s≤s⁻¹)
+open import Data.Nat using (ℕ; zero; suc; pred; _*_; _/_; _%_; NonZero; ≢-nonZero; >-nonZero; _≟_; _≤_; _≥_; _<_; _>_; z≤n; s≤s; s≤s⁻¹)
 open import Data.Nat.Properties using (*-assoc; *-comm; *-identity; *-zero; m*n≡1⇒n≡1; ≤-reflexive; ≤-refl; <-≤-trans; ≤-trans; <-irrefl; *-mono-≤; *-monoˡ-<; *-cancelʳ-≡)
 open import Data.Nat.DivMod using (m%n<n; m*n/n≡m; /-congʳ; /-congˡ; n/n≡1; n/1≡n; m/n/o≡m/[n*o]; *-/-assoc)
 open import Data.Nat.Divisibility using (_∣_; divides; n/m≡quotient; *-monoˡ-∣; *-monoʳ-∣; m∣m*n; n∣m*n)
@@ -14,8 +14,8 @@ open import Algebra.Definitions {A = ℕ} _≡_
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (from-discrete-cong₂; discrete-setoid)
 open import Plasmaduck.Data.Empty using (⊥-irr-elim)
-open import Plasmaduck.Data.Nat using (sn≠0; n<sn; m*n*o=m*o*n; m<n*m; m=n*o⇒m/n=o; n=spn; *-nonZero; *-distribˡ-%; ≤-recompute; *-factor-nonZero; NonZero-recompute; *-/-exchange)
-open import Plasmaduck.Data.Nat.Divisibility using (∣-refl; ∣-reflexive; ∣-combine-%; ∣-mod-%; ∣-isPartialOrder; ∣-min; ∣-max; ∣-max'; ∣-trans; ∣-antisym; ∣⇒≤; 0-divisor; *-mono-∣; module ∣-Reasoning)
+open import Plasmaduck.Data.Nat using (sn≠0; n<sn; m*n*o=m*o*n; m<n*m; n=spn; *-nonZero; *-distribˡ-%; ≤-recompute; *-factor-nonZero; NonZero-recompute; *-/-exchange)
+open import Plasmaduck.Data.Nat.Divisibility using (∣-refl; ∣-reflexive; ∣-combine-%; ∣-mod-%; ∣-isPartialOrder; ∣-min; ∣-max; ∣-max'; ∣-trans; ∣-antisym; ∣⇒≤; 0-divisor; module ∣-Reasoning)
 open import Plasmaduck.Algebra.Lattice.Semilattice using (MeetSemilatticeWithExtrema)
 open import Plasmaduck.Relation.Equivalence using (irrelevant-cong)
 open import Plasmaduck.Util.Case using (case_of_)
@@ -187,7 +187,7 @@ gcd-semilattice = record {
         }
     }
 
-open MeetSemilatticeWithExtrema gcd-semilattice using () renaming (
+open MeetSemilatticeWithExtrema gcd-semilattice public using () renaming (
     ⊓-idem to gcd-idem;
     ⊓-assoc to gcd-assoc;
     ⊓-comm to gcd-comm;
@@ -197,7 +197,7 @@ open MeetSemilatticeWithExtrema gcd-semilattice using () renaming (
     ⊓-identity-proj₂ to gcd-zero-proj₂;
     ⊓-selective to gcd-selective;
     max≤ to 0∣n⇒n=0
-    ) public
+    )
 
 gcd-nonZeroˡ : ∀ m n .{{_ : NonZero m}} → NonZero (gcd m n)
 gcd-nonZeroˡ m@(suc m') n = ≢-nonZero λ gcd=0 → sn≠0 m' (∣-max' (subst (_∣ m) gcd=0 (gcd-∣₁ m n)))
@@ -409,7 +409,7 @@ private
 
                     gcd[nm]-nonZero : NonZero (gcd n m)
                     gcd[nm]-nonZero = gcd-nonZeroʳ n m
-open Div₂ using () renaming (//=//' to gcd-∣-swap)
+open Div₂ using ()
 
 *-distribʳ-gcd : _*_ DistributesOverʳ gcd
 *-distribʳ-gcd m n o = *-distribʳ-gcd-helper n o n ≤-refl m

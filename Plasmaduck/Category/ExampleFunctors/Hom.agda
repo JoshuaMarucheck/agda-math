@@ -1,13 +1,12 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level)
 import Function
 open import Data.Product using (_×_; _,_)
-open import Relation.Binary using (Setoid; IsEquivalence)
+open import Relation.Binary using (Setoid)
 
-open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; ContravariantFunctor; opposite-category)
-open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝟙; 𝐒𝐞𝐭𝐨𝐢𝐝)
+open import Plasmaduck.Category.Category using (Category; Functor; ContravariantFunctor; opposite-category)
+open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝐒𝐞𝐭𝐨𝐢𝐝)
 open import Plasmaduck.Category.ExampleCategories.Product using (restrict-bifunctor-left; restrict-bifunctor-right) renaming (_×_ to _×-category_)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂)
 
 
 

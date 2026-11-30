@@ -1,6 +1,6 @@
-open import Level using (Level) renaming (zero to lzero; suc to lsuc; _⊔_ to _⊔ℓ_)
+open import Level using (Level) renaming (suc to lsuc; _⊔_ to _⊔ℓ_)
 open import Relation.Binary using (Rel; Setoid; IsPartialOrder; IsEquivalence)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; SetoidFunction₂; _which-is-cong_; _which-is-cong₂_)
 open import Plasmaduck.Function.Properties using (Congruent₂)
@@ -30,20 +30,20 @@ record RawMeetSemilattice (α β γ : Level) : Set (lsuc α ⊔ℓ lsuc β ⊔�
         ≤-isPartialOrder : IsPartialOrder _≈_ _≤_
         ⊓-cong : Congruent₂ _≈_ _≈_ _≈_ _⊓_
 
-    open IsPartialOrder ≤-isPartialOrder using (antisym; ≤-respˡ-≈; ≤-respʳ-≈; ≤-resp-≈) renaming (
+    open IsPartialOrder ≤-isPartialOrder public using (antisym; ≤-respˡ-≈; ≤-respʳ-≈; ≤-resp-≈) renaming (
         reflexive to ≤-reflexive;
         refl to ≤-refl;
         trans to ≤-trans;
         isEquivalence to ≈-isEquivalence;
         isPreorder to ≤-isPreorder
-        ) public
-    open IsEquivalence ≈-isEquivalence using () renaming (
+        )
+    open IsEquivalence ≈-isEquivalence public using () renaming (
         reflexive to ≈-reflexive;
         refl to ≈-refl;
         sym to ≈-sym;
         trans to ≈-trans;
         isPartialEquivalence to ≈-isPartialEquivalence
-        ) public
+        )
 
     A-setoid : Setoid α β
     A-setoid = record {

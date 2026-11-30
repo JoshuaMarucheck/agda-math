@@ -1,15 +1,13 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc)
-open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl)
+open import Level using (Level; _⊔_)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence)
 open import Function using (Congruent)
-open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Data.Product using (_,_; proj₁; proj₂)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂)
-open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; opposite-category; opposite-functor; IsSidedInverse; module RawMorphismProperties)
+open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; module RawMorphismProperties)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Category.Functor.SimpleFunctors using (id-functor)
-open import Plasmaduck.Category.Functor.Properties using (RawFunctorSetoid; FunctorSetoid; Functor-compose-func) renaming (_∘_ to _∘-Functor_; _∘'_ to _∘-RawFunctor_)
-open import Plasmaduck.Function.Properties using (ExplicitlyCongruent; Congruent₂)
+open import Plasmaduck.Category.Functor.Properties using () renaming (_∘_ to _∘-Functor_; _∘'_ to _∘-RawFunctor_)
+open import Plasmaduck.Function.Properties using (Congruent₂)
 open import Plasmaduck.Category.CommutativeSquare using (commutative-square-compose; associate-middle)
 open import Plasmaduck.Relation.On using (on-preserves-equality)
 
@@ -276,7 +274,7 @@ module _ {𝔸 : Category a b c} {𝔹 : Category α β γ} {ℂ : Category ℓ�
                 open Category 𝔻 using (~-refl; ~-sym; ~-trans) renaming (_∘_ to _∘₄_)
                 module _ {X Y : Category.Object 𝔻} where
                     open import Relation.Binary.Reasoning.Setoid (Category.Morphism' 𝔻 X Y) public
-                    open IsEquivalence (Category.~-eq 𝔻 X Y) using (reflexive; refl; sym; trans) public
+                    open IsEquivalence (Category.~-eq 𝔻 X Y) public using (reflexive; refl; sym; trans)
 
 module _ {𝔸 : Category a b c} {𝔹 : Category α β γ} {ℂ : Category ℓ₁ ℓ₂ ℓ₃} where
     open Functor using (mapₒ; mapₘ; rawFunctor)

@@ -1,7 +1,7 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_) renaming (suc to lsuc)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence)
 open import Function using (Bijective; Injective; Surjective)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Product using (_,_; proj₁)
 open import Data.Sum using (inj₂)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; _which-is-cong₂_; _←₂_; SetoidFunction; _which-is-cong_; _←_; property-subset-setoid; flipSetoidFunction₂)
@@ -63,9 +63,6 @@ record IsGroup (rawGroup : RawGroup c ℓ) : Set (c ⊔ ℓ) where
     -- TODO Eventually I'd like to switch to using these, which use explicit inputs
     -- TOOD renamine id to e
     open import Algebra.Definitions _≈_ using (LeftCancellative; RightCancellative; Cancellative)
-    open import Algebra.Consequences.Setoid CarrierSetoid
-        using (comm∧cancelʳ⇒cancelˡ; comm∧distrʳ⇒distrˡ; comm∧distrˡ⇒distrʳ
-            ; comm⇒sym[distribˡ])
 
     assoc-middle = assoc-middle' _∙_ assoc (inj₂ (λ _ → ∙-cong refl))
 

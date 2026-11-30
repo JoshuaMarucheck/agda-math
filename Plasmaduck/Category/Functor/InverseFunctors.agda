@@ -1,17 +1,16 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_)
 open import Relation.Binary.PropositionalEquality using (_≡_) renaming (cong to ≡-cong; refl to ≡-refl)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 import Function
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Relation.Binary using (Setoid; IsEquivalence; Reflexive; Symmetric; Transitive; Sym; Trans)
+open import Data.Product using (Σ; _×_; _,_; proj₂)
+open import Relation.Binary using (Setoid; IsEquivalence; Reflexive; Sym; Trans)
 
 open import Plasmaduck.Data.Product using (×≡)
-open import Plasmaduck.Util.TypeChange using (change-type; change-type-relation-dependence-irrelevance'; change-type-swap-to-right)
-open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; ContravariantFunctor; opposite-category)
-open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝟙; 𝐒𝐞𝐭𝐨𝐢𝐝)
-open import Plasmaduck.Category.ExampleCategories.Product using (restrict-bifunctor-left; restrict-bifunctor-right) renaming (_×_ to _×-category_)
+open import Plasmaduck.Util.TypeChange using (change-type; change-type-relation-dependence-irrelevance')
+open import Plasmaduck.Category.Category using (Category; RawFunctor; Functor)
+open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝟙)
 open import Plasmaduck.Category.Functor.SimpleFunctors using (id-functor)
-open import Plasmaduck.Category.Functor.Properties using (module RawFunctorEquality; module FunctorEquality) renaming (_∘_ to _∘-Functor_; _≈_ to _≈-Functor_; ≈-eq to ≈-Functor-eq)
+open import Plasmaduck.Category.Functor.Properties using (module RawFunctorEquality; module FunctorEquality) renaming (_∘_ to _∘-Functor_; _≈_ to _≈-Functor_)
 
 {-
     This module defines an extremely strong form of category equality.

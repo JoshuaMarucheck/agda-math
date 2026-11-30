@@ -1,17 +1,12 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc)
-open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl)
+open import Level using (Level; _⊔_)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence)
 open import Function using (Congruent)
-open import Data.Product using (Σ; _×_; _,_)
+open import Data.Product using (Σ; _,_)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂)
-open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; opposite-category; opposite-functor; IsSidedInverse)
+open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; opposite-functor)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Category.Functor.SimpleFunctors using (id-functor; id-raw-functor)
-open import Plasmaduck.Category.Functor.Properties using (RawFunctorSetoid; FunctorSetoid; Functor-compose-func) renaming (_∘_ to _∘-Functor_; _∘'_ to _∘-RawFunctor_)
-open import Plasmaduck.Function.Properties using (ExplicitlyCongruent; Congruent₂)
-open import Plasmaduck.Category.CommutativeSquare using (commutative-square-compose)
-open import Plasmaduck.Relation.On using (on-preserves-equality)
+open import Plasmaduck.Category.Functor.Properties using () renaming (_∘_ to _∘-Functor_; _∘'_ to _∘-RawFunctor_)
 open import Plasmaduck.Category.Functor.NaturalTransformation using (RawNaturalTransformation; IsNaturalTransformation; NaturalTransformation; RawNaturalTransformation'; _*'_) renaming (id' to id-raw-natural-transformation; _≈'_ to _≈-RawNaturalTransformation_; _∘'_ to _∘-RawNaturalTransformation_)
 open import Plasmaduck.Category.UniversalMorphism using (UniversalMorphism; universal-morphism-everywhere-type; opposite-universal-morphism-everywhere-type; induced-functor)
 open import Plasmaduck.Category.ExampleFunctors.Hom using (Hom)
@@ -154,7 +149,7 @@ module _ {ℂ : Category a b c} {𝔻 : Category α β γ} where
                     open Category 𝔻 using () renaming (_∘_ to _∘₂_)
                     module _ {X Y : Category.Object ℂ} where
                         open import Relation.Binary.Reasoning.Setoid (Category.Morphism' ℂ X Y) public
-                        open IsEquivalence (Category.~-eq ℂ X Y) using (refl; sym; trans) public
+                        open IsEquivalence (Category.~-eq ℂ X Y) public using (refl; sym; trans)
 
             is-unit : IsNaturalTransformation raw-unit
             is-unit = record { commutes = λ {X} {Y} f → IsEquivalence.sym
@@ -184,7 +179,7 @@ module _ {ℂ : Category a b c} {𝔻 : Category α β γ} where
                     open Category 𝔻 using () renaming (_∘_ to _∘₂_)
                     module _ {X Y : Category.Object ℂ} where
                         open import Relation.Binary.Reasoning.Setoid (Category.Morphism' ℂ X Y) public
-                        open IsEquivalence (Category.~-eq ℂ X Y) using (refl; sym; trans) public
+                        open IsEquivalence (Category.~-eq ℂ X Y) public using (refl; sym; trans)
 
 
             G-equation : G-equation-type raw-pf
@@ -194,7 +189,7 @@ module _ {ℂ : Category a b c} {𝔻 : Category α β γ} where
                     open Category 𝔻 using () renaming (_∘_ to _∘₂_)
                     module _ {X Y : Category.Object 𝔻} where
                         open import Relation.Binary.Reasoning.Setoid (Category.Morphism' 𝔻 X Y) public
-                        open IsEquivalence (Category.~-eq 𝔻 X Y) using (refl; sym; trans) public
+                        open IsEquivalence (Category.~-eq 𝔻 X Y) public using (refl; sym; trans)
 
 
 

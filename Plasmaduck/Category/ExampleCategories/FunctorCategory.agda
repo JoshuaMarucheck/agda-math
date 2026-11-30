@@ -1,18 +1,12 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc)
-open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence)
+open import Level using (Level; _⊔_)
+open import Relation.Binary using (Setoid; Rel)
 open import Function using (Congruent)
-open import Data.Product using (_×_; _,_)
-open import Data.Bool using (Bool; true; false)
+open import Data.Bool using (Bool)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂)
-open import Plasmaduck.Category.Category using (Category; Functor; opposite-category; opposite-functor; IsSidedInverse)
+open import Plasmaduck.Category.Category using (Category; Functor)
 open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (discrete-category)
-open import Plasmaduck.Category.Functor.SimpleFunctors using (id-functor; constant-functor)
-open import Plasmaduck.Category.Functor.NaturalTransformation using (NaturalTransformation; NaturalTransformationSetoid) renaming (_≈_ to _≈-NaturalTransformation_; ≈-eq to ≈-NaturalTransformation-eq; id to id-NaturalTransformation; compose-func to NaturalTransformation-compose-func; ∘-assoc to ∘-NaturalTransformation-assoc; ∘-left-id to ∘-NaturalTransformation-left-id; ∘-right-id to ∘-NaturalTransformation-right-id)
-open import Plasmaduck.Category.Functor.Properties using (FunctorSetoid; Functor-compose-func)
-open import Plasmaduck.Function.Properties using (ExplicitlyCongruent; Congruent₂)
-open import Plasmaduck.Util.Case using (case_of_)
+open import Plasmaduck.Category.Functor.SimpleFunctors using (constant-functor)
+open import Plasmaduck.Category.Functor.NaturalTransformation using (NaturalTransformation; NaturalTransformationSetoid) renaming (id to id-NaturalTransformation; compose-func to NaturalTransformation-compose-func; ∘-assoc to ∘-NaturalTransformation-assoc; ∘-left-id to ∘-NaturalTransformation-left-id; ∘-right-id to ∘-NaturalTransformation-right-id)
 
 
 

@@ -1,19 +1,13 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; Transitive)
-open import Function using (flip; _∋_; Congruent)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (cong; Reveal_·_is_; [_])
+open import Relation.Binary using (Setoid; Rel; IsEquivalence)
+open import Function using (Congruent)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Nat using (z≤n; s≤s)
-open import Data.Nat.Properties using (<-irrefl; ≤-<-trans)
-open import Data.Fin using (Fin; zero; suc; _<_; toℕ; fromℕ<; _≤_)
+open import Data.Unit using (tt)
+open import Data.Fin using (Fin; zero; suc; _<_; _≤_)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; _←_; discrete-setoid; indiscrete-setoid; from-discrete-cong; into-indiscrete-cong)
-open import Plasmaduck.Relation.RelationVector using (module RelationList; module Flattening; module Mapping; tree→list; branch→cons; cons→branch; trans-flatten-branch; tree→list-branch→cons-same; _++_; []; _∷_; _∷'_; foldl)
-open import Plasmaduck.Function.Properties using (Congruent₂)
-open import Plasmaduck.Category.Category using (RawCategory; Category; ExtraRawFunctor; Functor; module CategoryProperties; module MakeFunctor; module MakeFunctor'; opposite-category)
+open import Plasmaduck.Relation.RelationVector using ([]; _∷_)
+open import Plasmaduck.Category.Category using (RawCategory; Category; Functor; opposite-category)
 open import Plasmaduck.Category.Diagram using (module CommutativeSquare; module Diagram)
 open import Plasmaduck.Category.CommutativeSquare using (commutative-square-compose)
 
@@ -106,9 +100,9 @@ module CommaCategory
                 morph→diagram-functor = Diagram.make-diagram-functor CommutativeSquareBaseMorphism ℂ (map-obj x y) (map-morph x y f g) is-valid
 
             open Category commutative-square using () renaming (_∘_ to _∘□_)
-            open Category 𝔸                  using () renaming (_∘_ to _∘a_)
-            open Category 𝔹                  using () renaming (_∘_ to _∘b_)
-            open Category ℂ                  using () renaming (_∘_ to _∘c_)
+            open Category 𝔸 using () renaming (_∘_ to _∘a_)
+            open Category 𝔹 using () renaming (_∘_ to _∘b_)
+            open Category ℂ using () renaming (_∘_ to _∘c_)
 
             identity : (x : Obj) → Morph x x
             identity obj@(A , B , h) = id 𝔸 A , id 𝔹 B , P→commutative thing
@@ -136,7 +130,7 @@ module CommaCategory
                         where
                             open import Relation.Binary.Reasoning.Setoid (Category.Morphism' ℂ (diagram-embedₒ zero) (diagram-embedₒ three))
                             module _ {X Y : Category.Object ℂ} where
-                                open Setoid (Category.Morphism' ℂ X Y) using (refl; sym; trans) public
+                                open Setoid (Category.Morphism' ℂ X Y) public using (refl; sym; trans)
 
 
             concat : {x y z : Obj} → Morph y z → Morph x y → Morph x z
@@ -158,7 +152,7 @@ module CommaCategory
 
                     module _ {a b : Category.Object ℂ} where
                         open import Relation.Binary.Reasoning.Setoid (Category.Morphism' ℂ a b) public
-                        open Setoid (Category.Morphism' ℂ a b) using (refl; sym; trans) public
+                        open Setoid (Category.Morphism' ℂ a b) public using (refl; sym; trans)
 
                     pf : P
                     pf = begin

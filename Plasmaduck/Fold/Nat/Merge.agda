@@ -1,41 +1,38 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; _≗_; inspect; cong; cong₂; Reveal_·_is_; [_]; ≢-sym) renaming (subst to ≡-subst; refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level; _⊔_)
+open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; _≗_; cong; cong₂; Reveal_·_is_; [_]; ≢-sym) renaming (subst to ≡-subst; refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; IsDecTotalOrder; tri<; tri≈; tri>)
+open import Relation.Binary using (Setoid; Rel)
 import Relation.Unary as Unary
 open import Relation.Nullary using (¬_; Dec; yes; no)
-open import Function using (_∘_; _∋_; Bijective; Bijection; Injective; Surjective)
+open import Function using (_∘_; Bijective; Bijection; Injective; Surjective)
 open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Unit using (⊤; tt)
+open import Data.Unit using (tt)
 open import Data.Maybe using (Maybe; just; nothing)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Bool using (Bool; true; false)
-open import Data.Nat using (ℕ; zero; suc; _≟_; _≤_; _<_; _>_; _<?_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_; _*_; NonZero; >-nonZero)
+open import Data.Sum using (inj₁; inj₂)
+open import Data.Nat using (ℕ; zero; suc; _≟_; _≤_; _<_; _>_; _<?_; s≤s; s≤s⁻¹; _∸_; _+_; _*_; NonZero)
 open import Data.Nat.DivMod using (_%_; _/_; [m+kn]%n≡m%n; m<n⇒m%n≡m)
-open import Data.Nat.Properties using (module ≤-Reasoning; <-cmp; suc-pred; ≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; ≰⇒≥; <⇒≱; ≮⇒≥; <⇒≤; <⇒≢; ≤∧≢⇒<; ≤-antisym; <-irrefl; +-mono-≤; +-mono-<; ∸-mono; +-suc; +-comm; +-assoc; m≤n+m; m∸n≤m; m≤m+n; m+n≤o⇒m≤o; m+n≤o⇒n≤o; m+n∸n≡m; m+[n∸m]≡n; +-∸-assoc; ∸-monoʳ-<; m∸[m∸n]≡n; ∸-cancelʳ-<)
+open import Data.Nat.Properties using (≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; ≮⇒≥; <⇒≢; ≤∧≢⇒<; <-irrefl; +-comm; m≤n+m; m+n∸n≡m)
 open import Data.List using (List; []; _∷_; _∷ʳ_; length)
 open import Data.List.Relation.Unary.All as All using (All)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; SetoidFunction₂; _which-is-cong₂_; _←₂_; SetoidFunction; _which-is-cong_; _←_; property-subset-setoid)
-open import Plasmaduck.Function.Properties using (module SingleOperator; assoc-middle; exchange-middle)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; SetoidFunction₂; _which-is-cong₂_; SetoidFunction; _which-is-cong_; property-subset-setoid)
+open import Plasmaduck.Function.Properties using (exchange-middle)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Data.FakeFin using (FakeFin; realize; falsify; realize-bijection; falsify-bijection; falsify-realize; realize-falsify)
+open import Plasmaduck.Data.FakeFin using (FakeFin)
 open import Plasmaduck.Data.Squash using (Squash; squash; squash-irrelevant)
 open import Plasmaduck.Data.Empty using (⊥-irr-elim)
-open import Plasmaduck.Data.Nat using (≤-recompute; n≤n; n≤sn; n<sn; ∸-cancelˡ-<; ≤⇒<≡; ∸-suc; m∸n+n≡m; m∸n∸o≡m∸[n+o]; s≡s⁻¹; [m*n+i]/n=i)
+open import Plasmaduck.Data.Nat using (≤-recompute; n≤sn; n<sn; ∸-cancelˡ-<; m∸n+n≡m; s≡s⁻¹; [m*n+i]/n=i)
 open import Plasmaduck.Fold.Nat.Foldl using (foldl; foldl-pop-first-lemma; foldl-carrying-lemma; foldl-local-carrying-lemma; foldl-all-lemma)
-open import Plasmaduck.Data.List using (drop-lookup; All-concat; liat; unsnoc; liat∷ʳunsnoc; All-liat; All-get-unsnoc; length-liat)
-open import Plasmaduck.Data.Product using (Σ≡; ×≡; proj₁≡; uncurry; curry)
-open import Plasmaduck.Util.TypeChange using (change-type-input-dependence-irrelevance)
-open import Plasmaduck.Relation.Equivalence using (irrelevant-cong; irrelevant-cong₂)
-open import Plasmaduck.Function.Bijection using (_∘-bijective_; id-bijective; bijective-is-functional; _∘-bijection_; module InverseFunction)
+open import Plasmaduck.Data.List using (liat; unsnoc; liat∷ʳunsnoc; All-liat; All-get-unsnoc; length-liat)
+open import Plasmaduck.Data.Product using (Σ≡; proj₁≡)
+open import Plasmaduck.Function.Bijection using (_∘-bijective_; module InverseFunction)
 open import Plasmaduck.Function.Properties using (DistributiveFunction; Associative; Commutative; LeftIdentity; Identity; Congruent₂)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; _which-is-cong₂_; SetoidFunction; _which-is-cong_; maybe-setoid; maybe-rel-just; maybe-rel-nothing)
 open import Plasmaduck.Counting.Permutation.FlipPermutation using (decompose-permutation; is-permutation-decomposition; decompose-permutation-valid)
 open import Plasmaduck.Counting.Permutation.FlipList using (flip; FlipList; IsValidFlipList; flip-swap-using-list; flip-swap-using-list-pop-last)
-open import Plasmaduck.Counting.Permutation.Defs using (IsNFuncLower; IsNFuncUpper; IsNFunc; IsNFuncPermutation; swp; swp-helper)
+open import Plasmaduck.Counting.Permutation.Defs using (IsNFuncLower; IsNFuncUpper; IsNFunc; IsNFuncPermutation; swp)
 open import Plasmaduck.Counting.Permutation.Swap using (swp-no-match⇒id)
 
 
@@ -637,13 +634,13 @@ module Reindex (I-setoid : Setoid α ℓ) where
         {n : ℕ} {f : ℕ → I}
         (bind'-bijective : BijectiveBinding n f)
         where
-        open InverseFunction {s₁ = discrete-setoid (FakeFin n)} {I-setoid} (record {to = bind' n f; cong = from-discrete-cong I-setoid (bind' n f); bijective = bind'-bijective})
+        open InverseFunction {s₁ = discrete-setoid (FakeFin n)} {I-setoid} (record {to = bind' n f; cong = from-discrete-cong I-setoid (bind' n f); bijective = bind'-bijective}) public
             using (is-right-inv)
             renaming (
-            inv to inverse;
-            inv-congruent to inverse-cong;
-            inv-bijective to inverse-bijective
-            ) public
+                inv to inverse;
+                inv-congruent to inverse-cong;
+                inv-bijective to inverse-bijective
+                )
 
         inverse-func : SetoidFunction I-setoid (discrete-setoid (FakeFin n))
         inverse-func = inverse which-is-cong inverse-cong
@@ -653,7 +650,7 @@ module Reindex (I-setoid : Setoid α ℓ) where
         unbind-bind' g i i<n with i <? n
         ... | no i≮n = ⊥-irr-elim (i≮n i<n)
         ... | yes _ = is-right-inv (g i)
-    open BijectiveBinding using (unbind-bind') public
+    open BijectiveBinding public using (unbind-bind')
 
     module ReindexProof
         (A-setoid : Setoid b ℓ₁)
@@ -753,7 +750,7 @@ module Reindex (I-setoid : Setoid α ℓ) where
 
                 open import Relation.Binary.Reasoning.Setoid A-setoid hiding (start)
 
-    open ReindexProof using (reindex; reindex') public
+    open ReindexProof public using (reindex; reindex')
 {-
     TODO:
     - fold commutativity? like (fold n (fold m things) = fold m (fold n flipped-things)) or like, if combine is commutative then you can reindex or swap indices or something?
@@ -892,4 +889,4 @@ module AddIdentity
 
 open MergeSubstitute public
 open MergeOnSetoid public
-open Reindex using (bind'; reindex) public
+open Reindex public using (bind'; reindex)

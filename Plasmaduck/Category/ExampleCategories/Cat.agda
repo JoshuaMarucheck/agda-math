@@ -1,11 +1,9 @@
 open import Level using (Level; _⊔_) renaming (suc to lsuc)
 open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence)
-open import Function using (Congruent)
-open import Data.Product using (_×_; _,_)
+open import Relation.Binary using (Setoid; Rel)
+open import Data.Product using (_,_)
 
 open import Plasmaduck.Category.Category using (Category; Functor)
-open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Category.Functor.SimpleFunctors using (id-functor)
 open import Plasmaduck.Category.Functor.Properties using (FunctorSetoid; Functor-compose-func)
 

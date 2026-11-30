@@ -1,12 +1,10 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level)
 import Function
-open import Data.Product using (_×_; _,_)
-open import Relation.Binary using (Setoid; IsEquivalence)
+open import Relation.Binary using (Setoid)
 
-open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; ContravariantFunctor; opposite-category)
-open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝟙; 𝐒𝐞𝐭𝐨𝐢𝐝)
+open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor)
+open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝟙)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂)
 
 
 
@@ -16,7 +14,7 @@ variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 module ObjectPicker (ℂ : Category a b c) where
-    open Category ℂ using (Object; id; ~-refl; ~-sym; ~-trans)
+    open Category ℂ using (Object; id; ~-refl; ~-sym)
 
     object-picker : Object → Functor 𝟙 ℂ
     object-picker X = record {

@@ -6,25 +6,24 @@ open import Relation.Binary as Binary using (Setoid)
 open import Function using (_∘_; Surjection; Bijection; Injective; Surjective)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Unit using (tt)
-open import Data.Product using (Σ; _×_; _,_; _,′_; proj₁; proj₂)
+open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Fin using (Fin; toℕ; fromℕ<) renaming (zero to fin-zero; suc to fin-suc)
-open import Data.Fin.Properties using (toℕ<n; toℕ-fromℕ<; fromℕ<-toℕ; fromℕ<-cong; toℕ-injective)
-open import Data.Nat using (ℕ; zero; suc; pred; _+_; _∸_; _*_; _≤_; _≥_; _<_; _>_; _≤?_; _<?_; _!; s≤s; s≤s⁻¹; _≟_; NonZero; nonZero; ≢-nonZero; ≢-nonZero⁻¹; >-nonZero⁻¹; NonTrivial; n>1⇒nonTrivial; nonTrivial⇒nonZero; nonTrivial⇒n>1)
-open import Data.Nat.Properties using (+-suc; suc-injective; *-comm; +-cancel-≡; +-mono-≤; ∸-mono; m≤m+n; ≤-reflexive; ≤-refl; ≤-trans; <-trans; <-≤-trans; ≤-<-trans; <-irrefl; <⇒≤; n<1⇒n≡0; ≤∧≢⇒<; m<m*n; m≤n+m; _!≢0; module ≤-Reasoning)
-open import Data.Nat.Divisibility using (_∣_; divides; _∣?_; quotient>1)
+open import Data.Fin using (Fin; toℕ; fromℕ<)
+open import Data.Fin.Properties using (toℕ<n; toℕ-fromℕ<; toℕ-injective)
+open import Data.Nat using (ℕ; zero; suc; pred; _+_; _∸_; _*_; _≤_; _<_; _>_; _≤?_; _<?_; _!; s≤s; s≤s⁻¹; _≟_; NonZero; nonZero; ≢-nonZero; ≢-nonZero⁻¹; >-nonZero⁻¹; NonTrivial; n>1⇒nonTrivial; nonTrivial⇒nonZero; nonTrivial⇒n>1)
+open import Data.Nat.Properties using (+-suc; suc-injective; *-comm; +-cancel-≡; +-mono-≤; ∸-mono; ≤-reflexive; ≤-refl; ≤-trans; <-trans; <-≤-trans; ≤-<-trans; <-irrefl; <⇒≤; n<1⇒n≡0; ≤∧≢⇒<; m<m*n; m≤n+m; _!≢0; module ≤-Reasoning)
+open import Data.Nat.Divisibility using (_∣_; divides; quotient>1)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid; discrete-setoid; from-discrete-cong)
 open import Plasmaduck.Data.Nat.Divisibility using (∣-dec; ∣-reflexive; ∣-refl; ∣-trans; m≤n⇒¬m∣1+n!)
-open import Plasmaduck.Data.Nat using (n<sn; n=spn; NonTrivial-divisor; nonTrivial⇒pred-nonZero; nonZero⇒suc-nonTrivial; ≠0∧≠1⇒nonTrivial; m∣n⇒m≤n; m<n*m; n≤sn; ≤-cmp; decide-range; n≤n!; n<n!; <≤-find; ∸-suc; m∸n+n≡m)
+open import Plasmaduck.Data.Nat using (n<sn; NonTrivial-divisor; nonZero⇒suc-nonTrivial; ≠0∧≠1⇒nonTrivial; m∣n⇒m≤n; m<n*m; n≤sn; ≤-cmp; n≤n!; n<n!; <≤-find; ∸-suc; m∸n+n≡m)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Util.Negation using (¬¬-lift; dec⇒¬¬-flatten)
+open import Plasmaduck.Util.Negation using (¬¬-lift)
 open import Plasmaduck.Counting.Counting using (any'; fin-setoid)
 open import Plasmaduck.Function.Surjectionish using (Surjectionish)
 open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection)
-open import Plasmaduck.Relation.Defs using (CongruentProperty)
 open import Plasmaduck.Property.Defs using (any-type)
-open import Plasmaduck.Data.Nat.GCD using (gcd; _//_; gcd-distribˡ₁-*; //-factor; gcd-nonZero⁻¹; gcd-zero-proj₁; gcd-∣₁; gcd≤₁; gcd=id₁⇒∣; gcd=id₂⇒∣; coprime-delete₁; coprime-delete₂; GCDCoprime)
+open import Plasmaduck.Data.Nat.GCD using (gcd; _//_; //-factor; gcd-zero-proj₁; gcd-∣₁; gcd≤₁; gcd=id₁⇒∣; coprime-delete₁; GCDCoprime)
 
 
 
@@ -400,18 +399,18 @@ module PrimeGeneration where
 
     open Lemmas
     open import Plasmaduck.Counting.Generators Prime (λ n → Composite n ⊎ Trivial n) using (module ExistsToCeil)
-    open ExistsToCeil Prime∨Composite find-prime find-prime-is-forward find-prime-is-prime using (module WithContradicition) renaming (
+    open ExistsToCeil Prime∨Composite find-prime find-prime-is-forward find-prime-is-prime public using (module WithContradicition) renaming (
         gen to π;
         P[gen] to Prime[π];
         Q-middle-gen to Composite∨Trivial[π-skip];
         count to count-primes;
         restricted-gen to π-restricted
-        ) public
-    open WithContradicition contradict-prime-composite-trivial using () renaming (
+        )
+    open WithContradicition contradict-prime-composite-trivial public using () renaming (
         gen-count to π-count;
         count-gen to count-π;
         restricted-gen-bijective to π-restricted-bijective
-        ) public
+        )
 open PrimeGeneration public
 
 module Thing where

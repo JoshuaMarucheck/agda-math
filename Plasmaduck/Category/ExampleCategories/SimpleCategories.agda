@@ -1,4 +1,4 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
 open import Relation.Binary.PropositionalEquality using (_≡_; cong; Reveal_·_is_) renaming (refl to ≡-refl)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Binary using (Setoid)
@@ -6,7 +6,7 @@ open import Function using (flip)
 open import Data.Unit using (⊤; tt)
 open import Data.Empty using (⊥)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; indiscrete-setoid; ×-setoid; SetoidFunctionSetoid; SetoidFunction) renaming (_∘'_ to _∘-setoid_)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; indiscrete-setoid; SetoidFunctionSetoid; SetoidFunction) renaming (_∘'_ to _∘-setoid_)
 open import Plasmaduck.Category.Category using (Category)
 open import Plasmaduck.Function using (≈-isEquivalence)
 

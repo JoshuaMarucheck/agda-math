@@ -1,21 +1,19 @@
-open import Level using (Level) renaming (_⊔_ to _⊔ℓ_; zero to lzero)
+open import Level using (Level) renaming (zero to lzero)
 open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; _≗_; cong; cong₂; subst; subst₂; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence; Reflexive; Symmetric; Transitive; Irreflexive; Asymmetric)
-open import Relation.Nullary using (¬_; Dec; yes; no; contraposition)
+open import Relation.Nullary using (¬_; Dec; yes; no)
 open import Function using (_∘_; Congruent; Bijective; Bijection)
 open import Data.Bool using (_∨_)
 open import Data.Empty using (⊥)
 open import Data.Unit using (tt)
-open import Data.Maybe using (just; nothing)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _≥_; _<_; _>_; _<?_; _≮_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_; _*_; _^_; NonZero; >-nonZero; >-nonZero⁻¹; ≢-nonZero; ≢-nonZero⁻¹; NonTrivial; n>1⇒nonTrivial; nonTrivial⇒n>1; _⊔_; _⊔′_; _⊓_; _⊓′_)
-open import Data.Nat.DivMod using (_%_; _/_; /-congʳ; %-congˡ; %-congʳ; m<n⇒m/n≡0; m<n*o⇒m/o<n; m/n*n≡m; m*n/n≡m; m≡m%n+[m/n]*n; m%n%n≡m%n; m%n<n; m<n⇒m%n≡m; m/n<m; n/1≡n; n%1≡0; %-distribˡ-+; m*n%n≡0)
+open import Data.Sum using (inj₁; inj₂)
+open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _≥_; _<_; _>_; _<?_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_; _*_; _^_; NonZero; >-nonZero; >-nonZero⁻¹; ≢-nonZero; ≢-nonZero⁻¹; NonTrivial; n>1⇒nonTrivial; _⊔_; _⊔′_)
+open import Data.Nat.DivMod using (_%_; _/_; /-congʳ; %-congˡ; %-congʳ; m<n⇒m/n≡0; m≡m%n+[m/n]*n; m%n%n≡m%n; m%n<n; m<n⇒m%n≡m; n%1≡0; %-distribˡ-+; m*n%n≡0)
 open import Data.Nat.Divisibility using (divides; _∣_; ∣-trans)
-open import Data.Nat.Properties using (module ≤-Reasoning; ≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; <⇒≤; <-irrefl; <-asym; +-mono-≤; +-mono-<; +-mono-≤-<; +-mono-<-≤; *-mono-≤; ∸-mono; +-suc; +-comm; +-assoc; +-identity; *-comm; *-assoc; *-identity; *-zero; ≤∧≢⇒<; m≤m+n; m≤n+m; m+n∸m≡n; m+n∸n≡m; n≤0⇒n≡0; n<1⇒n≡0; m*n≢0⇒m≢0; m*n≢0⇒n≢0; m*n≡0⇒m≡0∨n≡0; m≤m*n; ⊔≡⊔′; m≤m⊔n; m≤n⊔m)
-open import Data.List using (List; length; lookup; drop; _++_; reverse; map; concat)
-open import Data.List.Properties using (map-cong)
+open import Data.Nat.Properties using (module ≤-Reasoning; ≤-reflexive; ≤-refl; ≤-trans; <-≤-trans; <-trans; <⇒≤; <-irrefl; <-asym; +-mono-≤; *-mono-≤; ∸-mono; +-suc; +-comm; +-assoc; +-identity; *-comm; *-assoc; *-identity; *-zero; ≤∧≢⇒<; m≤n+m; m+n∸n≡m; n<1⇒n≡0; m*n≢0⇒m≢0; m*n≢0⇒n≢0; m*n≡0⇒m≡0∨n≡0; m≤m*n; ⊔≡⊔′; m≤m⊔n; m≤n⊔m)
+open import Data.List using (List; drop; map)
 open import Data.List.Relation.Unary.All using (All)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; _which-is-cong₂_; _which-is-cong_; discrete-function-setoid)
@@ -23,21 +21,17 @@ open import Plasmaduck.SetoidExperiment.On using (setoid-on)
 open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Data.Empty using (⊥-irr-elim)
-open import Plasmaduck.Data.FakeFin using (FakeFin)
-open import Plasmaduck.Data.Squash using (Squash; squash; squash-irrelevant)
-open import Plasmaduck.Data.Nat using (¬NonZero⇒is-zero; NonZero-recompute; *-nonZero; ^-nonZero; ≤-recompute; ≤-cmp; n≤n; n≤sn; n<sn; ∸-suc; +-∸-telescope; n=spn; m+[n∸m]≡n; m∸n+n≡m; m≤n⇒m∸n≡0; m+m*n=m*sn; m*n*o=m*o*n; m≠0∧n≠0⇒m*n≠0; m∣n⇒n%m≡0; *-distribʳ-%; *-distribˡ-%; %-cong; [[m%n]/o]%p=[m/o]%p; [m+kn]/n≡k+m/n; 0%n=0; ⊔≥₁; ⊔≥₂; m%n%o=m%n; m%n%o=m%o; missing-part-<; %-/*-commute)
-open import Plasmaduck.Data.Product using (Σ≡; ×≡; proj₁≡)
+open import Plasmaduck.Data.Nat using (NonZero-recompute; *-nonZero; ^-nonZero; ≤-recompute; ≤-cmp; n≤sn; n<sn; ∸-suc; +-∸-telescope; n=spn; m+[n∸m]≡n; m∸n+n≡m; m≤n⇒m∸n≡0; m+m*n=m*sn; m*n*o=m*o*n; m≠0∧n≠0⇒m*n≠0; m∣n⇒n%m≡0; *-distribˡ-%; %-cong; [[m%n]/o]%p=[m/o]%p; [m+kn]/n≡k+m/n; 0%n=0; ⊔≥₁; ⊔≥₂; m%n%o=m%n; m%n%o=m%o; %-/*-commute)
 open import Plasmaduck.Data.PropositionalEquality using (≗-eq; module ≗-Properties)
 open import Plasmaduck.Util.TypeChange using (change-type)
 open import Plasmaduck.Util.Case using (inspect-case_of_)
 open import Plasmaduck.Function.Properties using (Congruent₂; LeftInverse; RightInverse)
 open import Plasmaduck.Function.Bijection using (_∘-bijection_)
-open import Plasmaduck.Counting.Counting using (HasSize; IsFinite)
-open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty)
+open import Plasmaduck.Counting.Counting using (HasSize)
+open import Plasmaduck.Relation.Defs using (CongruentProperty)
 
-open import Plasmaduck.Fold.Nat.Foldl using (foldl)
 open import Plasmaduck.Fold.Nat.Merge using (merge; merge-pop-first; module MergeSubstitute; module MergeOnSetoid)
-open import Plasmaduck.Data.Nat.CeilingDivMod using (_/ᶜ_; _%ᶜ_; m=m/ᶜn*n∸m%ᶜn; m/ᶜn<m; m≤m/ᶜn*n)
+open import Plasmaduck.Data.Nat.CeilingDivMod using (_/ᶜ_; m/ᶜn<m; m≤m/ᶜn*n)
 
 
 
@@ -83,12 +77,12 @@ infix 4 _~_
 _~_ : Rel InfiniteVector lzero
 _~_ = _≗_
 
-open ≗-Properties {A = ℕ} {B = ℕ} using () renaming (
+open ≗-Properties {A = ℕ} {B = ℕ} public using () renaming (
     ≗-refl to ~-refl;
     ≗-sym to ~-sym;
     ≗-trans to ~-trans;
     ≗-eq to ~-eq
-    ) public
+    )
 
 infix 4 _≺_
 _≺_ : Rel InfiniteVector lzero

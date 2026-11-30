@@ -1,12 +1,12 @@
-open import Relation.Binary.PropositionalEquality using (_≡_; cong; inspect; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; inspect; [_]) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Data.Product using (proj₁; proj₂)
 open import Data.Bool using (true; false)
 open import Data.Nat as ℕ using (ℕ; zero; suc; s≤s⁻¹)
 open import Data.Sign.Base as Sign using (Sign)
 import Data.Sign.Properties as SignProperties
-open import Data.Integer using (ℤ; 0ℤ; +_; -_; -[1+_]; _+_; _-_; _*_; _/_; _%_; _/ℕ_; _%ℕ_; NonZero; ∣_∣; sign; _◃_)
-open import Data.Integer.Properties using (pos-+; +-assoc; +-comm; +-identity; +-inverse; +-injective; +◃n≡+n; -◃n≡-n; ◃-distrib-+; neg-distrib-+)
+open import Data.Integer using (ℤ; 0ℤ; +_; -_; -[1+_]; _+_; _-_; _*_; _/_; _%_; _%ℕ_; NonZero; ∣_∣; sign; _◃_)
+open import Data.Integer.Properties using (+-assoc; +-comm; +-identity; +-inverse; +◃n≡+n; -◃n≡-n; ◃-distrib-+)
 open import Data.Integer.DivMod using (a≡a%n+[a/n]*n)
 
 open import Plasmaduck.Data.Bool using (form-T-true)
@@ -27,10 +27,10 @@ i/j*j=i-i%j i j =
     where open ≡-Reasoning
 
 module _ (d : ℕ) .{{_ : ℕ.NonZero d}} where
-    open import Data.Nat.DivMod using ([m+kn]%n≡m%n; [m+n]%n≡m%n; n%n≡0; m<n⇒m%n≡m; m%n≤n; m%n%n≡m%n)
-    open import Data.Nat.Properties as Nat using (<ᵇ⇒<; ≤-refl; <⇒≤)
+    open import Data.Nat.DivMod using ([m+n]%n≡m%n; n%n≡0; m<n⇒m%n≡m; m%n≤n)
+    open import Data.Nat.Properties as Nat using (<ᵇ⇒<; <⇒≤)
     open import Plasmaduck.Data.Nat using (m∸n<m; ¬<ᵇ⇒≥; ∸-suc; [m∸n]%n≡m%n)
-    open import Plasmaduck.Number.NatModSetoid d using (∸-partial-cong; minus-is-∸; _≃_; m%mod≃m; minus-cong) renaming (_-_ to _-mod_)
+    open import Plasmaduck.Number.NatModSetoid d using (∸-partial-cong; _≃_; m%mod≃m)
     open ≡-Reasoning
 
     -1+m%ℕd=nat-thing : ∀ m → -[1+ m ] %ℕ d ≡ (d ℕ.∸ (suc m ℕ.% d)) ℕ.% d

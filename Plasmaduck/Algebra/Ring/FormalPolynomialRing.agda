@@ -1,32 +1,28 @@
 open import Level using (Level; _⊔_)
 open import Relation.Binary.PropositionalEquality using (subst; _≡_; _≢_; _≗_; module ≡-Reasoning) renaming (cong to ≡-cong; cong₂ to ≡-cong₂; refl to ≡-refl; sym to ≡-sym)
-open import Relation.Binary using (Setoid; Rel; Decidable; IsEquivalence; Reflexive; Symmetric; Transitive)
+open import Relation.Binary using (Setoid; Rel; Decidable; IsEquivalence)
 open import Relation.Nullary using (¬_)
 open import Relation.Nullary.Decidable using (Dec; yes; no)
 open import Function using (_∘_; Congruent; Bijective)
 open import Data.Empty using (⊥; ⊥-elim; ⊥-elim-irr)
 open import Data.Bool using (Bool; true; false; if_then_else_)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; _>_; _<_; _≤_; _≥_; _≤?_; _<?_; _≤ᵇ_; _<ᵇ_; _≡ᵇ_; z≤n; s≤s; s≤s⁻¹; NonZero; >-nonZero) renaming (zero to zeroℕ; suc to sucℕ; pred to predℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _*_ to _*ℕ_; _/_ to _/ℕ_; _%_ to _%ℕ_; _^_ to _^ℕ_; _⊓_ to _⊓ℕ_; _⊔_ to _⊔ℕ_)
-open import Data.Nat.Properties using (≤-refl; ≤-reflexive; ≤-trans; ≤-antisym; m≤n+m; m≤n⇒m≤n+o; m≤o∸n⇒m+n≤o; ≤∧≢⇒<; ≤⇒≤ᵇ; ≤ᵇ⇒≤; ≡⇒≡ᵇ; ∸-mono; ∸-+-assoc; +-∸-assoc; n∸n≡0; m∸n≤m; ≰⇒>; ≮⇒≥; ∸-monoˡ-≤; m≤m⊔n; m≤n⊔m; <-irrefl; +-mono-≤; *-mono-≤; n<1⇒n≡0; module ≤-Reasoning) renaming (+-comm to +ℕ-comm)
+open import Data.Product using (_,_; proj₁; proj₂)
+open import Data.Sum using (inj₁; inj₂)
+open import Data.Nat using (ℕ; _>_; _<_; _≤_; _≥_; _<?_; _≤ᵇ_; _≡ᵇ_; z≤n; s≤s; s≤s⁻¹; NonZero) renaming (zero to zeroℕ; suc to sucℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _*_ to _*ℕ_; _/_ to _/ℕ_; _%_ to _%ℕ_)
+open import Data.Nat.Properties using (≤-refl; ≤-reflexive; ≤-trans; ≤-antisym; m≤n+m; m≤o∸n⇒m+n≤o; ≤∧≢⇒<; ≤⇒≤ᵇ; ≤ᵇ⇒≤; n∸n≡0; m∸n≤m; ≮⇒≥; <-irrefl; +-mono-≤; *-mono-≤; n<1⇒n≡0; module ≤-Reasoning) renaming (+-comm to +ℕ-comm)
 open import Data.Nat.DivMod using (%-congˡ; m%n<n; m<n*o⇒m/o<n; m≡m%n+[m/n]*n; [m+kn]%n≡m%n; m<n⇒m%n≡m; m<n⇒m/n≡0)
-open import Relation.Binary.Reasoning.Syntax using (module ≤-syntax; module end-syntax)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; SetoidFunction; _which-is-cong_; discrete-setoid; from-discrete-cong)
 open import Plasmaduck.Function.Properties using (Congruent₂; Associative; Commutative; LeftIdentity; RightIdentity; Identity; _DistributesOverˡ_; _DistributesOverʳ_; _DistributesOver_)
 open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective)
-open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty)
-open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃)
 open import Plasmaduck.Data.Empty using (⊥-recompute)
-open import Plasmaduck.Data.Squash using (Squash; squash; squash-≡)
+open import Plasmaduck.Data.Squash using (squash; squash-≡)
 open import Plasmaduck.Data.Bool using (if-force-true; if-force-false)
-open import Plasmaduck.Data.Nat using (≤-recompute; ≥-⊔-semilattice; ≤-cmp; <-≤-trans; ≤-<-trans; n≤sn; <-+-split₃; [m+kn]/n≡k+m/n; m∸n+n≡m; m∸n≤o⇒m≤o+n; ∸-suc; m∸[m∸n]≡n; [n∸m]∸[o∸m]=n∸o; m+[n∸m]≡n; m<n⇒n∸m-nonZero)
+open import Plasmaduck.Data.Nat using (≤-recompute; ≤-cmp; <-≤-trans; ≤-<-trans; n≤sn; [m+kn]/n≡k+m/n; m∸n+n≡m; m∸n≤o⇒m≤o+n; ∸-suc; m∸[m∸n]≡n; [n∸m]∸[o∸m]=n∸o; m+[n∸m]≡n; m<n⇒n∸m-nonZero)
 open import Plasmaduck.Data.FakeFin using (FakeFin)
-open import Plasmaduck.Fold.Nat.Merge using (merge; merge-pop-first; merge-carrying-lemma; merge-merge; module MergeSubstitute; module MergeOnSetoid; module Reindex)
-open import Plasmaduck.Fold.Nat.Foldl using (foldl; foldl-pop-first-lemma; foldl-carrying-lemma; foldl-local-carrying-lemma; foldl-all-lemma)
-open import Plasmaduck.Fold.Nat.InfiniteReindexing using (_≺_; all-index-vectors; InfiniteVector; IsNonZero; HasOneTail; LesserInfiniteVector; LesserInfiniteVectorSetoid; module FiniteVectorBijections; module Cube)
-open import Plasmaduck.Counting.Permutation.Defs using (swp)
+open import Plasmaduck.Fold.Nat.Merge using (merge; merge-merge; module MergeSubstitute; module MergeOnSetoid; module Reindex)
+open import Plasmaduck.Fold.Nat.Foldl using (foldl)
+open import Plasmaduck.Fold.Nat.InfiniteReindexing using (_≺_; all-index-vectors; InfiniteVector; IsNonZero; HasOneTail; LesserInfiniteVector; LesserInfiniteVectorSetoid; module Cube)
 open import Plasmaduck.Algebra.Ring.Defs using (Ring; RawRing; IsRing; IsCommutativeRing; CommutativeRing; opposite-ring)
 open import Plasmaduck.Algebra.Group.Defs using (Group; IsAbelianGroup)
 open import Plasmaduck.Util.Case using (case_of_)
@@ -195,14 +191,14 @@ module RawFormalPolynomial (ring : RawRing c ℓ) where
         one = one
         }
 
-    open RawRing FormalPolynomialRawRing hiding (
+    open RawRing FormalPolynomialRawRing public hiding (
         _+_; +-cong; +-op;
         _*_; *-cong; *-op;
         -_; neg-cong;
         _≈_; ≈-refl; ≈-sym; ≈-trans; ≈-isEquivalence;
         one; zero;
         Carrier; S
-        ) public
+        )
 
 
 module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
@@ -402,7 +398,7 @@ module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
         where
             i* = sucℕ i
 
-            open Cube 2 i* using (basesVec; basesVec-IsNonZero; basesVec-HasOneTail; all-index-vectors-lesser)
+            open Cube 2 i* using (basesVec)
             open import Plasmaduck.Number.NatModSetoid i* using (NatModSetoid; _≃_; m%mod≃m; m+n-m≃n; +-minus-assoc; minus-wrap₂; minus-is-∸) renaming (
                 _-_ to _∸mod_;
                 +-cong to +-cong-≃;
@@ -658,8 +654,7 @@ module LeftFormalPolynomialLemmas (ring : Ring c ℓ) where
 
 module FormalPolynomial (ring : Ring c ℓ) where
     open Ring ring using (Carrier; S) renaming (
-        zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_; _∣_ to _∣R_; divides to dividesR;
-        ≈-refl to ≈R-refl;
+        zero to zeroR; one to oneR; _≈_ to _≈R_; _+_ to _+R_; -_ to -R_; _*_ to _*R_;
         +-op to +R-op;
         +-cong to +R-cong;
         +-assoc to +R-assoc;
@@ -685,7 +680,7 @@ module FormalPolynomial (ring : Ring c ℓ) where
 
     module Flip where
         open LeftFormalPolynomialLemmas (opposite-ring ring) using (*-+-left-distributive; one-is-*-left-id; *-const-is-⋆ˡ; *-raised-one-is-*x^ˡ; *-*x^-selectiveˡ)
-        open RawFormalPolynomial (opposite-ring ring .Ring.rawRing) using () renaming (one to one-flip; _*_ to _*-flip_; _*-alt_ to _*-alt-flip_; _+_ to _+-flip_; _⋆_ to _⋆-flip_; _*x^_ to _*x^-flip_; constant-polynomial to constant-polynomial-flip)
+        open RawFormalPolynomial (opposite-ring ring .Ring.rawRing) using () renaming (one to one-flip; _*_ to _*-flip_; _+_ to _+-flip_; _⋆_ to _⋆-flip_; _*x^_ to _*x^-flip_; constant-polynomial to constant-polynomial-flip)
         open LeftFormalPolynomialLemmas ring using () renaming (*-flip to *-flip-to-alt)
         open RawFormalPolynomial (ring .Ring.rawRing) using (FormalPolynomial; FormalPolynomialSetoid; _≈_; _+_; _*_; _*-alt_; _⋆_; _⋆-alt_; zero; one; constant-polynomial; _*x^_; +-cong; negate-cong; *-cong; *x^-cong'; ≈-refl)
 
@@ -767,7 +762,7 @@ module FormalPolynomial (ring : Ring c ℓ) where
             (p * q *x^ n) i                 ∎
             where open import Relation.Binary.Reasoning.Setoid S
 
-    open Flip using (*-const-is-⋆ʳ; *-raised-one-is-*x^ʳ; one-is-*-right-id; *-+-right-distributive; *-*x^-selectiveʳ) public
+    open Flip public using (*-const-is-⋆ʳ; *-raised-one-is-*x^ʳ; one-is-*-right-id; *-+-right-distributive; *-*x^-selectiveʳ)
     open LeftFormalPolynomialLemmas ring public
     open RawFormalPolynomial (ring .Ring.rawRing) public
 
@@ -803,11 +798,11 @@ module FormalPolynomial (ring : Ring c ℓ) where
         }
 
     -- Hiding the things we defined in the process of making the ring in the first place
-    open IsRing FormalPolynomialIsRing hiding (
+    open IsRing FormalPolynomialIsRing public hiding (
         +-isAbelianGroup;
         *-assoc; one-is-*-left-id; one-is-*-right-id;
         *-+-left-distributive; *-+-right-distributive
-        ) public
+        )
 
     ⋆-*x^-assoc : ∀ x p n → (x ⋆ p) *x^ n ≈ x ⋆ (p *x^ n)
     ⋆-*x^-assoc x p n = begin
@@ -827,7 +822,7 @@ module FormalPolynomial (ring : Ring c ℓ) where
 
 
 module CommutativeFormalPolynomial (ring : CommutativeRing c ℓ) where
-    open FormalPolynomial (CommutativeRing.ring ring) using (*-const-is-⋆ʳ; *-raised-one-is-*x^ʳ; one-is-*-right-id; *-+-right-distributive; *-*x^-selectiveʳ; ⋆-*x^-assoc; *-*x^-exchange; *-distrib-+; *-identity; +-isAbelianGroup; FormalPolynomialIsRing) public
+    open FormalPolynomial (CommutativeRing.ring ring) public using (*-const-is-⋆ʳ; *-raised-one-is-*x^ʳ; one-is-*-right-id; *-+-right-distributive; *-*x^-selectiveʳ; ⋆-*x^-assoc; *-*x^-exchange; *-distrib-+; *-identity; +-isAbelianGroup; FormalPolynomialIsRing)
     open LeftFormalPolynomialLemmas (CommutativeRing.ring ring) public
     open RawFormalPolynomial (CommutativeRing.rawRing ring) public
     open CommutativeRing ring using (Carrier; S) renaming (

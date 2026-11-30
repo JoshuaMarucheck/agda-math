@@ -11,7 +11,7 @@ open import Relation.Binary using (Setoid; Rel; Decidable; IsDecStrictPartialOrd
 
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Relation.Order using (ComparableAt)
-open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃)
+open import Plasmaduck.Relation.OrderHelpers using (cmp₁; cmp₂; cmp₃)
 open import Plasmaduck.Counting.Counting using (HasSize; IsFinite; AtMostSize; any; all; subset-of-finite-is-upper-bounded; one-equal-item; fin-setoid; ⊎-size-theorem; _∘-at-most-size_)
 open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty; rel-property)
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid; ⊎-setoid; rel₁; rel₂)

@@ -9,9 +9,9 @@ open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Nat using (ℕ) renaming (zero to zeroℕ; suc to sucℕ; _+_ to _+ℕ_; _*_ to _*ℕ_; _∸_ to _∸ℕ_; _≤_ to _≤ℕ_)
 open import Data.Nat.Properties using (m∸n+n≡m)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; _←₂_; SetoidFunction; _←_; property-subset-setoid; _which-is-cong₂_; flipSetoidFunction₂)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; _←₂_; SetoidFunction; _←_; property-subset-setoid; flipSetoidFunction₂)
 open import Plasmaduck.Algebra.Group.Defs using (RawGroup; IsGroup; IsAbelianGroup; Group; opposite-is-abelian-group)
-open import Plasmaduck.Function.Properties using (Associative; Commutative; LeftIdentity; Identity; module WithEquality; module Helpers; LeftAbsorber; RightAbsorber; Absorber; Congruent₂; module SingleOperator)
+open import Plasmaduck.Function.Properties using (Associative; Commutative; LeftIdentity; Identity; module WithEquality; module Helpers; LeftAbsorber; RightAbsorber; Absorber; Congruent₂)
 open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty)
 open import Plasmaduck.Util.Case using (case_of_)
 
@@ -28,13 +28,13 @@ record RawRing (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where
         -- TODO rename S to CarrierSetoid
         S : Setoid c ℓ
 
-    open Setoid S using () renaming (
+    open Setoid S public using () renaming (
         reflexive to ≈-reflexive;
         refl to ≈-refl;
         sym to ≈-sym;
         trans to ≈-trans;
         isEquivalence to ≈-isEquivalence
-        ) public
+        )
     open IsEquivalence (S .Setoid.isEquivalence)
 
     Carrier : Set c
@@ -63,7 +63,7 @@ record RawRing (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where
         inverse = +-inverse;
         id = zero
         }
-    open RawGroup +-raw-group using () renaming (_∙_ to _+_; ∙-cong to +-cong; inv to -_; inv-cong to neg-cong) public
+    open RawGroup +-raw-group public using () renaming (_∙_ to _+_; ∙-cong to +-cong; inv to -_; inv-cong to neg-cong)
 
     _*_ : Carrier → Carrier → Carrier
     _*_ = _←₂_ *-op
@@ -267,14 +267,14 @@ record RawRing (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where
     --- Ideals ---
     --------------
 
-    open import Plasmaduck.Relation.Unary Carrier using () renaming (
+    open import Plasmaduck.Relation.Unary Carrier public using () renaming (
         Pred to RawIdeal;
         _≐_ to _≈RawIdeal_;
         _⊆_ to _⊆RawIdeal_;
         ⊆-refl to ⊆RawIdeal-refl;
         ⊆-trans to ⊆RawIdeal-trans;
         ⊆-isPartialOrder to ⊆RawIdeal-isPartialOrder
-        ) public
+        )
 
     _∈Raw_ : {α : Level} → Carrier → RawIdeal α → Set α
     x ∈Raw I = I x
@@ -342,7 +342,7 @@ record RawRing (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where
     I ≐ J = I ⊆ J × J ⊆ I
 
     module _ {α : Level} where
-        open import Plasmaduck.Relation.GeneralizedSubset (_∈_ {α}) hiding (_⊆_; _≐_) public
+        open import Plasmaduck.Relation.GeneralizedSubset (_∈_ {α}) public hiding (_⊆_; _≐_)
 
     Chain : (α : Level) → Set (c ⊔ ℓ ⊔ lsuc α)
     Chain α = ℕ → Ideal α
@@ -423,7 +423,7 @@ record IsRing (rawRing : RawRing c ℓ) : Set (c ⊔ ℓ) where
     one-is-*-left-id = one-is-*-id .proj₁
     one-is-*-right-id = one-is-*-id .proj₂
 
-    open IsAbelianGroup +-isAbelianGroup using () renaming (
+    open IsAbelianGroup +-isAbelianGroup public using () renaming (
         abelian to +-comm;
         assoc to +-assoc;
         id-is-left-id to zero-is-+-left-id;
@@ -434,7 +434,7 @@ record IsRing (rawRing : RawRing c ℓ) : Set (c ⊔ ℓ) where
         inv-is-involution to neg-is-involution;
         inv-distributes to neg-distributes;
         inv-id-is-id to neg-zero-is-zero
-        ) public
+        )
     -- Note neg-is-+-right-inv proves x ∸ x ≈ zero
 
     open import Relation.Binary.Reasoning.Setoid S
