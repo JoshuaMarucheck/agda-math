@@ -1,4 +1,4 @@
-open import Relation.Binary.PropositionalEquality using (_≢_; ≢-sym; _≡_; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Relation.Binary.PropositionalEquality using (_≢_; ≢-sym; _≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Data.Nat using (ℕ; zero; suc; _+_; _∸_; _*_; _/_; _%_; _≤_; _≥_; _<_; _>_; s≤s; z≤n; s≤s⁻¹; NonZero)
 open import Data.Nat.Properties using (m+n∸n≡m; n∸n≡0; m∸n≤m; +-suc; m≤n+m; ≤-refl; module ≤-Reasoning)
@@ -29,9 +29,8 @@ open import Algebra.Structures {A = ℕ} _≡_
 -}
 module Plasmaduck.Data.Nat.IrrelevantLe where
 
-private
-    variable
-        m n o p : ℕ
+private variable
+    m n o p : ℕ
 
 ∸-suc : (m n : ℕ) → .(m ≥ n) → suc (m ∸ n) ≡ (suc m ∸ n)
 ∸-suc _ zero m≥n = ≡-refl

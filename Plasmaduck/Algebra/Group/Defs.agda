@@ -11,7 +11,7 @@ open import Plasmaduck.Function.Properties using (module SingleOperator; module 
 
 module Plasmaduck.Algebra.Group.Defs where
 
-variable
+private variable
     a b c ℓ ℓ₁ ℓ₂ : Level
 
 record RawGroup (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where

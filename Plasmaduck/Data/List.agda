@@ -1,25 +1,20 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; cong-app; inspect; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level) renaming (suc to lsuc)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; tri<; tri≈; tri>; Reflexive; Symmetric; Transitive; IsEquivalence)
-open import Function using (_∘_; _∋_; flip)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Unit using (⊤; tt)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Nat using (ℕ; _+_; _∸_; _≤_; _<_; s≤s⁻¹; s≤s; z≤n; _⊓_; <-cmp) renaming (zero to zeroℕ; suc to sucℕ)
-open import Data.Nat.Properties using (≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-irrefl; <⇒≤; +-suc; +-comm; +-∸-assoc; ∸-mono; m≤n⇒m∸n≡0; m+n≤o⇒m≤o; m+n≤o⇒n≤o; m+[n∸m]≡n; +-mono-≤-<; +-mono-<-≤; +-mono-≤; m≤n⇒m⊓n≡m; n∸n≡0; module ≤-Reasoning)
-open import Data.Fin using (Fin; fromℕ<; toℕ) renaming (_≤_ to _≤-fin_; zero to zero-fin; suc to suc-fin)
+open import Relation.Binary using (Setoid; Rel; Reflexive; Symmetric; Transitive; IsEquivalence)
+open import Function using (_∘_; flip)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Data.Nat using (ℕ; _+_; _∸_; _≤_; _<_; s≤s⁻¹; s≤s; z≤n) renaming (zero to zeroℕ; suc to sucℕ)
+open import Data.Nat.Properties using (≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; +-suc; +-comm; +-∸-assoc; ∸-mono; m≤n⇒m∸n≡0; m+n≤o⇒n≤o; +-mono-<-≤; +-mono-≤; module ≤-Reasoning)
+open import Data.Fin using (Fin; fromℕ<; toℕ) renaming (zero to zero-fin; suc to suc-fin)
 open import Data.Fin.Properties using (toℕ<n)
-open import Data.List using (List; _∷_; []; _++_; _∷ʳ_; length; lookup; drop; take; tabulate; foldl; map; concat; zipWith; reverse; reverseAcc)
-open import Data.List.Properties using (length-drop; length-take; length-tabulate; tabulate-cong; concat-++; foldl-cong; foldl-++; reverse-++; reverse-involutive; length-map; ++-assoc; length-++)
+open import Data.List using (List; _∷_; []; _++_; _∷ʳ_; length; lookup; drop; tabulate; foldl; map; concat; zipWith; reverse)
+open import Data.List.Properties using (length-drop; length-tabulate; tabulate-cong; foldl-++; reverse-++; reverse-involutive; length-map)
 open import Data.List.Relation.Unary.All using (All)
-open import Data.List.Relation.Unary.Any using ()
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; SetoidFunction; SetoidFunctionEquality; _←_)
 open import Plasmaduck.Util.TypeChange using (change-type; change-type-proof-irrelevance; change-type-input-dependence-irrelevance; change-type-output-dependence-commute; cong₂-dependent)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Data.Nat using (n≤n; n≤sn; s≡s⁻¹; m>0⇒m=sn; m<o∧n<p⇒s[m+o]<n+p; ≤-recompute)
+open import Plasmaduck.Data.Nat using (n≤n; s≡s⁻¹; ≤-recompute)
 open import Plasmaduck.Relation.Equivalence using (irrelevant-cong)
 open import Plasmaduck.Function.Properties using (Congruent₂; LeftCongruent; RightCongruent; EssentiallyIdentical)
 
@@ -27,7 +22,7 @@ open import Plasmaduck.Function.Properties using (Congruent₂; LeftCongruent; R
 
 module Plasmaduck.Data.List where
 
-variable
+private variable
     a b c α β γ ℓ : Level
 
 
@@ -189,22 +184,20 @@ module ListSetoid (A-setoid : Setoid c ℓ) where
         isEquivalence = ≈List-eq
         }
 
-open ListSetoid using (ListSetoid) public
+open ListSetoid public using (ListSetoid)
 
 
 module FoldlOnSetoid (A-setoid : Setoid a α) (B-setoid : Setoid b β) where
     open Setoid A-setoid using () renaming (
         Carrier to A;
         _≈_ to _≈A_;
-        refl to ≈A-refl;
-        sym to ≈A-sym
+        refl to ≈A-refl
         )
 
     open Setoid B-setoid using () renaming (
         Carrier to B;
         _≈_ to _≈B_;
-        refl to ≈B-refl;
-        sym to ≈B-sym
+        refl to ≈B-refl
         )
 
     open ListSetoid B-setoid using (_≈List_; ≈List-refl)
@@ -428,9 +421,7 @@ module _
 ------------------------------------------------
 
 module _ where
-    open ≤-Reasoning using (begin_; step-≤) renaming (_∎ to _≤∎)
-
-    drop-lookup : {A : Set a} (l : List A) (m n : ℕ) → .(m+n<|l| : m + n < length l) → lookup l (fromℕ< {m + n} m+n<|l|) ≡ lookup (drop m l) (fromℕ< {n} (begin
+    drop-lookup : {A : Set a} (l : List A) (m n : ℕ) → .(m+n<|l| : m + n < length l) → lookup l (fromℕ< {m + n} m+n<|l|) ≡ lookup (drop m l) (fromℕ< {n} (let open ≤-Reasoning in begin
         sucℕ n              ≤⟨ ≤-reflexive (+-comm zeroℕ (sucℕ n)) ⟩
         sucℕ n + zeroℕ      ≤⟨ ≤-reflexive (≡-sym (cong (sucℕ n +_) (m≤n⇒m∸n≡0 {m = m} ≤-refl))) ⟩
         sucℕ n + (m ∸ m)    ≤⟨ ≤-reflexive (≡-sym (+-∸-assoc (sucℕ n) {m} {m} ≤-refl)) ⟩
@@ -438,7 +429,7 @@ module _ where
         sucℕ (n + m) ∸ m    ≤⟨ ≤-reflexive (cong (λ q → sucℕ q ∸ m) (+-comm n m)) ⟩
         sucℕ (m + n) ∸ m    ≤⟨ ∸-mono {sucℕ (m + n)} {length l} {m} {m} m+n<|l| ≤-refl ⟩
         length l ∸ m        ≤⟨ ≤-reflexive (≡-sym (length-drop m l)) ⟩
-        length (drop m l)   ≤∎))
+        length (drop m l)   ∎))
     drop-lookup l zeroℕ n m+n<|l| = ≡-refl
     drop-lookup (x ∷ l) m@(sucℕ m') n m+n<|l| =
         lookup (x ∷ l) (fromℕ< {m + n} m+n<|l|)     ≡⟨⟩
@@ -467,7 +458,7 @@ module _ where
             lookup l₂ (change-type (cong Fin (s≡s⁻¹ same-length)) i)                                                                ∎
 
 module TabulateFunc where
-    variable
+    private variable
         A : Set a
 
     tabulate-func : {n : ℕ} (i j : ℕ) → .(j + i ≤ n) → (f : Fin n → A) →

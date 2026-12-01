@@ -1,33 +1,30 @@
 open import Level using (Level) renaming (zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; inspect; cong; cong₂; subst; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; cong; cong₂; subst; Reveal_·_is_) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (tri<; tri≈; tri>; Recomputable; Setoid; IsPartialOrder)
+open import Relation.Binary using (tri<; tri≈; tri>; Recomputable; IsPartialOrder)
 open import Relation.Nullary.Decidable using (Dec; yes; no; recompute)
 open import Relation.Nullary.Negation using (¬_)
 import Relation.Unary as Unary
 import Relation.Nullary as Nullary
-open import Data.Unit using (⊤; tt)
-open import Data.Bool using (true; false)
-open import Data.Nat using (ℕ; _+_; _∸_; _*_; _^_; _!; _≤_; _≥_; _<_; _>_; <-cmp; _<?_; _≤?_; _≤ᵇ_; _<ᵇ_; s≤s; z≤n; s≤s⁻¹; zero; suc; pred; NonZero; ≢-nonZero; >-nonZero; NonTrivial; _⊔_; _⊓_)
-open import Data.Nat.Properties using (module ≤-Reasoning; <-irrefl; ≤-refl; <-trans; ≤-reflexive; <⇒≤; ≤⇒≤ᵇ; ≤ᵇ⇒≤; <ᵇ⇒<; <⇒<ᵇ; ≰⇒>; ≮⇒≥; +-assoc; +-comm; +-suc; +-cancel-≡; *-comm; *-assoc; *-identity; *-zero; *-distrib-∸; *-cancelˡ-≤; *-cancelʳ-≤; *-cancelʳ-<; ≤-isPartialOrder; m∸n≤m; _≟_; m+n∸n≡m; m+n∸m≡n; n∸n≡0; 0∸n≡0; m*n≢0⇒m≢0; m≤n+m; m≤m+n; m≤m*n; m≤n*m; m<m*n; m≤n⇒m⊔n≡n; m≥n⇒m⊔n≡m; ⊔-comm; 1≤n!; m⊓n≤m; m⊓n≤n; m≤m⊔n; m≤n⊔m)
-open import Data.Nat.DivMod using (_/_; _%_; m≡m%n+[m/n]*n; m/n≡1+[m∸n]/n; [m+kn]%n≡m%n; m<n⇒m%n≡m; m%n%n≡m%n; m%n<n; m/n*n≤m; +-distrib-/-∣ˡ; m*n/n≡m; m/n*n≡m; m*n/m*o≡n/o; m%[n*o]/o≡m/o%n; m∣n⇒o%n%m≡o%m; m%n≡m∸m/n*n; m*n%n≡0; *-/-assoc; /-congˡ; /-congʳ; %-congˡ; %-congʳ; /-mono-≤)
-open import Data.Nat.Divisibility using (divides; _∣_; n/m≡quotient; ∣-refl; ∣-trans)
+open import Data.Unit using (tt)
+open import Data.Bool using (false)
+open import Data.Nat using (ℕ; _+_; _∸_; _*_; _^_; _!; _≤_; _≥_; _<_; _>_; <-cmp; _≤?_; _≤ᵇ_; _<ᵇ_; s≤s; z≤n; s≤s⁻¹; zero; suc; pred; NonZero; ≢-nonZero; >-nonZero; NonTrivial; _⊔_; _⊓_)
+open import Data.Nat.Properties using (module ≤-Reasoning; <-irrefl; ≤-refl; <-trans; ≤-reflexive; <⇒≤; ≤⇒≤ᵇ; <⇒<ᵇ; ≰⇒>; ≮⇒≥; +-assoc; +-comm; +-suc; +-cancel-≡; *-comm; *-assoc; *-identity; *-zero; *-distrib-∸; *-cancelʳ-<; ≤-isPartialOrder; m∸n≤m; _≟_; m+n∸n≡m; m+n∸m≡n; 0∸n≡0; m*n≢0⇒m≢0; m≤n+m; m≤m+n; m≤m*n; m≤n*m; m<m*n; m≤n⇒m⊔n≡n; m≥n⇒m⊔n≡m; ⊔-comm; 1≤n!; m⊓n≤m; m⊓n≤n; m≤m⊔n; m≤n⊔m)
+open import Data.Nat.DivMod using (_/_; _%_; m≡m%n+[m/n]*n; m/n≡1+[m∸n]/n; [m+kn]%n≡m%n; m<n⇒m%n≡m; m%n<n; m/n*n≤m; +-distrib-/-∣ˡ; m*n/n≡m; m*n/m*o≡n/o; m%[n*o]/o≡m/o%n; m∣n⇒o%n%m≡o%m; m%n≡m∸m/n*n; m*n%n≡0; *-/-assoc; /-congˡ; /-congʳ; %-congˡ; %-congʳ; /-mono-≤)
+open import Data.Nat.Divisibility using (divides; _∣_; n/m≡quotient)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂; uncurry)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Algebra.Definitions {A = ℕ} _≡_ using (_DistributesOver_; _DistributesOverʳ_; _DistributesOverˡ_)
-open import Function using (Bijection; Injective; _∋_; _∘_)
+open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Empty using (⊥-elim)
+open import Function using (Injective; _∘_)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; SetoidFunction₂; from-discrete-cong₂)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong₂)
 open import Plasmaduck.Util.TypeChange using (change-type)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Data.Empty using (≢-recompute; ⊥-irr-elim)
 open import Plasmaduck.Data.Bool using (form-T-false)
-open import Plasmaduck.Data.Product using (Σ≡; ×≡)
-open import Plasmaduck.Data.Squash using (Squash; squash)
-open import Plasmaduck.Data.FakeFin using (FakeFin; realize; falsify)
+open import Plasmaduck.Data.Squash using (Squash)
 open import Plasmaduck.Relation.Order using (IsPartialOrder-flip)
-open import Plasmaduck.Relation.Equivalence using (irrelevant-cong; ≡-isEquivalence)
+open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence)
 open import Plasmaduck.Algebra.Lattice.Semilattice using (MeetSemilattice)
 open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃)
 
@@ -38,7 +35,7 @@ module Plasmaduck.Data.Nat where
 open import Plasmaduck.Data.Nat.IrrelevantLe public
 
 
-variable
+private variable
     m n o p : ℕ
     c ℓ ℓ₁ : Level
 

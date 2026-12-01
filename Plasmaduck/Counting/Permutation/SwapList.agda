@@ -1,14 +1,13 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; cong-app; refl; sym; trans; [_])
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; cong-app; refl; sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel)
 open import Relation.Unary using (Pred)
-open import Relation.Nullary using (¬_; Dec; no; Recomputable)
+open import Relation.Nullary using (Recomputable)
 open import Function using (_∘_; id; Bijective; Bijection)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≤_; _<_; _>_; _∸_; _+_)
-open import Data.Nat.Properties using (≤-trans; <-≤-trans)
-open import Data.List using (List; foldl; _∷_; []; _∷ʳ_; lookup; drop; _++_; reverse; reverseAcc; map)
+open import Data.Nat using (ℕ; _≤_; _<_)
+open import Data.Nat.Properties using (<-≤-trans)
+open import Data.List using (List; foldl; _∷_; []; _++_; reverse; reverseAcc)
 open import Data.List.Properties using (reverse-++)
 open import Data.List.Relation.Unary.All using (All)
 
@@ -18,15 +17,14 @@ open import Plasmaduck.Data.Squash using (Squash)
 open import Plasmaduck.Data.Nat using (≤-recompute)
 open import Plasmaduck.Data.List using (All-++)
 open import Plasmaduck.Function.Bijection using (_∘-bijective_; id-bijective; bijective-is-functional)
-open import Plasmaduck.Function using (_≈_)
 
 open import Plasmaduck.Counting.Permutation.Swap using (swp; swp-involution; swp-nfunc; swp-is-bijective)
-open import Plasmaduck.Counting.Permutation.Defs using (NFunc; IsNFunc; _IsNFunc-∘_; id-nfunc)
+open import Plasmaduck.Counting.Permutation.Defs using (IsNFunc; _IsNFunc-∘_; id-nfunc)
 
 
 module Plasmaduck.Counting.Permutation.SwapList where
 
-variable
+private variable
     a b c : Level
     m n : ℕ
 

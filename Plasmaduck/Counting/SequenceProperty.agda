@@ -1,13 +1,13 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_)
 open import Relation.Nullary.Negation using (¬_)
-open import Data.Nat using (ℕ; suc; zero; _+_; _∸_; _<_; _≤_; z≤n; s≤s; s≤s⁻¹)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂; curry; uncurry)
+open import Data.Nat using (ℕ; suc; zero; _<_; s≤s; s≤s⁻¹)
+open import Data.Product using (Σ; _,_)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Relation.Binary.Bundles using (Setoid)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction)
-open import Plasmaduck.Property.Defs using (DecidableProperty; CongruentProperty)
+open import Plasmaduck.Property.Defs using (CongruentProperty)
 
 
 module Plasmaduck.Counting.SequenceProperty
@@ -38,7 +38,7 @@ module Types (x : A) where
     AlwaysP : Set b
     AlwaysP = ∀ (n : ℕ) → P x n
 
-    open import Plasmaduck.Counting.GeneralizedMinimum (Q x) (P x) using () renaming (ValueBelow to QBefore; Minimum to EverMinimumQ; IsMinimum to MinimumQAt; IsNotMinimum to NotMinimumQAt) public
+    open import Plasmaduck.Counting.GeneralizedMinimum (Q x) (P x) public using () renaming (ValueBelow to QBefore; Minimum to EverMinimumQ; IsMinimum to MinimumQAt; IsNotMinimum to NotMinimumQAt)
 
     NeverMinimumQ : Set (b ⊔ c)
     NeverMinimumQ = ∀ n → NotMinimumQAt n
@@ -47,7 +47,7 @@ module Types (x : A) where
 module BasicExtensions {x : A} where
     open Types x using (EverQ; EverMinimumQ)
 
-    open import Plasmaduck.Counting.GeneralizedMinimum (Q x) (P x) using (module FindMinimum; module IsMinimum) public
+    open import Plasmaduck.Counting.GeneralizedMinimum (Q x) (P x) public using (module FindMinimum; module IsMinimum)
 
     ever-minimum→ever-q : EverMinimumQ → EverQ
     ever-minimum→ever-q (m , q-at-m , _) = m , q-at-m
@@ -79,7 +79,7 @@ module DecidableExtensions
     open BasicExtensions {x} using (module FindMinimum)
     open ContradictExtensions contradict-q-p {x}
 
-    open FindMinimum (PQ-dec x) using (not-is-minimum→is-not-minimum) renaming (find-minimum to ever-q→ever-minimum; value-below-dec to q-before-dec) public
+    open FindMinimum (PQ-dec x) public using (not-is-minimum→is-not-minimum) renaming (find-minimum to ever-q→ever-minimum; value-below-dec to q-before-dec)
 
     not-ever-minimum-is-never-minimum : (¬ EverMinimumQ) → NeverMinimumQ
     not-ever-minimum-is-never-minimum not-ever-minimum m = not-is-minimum→is-not-minimum {n = m} (λ minimum-at-m → not-ever-minimum (m , minimum-at-m))
@@ -265,7 +265,7 @@ module Cong
 
     open AlwaysPCong P-cong-in-x public
 
-    open import Plasmaduck.Counting.GeneralizedMinimum using () renaming (value-below-cong to q-before-cong; IsMinimum-cong to MinimumQAt-cong)
+    open import Plasmaduck.Counting.GeneralizedMinimum using ()
 
     ever-q-cong : CongruentProperty A-setoid EverQ
     ever-q-cong x~y (m , q-x-at-m) = m , Q-cong-in-x m x~y q-x-at-m

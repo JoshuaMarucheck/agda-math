@@ -1,21 +1,18 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; Reveal_·_is_) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
-open import Data.Nat using (ℕ; suc; zero; _+_; _∸_; _<_; _≤_; z≤n; s≤s; s≤s⁻¹)
-open import Data.Nat.Properties using (m∸n+n≡m; _≟_; ≤-total; ≤-trans)
-open import Function using (_∘_; _on_; flip; id; Injective; Surjective; Bijection; Congruent)
-open import Relation.Binary using (TotalOrder; DecTotalOrder; IsTotalOrder; IsStrictTotalOrder; Reflexive; Irreflexive; Symmetric; Asymmetric; Transitive; Trans; Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Decidable; IsStrictPartialOrder; Trichotomous; Tri; tri<; tri≈; tri>; IsDecStrictPartialOrder)
+open import Data.Nat using (ℕ; suc; zero)
+open import Function using (_on_; Congruent)
+open import Relation.Binary using (IsEquivalence)
 open import Relation.Binary.Bundles using (Setoid)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; discrete-setoid; property-subset-setoid)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction)
 
 
 
 module Plasmaduck.Function.Sequence where
 
-variable
+private variable
     a b c d ℓ ℓ₁ ℓ₂ ℓ₃ : Level
 
 open Setoid using (Carrier; _≈_)

@@ -1,22 +1,21 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (inspect; [_]; _≡_) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary using (Setoid; Rel; Decidable; IsEquivalence)
+open import Relation.Binary.PropositionalEquality using () renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Relation.Binary using (Setoid; Decidable; IsEquivalence)
 open import Relation.Nullary using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
+open import Relation.Nullary.Decidable using (yes; no)
 open import Function using (_∘_; Congruent)
-open import Data.Empty using (⊥; ⊥-elim; ⊥-elim-irr)
+open import Data.Empty using (⊥-elim-irr)
 open import Data.Product using (_,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; _>_; _<_; _≤_; _≥_; _<?_; z≤n; s≤s; s≤s⁻¹) renaming (zero to zeroℕ; suc to sucℕ; pred to predℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _⊔_ to _⊔ℕ_)
+open import Data.Nat using (ℕ; _<_; _<?_; z≤n; s≤s; s≤s⁻¹) renaming (zero to zeroℕ; suc to sucℕ; pred to predℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _⊔_ to _⊔ℕ_)
 open import Data.Nat.Properties using (≤-refl; ≤-reflexive; ≤-trans; ∸-mono; m+n∸m≡n; m≤m⊔n; m≤n⊔m; <-irrefl; module ≤-Reasoning) renaming (+-comm to +ℕ-comm)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; SetoidFunction)
 open import Plasmaduck.Function.Properties using (Congruent₂; Associative; Commutative; Identity; _DistributesOver_)
 open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃)
-open import Plasmaduck.Data.Nat using (≤-<-trans; n≤spn; <-+-split; <-+-split₃; m∸n+n≡m; m∸n+n≡m⊔n; ⊔≥₁)
-open import Plasmaduck.Fold.Nat.Merge using (merge; merge-carrying-lemma)
+open import Plasmaduck.Data.Nat using (≤-<-trans; n≤spn; <-+-split; <-+-split₃; m∸n+n≡m⊔n; ⊔≥₁)
+open import Plasmaduck.Fold.Nat.Merge using (merge-carrying-lemma)
 open import Plasmaduck.Algebra.Ring.Defs using (Ring; RawRing; IsRing; IsCommutativeRing; CommutativeRing)
-open import Plasmaduck.Algebra.Group.Defs using (Group)
 open import Plasmaduck.Util.Case using (case_of_; inspect-case_of_)
 
 open import Plasmaduck.Algebra.Ring.FormalPolynomialRing using (module RawFormalPolynomial; module FormalPolynomial; module CommutativeFormalPolynomial)
@@ -25,7 +24,7 @@ open import Plasmaduck.Algebra.Ring.FormalPolynomialRing using (module RawFormal
 
 module Plasmaduck.Algebra.Ring.PolynomialRing where
 
-variable
+private variable
     c ℓ : Level
 
 module Polynomial (ring : Ring c ℓ) where
@@ -332,4 +331,3 @@ module CommutativePolynomial (ring : CommutativeRing c ℓ) where
         rawRing = PolynomialRawRing;
         isCommutativeRing = PolynomialIsCommutativeRing
         }
-

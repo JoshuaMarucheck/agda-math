@@ -1,13 +1,9 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; cong; Reveal_·_is_; [_]; refl; trans)
-open import Data.Product using (Σ; _,_)
-open import Data.Nat using (ℕ; _+_; _∸_; _≤_; _≥_; _<_)
-open import Data.Fin using (Fin; zero; suc; _↑ˡ_; _↑ʳ_; splitAt; fromℕ<; join; toℕ)
+open import Relation.Binary.PropositionalEquality using (cong; Reveal_·_is_)
+open import Data.Nat using (ℕ)
+open import Data.Fin using (Fin; fromℕ<; toℕ)
 open import Data.Fin.Properties using (toℕ<n; fromℕ<-toℕ)
-open import Relation.Binary using (Decidable)
-open import Relation.Nullary.Decidable using (Dec; no)
 
-open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Util.TypeChange using (change-type)
 open import Plasmaduck.Fold.BoundedNat.Foldl using () renaming (fold to fold-ℕ; fold-carrying-theorem to fold-ℕ-carrying-theorem; fold-all-theorem to fold-ℕ-all-theorem)
 
@@ -15,7 +11,7 @@ open import Plasmaduck.Fold.BoundedNat.Foldl using () renaming (fold to fold-ℕ
 
 module Plasmaduck.Fold.Fin.Foldl where
 
-variable
+private variable
     ℓ ℓ₁ : Level
 
 ---------------

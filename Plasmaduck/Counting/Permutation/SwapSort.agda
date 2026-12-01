@@ -1,23 +1,22 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; cong-app; refl; sym; trans; [_])
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; cong-app; refl; sym; trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; IsDecTotalOrder)
-open import Relation.Nullary using (Dec; yes; no)
-open import Function using (_∘_; id; Bijection)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Product using (Σ; _×_; _,_)
+open import Relation.Binary using (Rel; IsEquivalence; IsDecTotalOrder)
+open import Relation.Nullary using (yes; no)
+open import Function using (_∘_; id)
+open import Data.Empty using (⊥-elim)
+open import Data.Product using (_×_; _,_)
 open import Data.Sum using (inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _≥_; _<_; _>_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_)
-open import Data.Nat.Properties using (module ≤-Reasoning; ≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-trans; <-irrefl; +-suc; +-comm; +-assoc; m∸n≤m; m+[n∸m]≡n; +-∸-assoc; m∸[m∸n]≡n)
-open import Data.List using (List; foldl; _∷_; []; _∷ʳ_; length; lookup; drop; _++_; reverse; map)
+open import Data.Nat using (ℕ; zero; suc; _≟_; _≤_; _<_; _>_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_)
+open import Data.Nat.Properties using (module ≤-Reasoning; ≤-reflexive; ≤-trans; ≤-<-trans; <-irrefl; +-suc; +-comm; +-assoc; m∸n≤m; m+[n∸m]≡n; +-∸-assoc; m∸[m∸n]≡n)
+open import Data.List using (List; _∷_; []; length; drop)
 open import Data.List.Properties using (drop-drop)
 open import Data.List.Relation.Unary.All using (All)
 
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Data.Empty using (⊥-recompute)
 open import Plasmaduck.Data.Nat using (n≤n; n≤sn; ≤⇒<≡; ∸-suc; m∸n∸o≡m∸[n+o])
-open import Plasmaduck.Data.Product using (×≡; uncurry; curry)
-open import Plasmaduck.Function using (_≈_)
+open import Plasmaduck.Data.Product using (×≡; uncurry)
 
 open import Plasmaduck.Counting.Permutation.Swap using (swp; swp-no-match⇒id; low-swp-is-low; swp-match₁-lemma)
 open import Plasmaduck.Counting.Permutation.SwapList using (SwapList; IsValidSwapList; IsLowPair<; IsLowPair≤; swap-with-list; swap-pop-initial)
@@ -27,7 +26,7 @@ open import Plasmaduck.Counting.Permutation.SwapList using (SwapList; IsValidSwa
 
 module Plasmaduck.Counting.Permutation.SwapSort {a b c : Level} {A : Set a} {_≈A_ : Rel A b} {_≤A_ : Rel A c} (≤A-decTotal : IsDecTotalOrder _≈A_ _≤A_) where
 
-variable
+private variable
     m : ℕ
 
 
@@ -39,8 +38,7 @@ open IsDecTotalOrder ≤A-decTotal using () renaming (
     isEquivalence to ≈A-isEquivalence
     )
 open IsEquivalence ≈A-isEquivalence using () renaming (
-    reflexive to ≈A-reflexive;
-    refl to ≈A-refl
+    reflexive to ≈A-reflexive
     )
 
 _≥A_ : Rel A c

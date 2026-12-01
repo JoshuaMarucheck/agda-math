@@ -1,24 +1,24 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_) renaming (zero to lzero)
 open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Function using (_∘_; flip; Bijective; Injective; Surjective; Bijection; Injection; Surjection; Congruent)
+open import Function using (_∘_; flip; Injective; Surjective; Bijection; Injection; Surjection; Congruent)
 open import Relation.Binary.Bundles using (Setoid)
 open import Relation.Binary using (Rel; Decidable; IsEquivalence; Reflexive)
 open import Relation.Nullary.Negation using (¬_)
 open import Relation.Nullary.Decidable using (Dec; yes; no)
-open import Data.Unit using (⊤; tt)
+open import Data.Unit using (tt)
 open import Data.Maybe using (Maybe; just; nothing)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Nat using (ℕ; _+_; _*_; _∸_; _/_; _≤_; _≥_; _<_; z≤n; s≤s; s≤s⁻¹; NonZero; >-nonZero⁻¹; >-nonZero) renaming (zero to zero-ℕ; suc to suc-ℕ)
+open import Data.Empty using (⊥-elim)
+open import Data.Nat using (ℕ; _+_; _*_; _∸_; _≤_; _<_; z≤n; s≤s; s≤s⁻¹; NonZero; >-nonZero) renaming (zero to zero-ℕ; suc to suc-ℕ)
 open import Data.Nat.Properties using (≤-reflexive; <-trans; ≤-trans; ≤-<-trans; _<?_; m+[n∸m]≡n; m≤n+m; +-mono-≤; <⇒≤; m+n∸n≡m)
 open import Data.Fin using (Fin; zero; suc; _↑ˡ_; _↑ʳ_; splitAt; join; combine; toℕ; fromℕ<)
 open import Data.Fin.Properties using (join-splitAt; splitAt-↑ˡ; splitAt-↑ʳ; toℕ-↑ˡ; combine-injective; combine-surjective; toℕ-fromℕ<; fromℕ<-toℕ; fromℕ<-cong; toℕ<n)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; ⊎-setoid; ×-setoid; maybe-setoid; rel₁; rel₂; property-subset-setoid; _which-is-cong_)
-open import Plasmaduck.Function.Bijection using (invert-bijection; _∘-bijection_; ⊎-bijection; ×-bijection; ⊎-discrete-distributivity; ×-discrete-distributivity; invert-is-left-inverse; invert-is-right-inverse)
-open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection; _∘-surjection_; both-inv→bijective)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; ⊎-setoid; ×-setoid; maybe-setoid; property-subset-setoid; _which-is-cong_)
+open import Plasmaduck.Function.Bijection using (invert-bijection; _∘-bijection_; ⊎-bijection; ×-bijection; ⊎-discrete-distributivity; ×-discrete-distributivity; invert-is-right-inverse)
+open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection; both-inv→bijective)
 open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty; rel-property)
 open import Plasmaduck.Property.Defs using (DecidableProperty; any-type; all-type)
 open import Plasmaduck.Data.Nat using (n<sn; n≤sn; ≤⇒<≡; s≡s⁻¹; n≤n; m∸n+n≡m; m∸n-nonZero⇒n<m; ∸-mono; ∸-suc)
@@ -33,7 +33,7 @@ open import Plasmaduck.Data.FakeFin using (FakeFin; falsify-bijection)
 
 module Plasmaduck.Counting.Counting where
 
-variable
+private variable
     a b c d ℓ ℓ₁ ℓ₂ : Level
 
 fin-setoid : (n : ℕ) → Setoid lzero lzero
@@ -348,7 +348,7 @@ subset-of-finite-is-upper-bounded {s = s} {P} P-cong dec-P {n@(suc-ℕ n')} s-si
         -- proofs of inclusion that don't matter but are part of the elements of A-setoid.
         -- It then complains about hidden variables.
         -- Thus, using equality in s directly is easier to reason about.
-        open IsEquivalence (s .Setoid.isEquivalence) renaming (reflexive to ~-reflexive; refl to ~-refl; sym to ~-sym; trans to ~-trans)
+        open IsEquivalence (s .Setoid.isEquivalence) renaming (reflexive to ~-reflexive; refl to ~-refl; sym to ~-sym) hiding (trans)
         open import Relation.Binary.Reasoning.Setoid A-setoid
 
         to : Fin n → A

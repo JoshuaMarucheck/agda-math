@@ -1,22 +1,16 @@
-open import Level using (Level; _⊔_; Lift; lift; Setω) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc)
+open import Relation.Binary.PropositionalEquality using (_≡_; Reveal_·_is_) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
+open import Relation.Nullary.Decidable using (yes; no)
 open import Relation.Binary.Bundles using (Setoid)
-open import Function using (_∘_; flip; id; Bijective; Injective; Surjective; Congruent; Bijection; Injection; Surjection)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Function using (_∘_; id; Injective; Congruent; Injection)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Nat using (ℕ; _+_) renaming (zero to zero-ℕ; suc to suc-ℕ)
 open import Data.Fin using (Fin) renaming (zero to zero-Fin; suc to suc-Fin)
-open import Data.Vec using (Vec; lookup; []; _∷_; _∷ʳ_; _++_)
-open import Relation.Binary using (Reflexive; Symmetric; Transitive; IsDecPreorder; Irreflexive; Trans; Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Decidable; IsStrictPartialOrder; Trichotomous; Tri; tri<; tri≈; tri>; Asymmetric; IsDecStrictPartialOrder)
+open import Relation.Binary using (Reflexive; Symmetric; Transitive; Irreflexive; Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Decidable; IsStrictPartialOrder; IsDecStrictPartialOrder)
 
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence; all-respects-≡)
-open import Plasmaduck.Relation.Order using (ComparableAt; show-total-order)
-open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃; _Extends_)
+open import Plasmaduck.Relation.OrderHelpers using (_Extends_)
 open import Plasmaduck.Relation.RelationVector using (RelTree; leaf; branch; branch-type; trans-branch; map-branch; trans-flatten-branch; lift-rel-to-branch; flatten-branches; pop-first; pop-last)
 open import Plasmaduck.Counting.Counting using (AtLeastSize)
 open import Plasmaduck.Relation.Defs using (module BasicDefs)
@@ -40,9 +34,9 @@ _≈_ = A-setoid .Setoid._≈_
 open IsEquivalence ≈-eq renaming (refl to ≈-refl; sym to ≈-sym; trans to ≈-trans)
 open IsEquivalence using (refl; sym; trans)
 
-open import Plasmaduck.Relation.OperatorDefs A using (SameRel; SameRel-refl; SameRel-sym; SameRel-trans; SameRel-eq)
+open import Plasmaduck.Relation.OperatorDefs A using (SameRel; SameRel-sym; SameRel-eq)
 
-variable
+private variable
     ℓ₁ ℓ₂ ℓ₃ ℓ₄ ℓ₅ : Level
 
 

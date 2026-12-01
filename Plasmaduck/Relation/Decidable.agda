@@ -1,7 +1,7 @@
-open import Level using (Level; _⊔_)
+open import Level using (Level)
 open import Relation.Binary.Bundles using (Setoid)
 open import Relation.Binary using (Decidable)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Product using (proj₁)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid)
 
@@ -9,7 +9,7 @@ open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-s
 
 module Plasmaduck.Relation.Decidable where
 
-variable
+private variable
     c ℓ ℓ₁ : Level
 
 module _ (A-setoid : Setoid c ℓ) where

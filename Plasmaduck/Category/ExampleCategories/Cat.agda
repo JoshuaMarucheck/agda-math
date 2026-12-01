@@ -1,6 +1,5 @@
 open import Level using (Level; _⊔_) renaming (suc to lsuc)
-open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl)
-open import Relation.Binary using (Setoid; Rel)
+open import Relation.Binary.PropositionalEquality using () renaming (refl to ≡-refl)
 open import Data.Product using (_,_)
 
 open import Plasmaduck.Category.Category using (Category; Functor)
@@ -11,7 +10,7 @@ open import Plasmaduck.Category.Functor.Properties using (FunctorSetoid; Functor
 
 module Plasmaduck.Category.ExampleCategories.Cat where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 𝐂𝐚𝐭 : (α β γ : Level) → Category (lsuc α ⊔ lsuc β ⊔ lsuc γ) (α ⊔ β ⊔ γ) (α ⊔ β ⊔ γ)

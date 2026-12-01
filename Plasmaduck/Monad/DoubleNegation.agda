@@ -1,9 +1,9 @@
-open import Level using (Level; _⊔_; lift) renaming (zero to lzero; suc to lsuc)
-open import Relation.Nullary using (¬_; Dec; yes; no; contraposition)
+open import Level using (Level) renaming (suc to lsuc)
+open import Relation.Nullary using (¬_; Dec; yes; no)
 open import Function using (_∘_)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Product using (∃; Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂; map₁; map₂)
+open import Data.Empty using (⊥-elim)
+open import Data.Product using (∃; _×_; _,_; proj₁; proj₂)
+open import Data.Sum using (_⊎_; inj₁; inj₂; map₂)
 open import Plasmaduck.Monad.Defs using (Monad; ¬¬-monad)
 open import Plasmaduck.Function using (_⇔_)
 
@@ -15,7 +15,7 @@ private
     -- demorgan's laws --
     module _ where
         private
-            variable
+            private variable
                 α β : Level
                 A : Set α
                 B : Set β
@@ -46,7 +46,7 @@ private
 
     module _ where
         private
-            variable
+            private variable
                 α β : Level
                 A : Set α
                 B : A → Set β
@@ -69,7 +69,7 @@ decide ¬dec = ¬dec (no λ a → ¬dec (yes a))
 
 module DoubleNegationThings {α : Level} (¬¬-cancel : {A : Set α} → ¬ ¬ A → A) where
     private
-        variable
+        private variable
             A : Set α
             B : Set α
             B' : A → Set α
@@ -104,8 +104,8 @@ module DoubleNegationThings {α : Level} (¬¬-cancel : {A : Set α} → ¬ ¬ A
 
 module _ (α : Level) where
     open Monad (¬¬-monad (lsuc α)) using (
-        M; _⇛_; _>>=_; unit; bind; return; map; _>=>_;
-        unit-left-id-for-bind; unit-right-id-for-bind; >=>-assoc)
+        M; _>>=_; unit
+        )
 
     M-¬¬-single-cancel : {A : Set (lsuc α)} → M (¬ ¬ A → A)
     M-¬¬-single-cancel {A} = decide >>= thing'

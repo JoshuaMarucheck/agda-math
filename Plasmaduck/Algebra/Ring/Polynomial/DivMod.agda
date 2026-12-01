@@ -1,33 +1,15 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (cong; cong₂; subst; _≡_; _≗_; module ≡-Reasoning) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary using (Setoid; Rel; Decidable; IsEquivalence; Reflexive; Symmetric; Transitive)
-open import Relation.Nullary using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
-open import Function using (_∘_; Congruent; Bijective)
-open import Data.Empty using (⊥; ⊥-elim; ⊥-elim-irr)
-open import Data.Bool using (Bool; true; false; if_then_else_)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; _>_; _<_; _≤_; _≥_; _≤?_; _≤ᵇ_; _<ᵇ_; _≡ᵇ_; z≤n; s≤s; s≤s⁻¹; NonZero; >-nonZero; ≢-nonZero) renaming (zero to zeroℕ; suc to sucℕ; pred to predℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _*_ to _*ℕ_; _/_ to _/ℕ_; _%_ to _%ℕ_; _^_ to _^ℕ_; _⊓_ to _⊓ℕ_; _⊔_ to _⊔ℕ_)
-open import Data.Nat.Properties using (≤-refl; ≤-reflexive; ≤-trans; ≤-antisym; m≤n⇒m≤n+o; m≤o∸n⇒m+n≤o; m<n⇒0<n∸m; <⇒≤; ≤⇒≤ᵇ; ≤ᵇ⇒≤; ≡⇒≡ᵇ; ∸-mono; ∸-+-assoc; +-∸-assoc; n∸n≡0; m∸n≤m; m≤n+m; ≰⇒>; ∸-monoˡ-≤; m≤m⊔n; m≤n⊔m; m≥n⇒m⊔n≡m; <-irrefl; +-mono-≤; *-mono-≤; n<1⇒n≡0; m+n∸n≡m; module ≤-Reasoning) renaming (+-comm to +ℕ-comm)
-open import Data.Nat.DivMod using (%-congˡ; m%n<n; m<n*o⇒m/o<n; m≡m%n+[m/n]*n; [m+kn]%n≡m%n; m<n⇒m%n≡m; m<n⇒m/n≡0)
-open import Relation.Binary.Reasoning.Syntax using (module ≤-syntax; module end-syntax)
+open import Relation.Binary.PropositionalEquality using (cong; subst; _≡_; module ≡-Reasoning) renaming (refl to ≡-refl; sym to ≡-sym)
+open import Relation.Binary using (Setoid; Decidable; IsEquivalence)
+open import Relation.Nullary.Decidable using (no)
+open import Data.Bool using (if_then_else_)
+open import Data.Product using (_,_; proj₂)
+open import Data.Sum using (inj₁; inj₂)
+open import Data.Nat using (ℕ; _<_; _≤_; _≥_) renaming (zero to zeroℕ; suc to sucℕ; pred to predℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _⊔_ to _⊔ℕ_)
+open import Data.Nat.Properties using (≤-refl; ≤-trans; m<n⇒0<n∸m; <⇒≤; +-∸-assoc; m∸n≤m; m≤n+m; m≥n⇒m⊔n≡m; +-mono-≤; m+n∸n≡m; module ≤-Reasoning) renaming (+-comm to +ℕ-comm)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; SetoidFunction; _which-is-cong_; discrete-setoid; from-discrete-cong)
-open import Plasmaduck.Function.Properties using (Congruent₂; Associative; Commutative; LeftIdentity; RightIdentity; Identity; _DistributesOverˡ_; _DistributesOverʳ_; _DistributesOver_)
-open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective)
-open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty)
-open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃)
-open import Plasmaduck.Data.Empty using (⊥-recompute)
-open import Plasmaduck.Data.Squash using (Squash; squash; squash-≡)
-open import Plasmaduck.Data.Bool using (if-force-true; if-force-false)
-open import Plasmaduck.Data.Nat using (≤-recompute; ≥-⊔-semilattice; ≤-cmp; <-≤-trans; ≤-<-trans; n≤sn; ∸-suc-≤; <-+-split₃; [m+kn]/n≡k+m/n; m∸n+n≡m; m∸n≤o⇒m≤o+n; ∸-suc; m∸[m∸n]≡n; [n∸m]∸[o∸m]=n∸o; m+[n∸m]≡n; m<n⇒n∸m-nonZero; ≤⇒<≡; m∸[n∸o]=m+o∸n; m∸n>0⇒n<m; n=spn; n≤spn)
-open import Plasmaduck.Data.FakeFin using (FakeFin)
-open import Plasmaduck.Fold.Nat.Merge using (merge; merge-pop-first; merge-carrying-lemma; merge-merge; module MergeSubstitute; module MergeOnSetoid; module Reindex)
-open import Plasmaduck.Fold.Nat.InfiniteReindexing using (_≺_; all-index-vectors; InfiniteVector; HasOneTail; LesserInfiniteVector; LesserInfiniteVectorSetoid; module FiniteVectorBijections; module Cube)
-open import Plasmaduck.Counting.Permutation.Defs using (swp)
-open import Plasmaduck.Algebra.Ring.Defs using (Ring; RawRing; IsDecidableEqualityRawRing; IsRing; IsCommutativeRing; CommutativeRing; opposite-ring)
-open import Plasmaduck.Algebra.Group.Defs using (Group)
+open import Plasmaduck.Data.Nat using (≤-cmp; n≤sn; m∸n+n≡m; m∸[m∸n]≡n; ≤⇒<≡; m∸[n∸o]=m+o∸n; n≤spn)
+open import Plasmaduck.Algebra.Ring.Defs using (Ring)
 open import Plasmaduck.Util.Case using (case_of_)
 
 open import Plasmaduck.Algebra.Ring.FormalPolynomialRing using (module FormalPolynomial)
@@ -44,13 +26,9 @@ open import Plasmaduck.Algebra.Ring.PolynomialRing using (module Polynomial)
 -}
 module Plasmaduck.Algebra.Ring.Polynomial.DivMod {α ℓ : Level} (ring : Ring α ℓ) where
 
-open FormalPolynomial ring using (FormalPolynomial; FormalPolynomialSetoid; FormalPolynomialRing) renaming (_≈_ to _≈'_; _+_ to _+'_; _∸_ to _∸'_; -_ to -'_; _*_ to _*'_; _⋆_ to _⋆'_; _*x^_ to _*x^'_; one to one'; zero to zero'; constant-polynomial to constant-polynomial'; *x^-force≥ to *x^'-force≥;
+open FormalPolynomial ring using (FormalPolynomial; FormalPolynomialSetoid; FormalPolynomialRing) renaming (_≈_ to _≈'_; _+_ to _+'_; _∸_ to _∸'_; -_ to -'_; _*_ to _*'_; _⋆_ to _⋆'_; _*x^_ to _*x^'_; zero to zero'; constant-polynomial to constant-polynomial'; *x^-force≥ to *x^'-force≥;
     *-const-is-⋆ˡ to *-const-is-⋆ˡ';
-    *-raised-one-is-*x^ˡ to *-raised-one-is-*x^ˡ';
-    *-raised-one-is-*x^ʳ to *-raised-one-is-*x^ʳ';
     *-*x^-selectiveˡ to *-*x^-selectiveˡ';
-    *-*x^-exchange to *-*x^-exchange';
-    ⋆-*x^-assoc to ⋆-*x^-assoc';
     *x^-cong' to *x^'-cong'
     )
 open Polynomial ring using (MonicPolynomial; Polynomial;
@@ -61,52 +39,27 @@ open Polynomial ring using (MonicPolynomial; Polynomial;
     +-degree-bound to +'-degree-bound
     )
 open Ring ring using (IsZero; Carrier; S) renaming (
-    zero to zeroR; one to oneR; _≈_ to _≈R_; _≉_ to _≉R_; _+_ to _+R_; -_ to -R_; _∸_ to _∸R_; _*_ to _*R_;
-    +-op to +R-op;
-    +-cong to +R-cong;
-    +-assoc to +R-assoc;
-    +-comm to +R-comm;
-    +-identity to +R-identity;
+    zero to zeroR; one to oneR; -_ to -R_; _∸_ to _∸R_; _*_ to _*R_;
     neg-cong to negR-cong;
     *-cong to *R-cong;
-    *-assoc to *R-assoc;
     ∸-cong to ∸R-cong;
-    zero-is-*-strong-absorber to zeroR-is-*R-strong-absorber;
-    zero-is-*-left-absorber to zeroR-is-*R-left-absorber;
     zero-is-*-right-absorber to zeroR-is-*R-right-absorber;
-    one-is-*-left-id to oneR-is-*R-left-id;
     one-is-*-right-id to oneR-is-*R-right-id;
     zero-is-+-left-id to zeroR-is-+R-left-id;
-    zero-is-+-right-id to zeroR-is-+R-right-id;
     neg-zero-is-zero to negR-zeroR-is-zeroR;
-    *-+-distributive to *R-+R-distributive;
-    neg-is-+-left-inv to neg-is-+R-left-inv;
     neg-is-+-right-inv to neg-is-+R-right-inv
     )
 open Ring FormalPolynomialRing using () renaming (
     ≈-refl to ≈'-refl;
     ≈-sym to ≈'-sym;
-    ≈-trans to ≈'-trans;
-    +-op to +'-op;
     +-cong to +'-cong;
     +-assoc to +'-assoc;
     +-comm to +'-comm;
-    +-identity to +'-identity;
-    neg-cong to neg'-cong;
     *-cong to *'-cong;
-    *-assoc to *'-assoc;
-    ∸-cong to ∸'-cong;
-    zero-is-*-strong-absorber to zero'-is-*'-strong-absorber;
     zero-is-*-left-absorber to zero'-is-*'-left-absorber;
-    zero-is-*-right-absorber to zero'-is-*'-right-absorber;
-    one-is-*-left-id to one'-is-*'-left-id;
-    one-is-*-right-id to one'-is-*'-right-id;
-    zero-is-+-left-id to zero'-is-+'-left-id;
     zero-is-+-right-id to zero'-is-+'-right-id;
-    neg-zero-is-zero to neg'-zero'-is-zero';
     *-+-distributive to *'-+'-distributive;
-    neg-is-+-left-inv to neg-is-+'-left-inv;
-    neg-is-+-right-inv to neg-is-+'-right-inv
+    neg-is-+-left-inv to neg-is-+'-left-inv
     )
 open IsEquivalence (Setoid.isEquivalence S)
 open import Plasmaduck.Data.PointedSequence.Formal S zeroR

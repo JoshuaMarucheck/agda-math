@@ -1,6 +1,6 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_)
 open import Relation.Binary using (Setoid; Rel)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Product using (_×_)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 import Algebra.Definitions as Algebra
 
@@ -8,7 +8,7 @@ import Algebra.Definitions as Algebra
 
 module Plasmaduck.Function.Properties where
 
-variable
+private variable
     a b c ℓ₁ ℓ₂ ℓ₃ : Level
 
 module GenericFunction

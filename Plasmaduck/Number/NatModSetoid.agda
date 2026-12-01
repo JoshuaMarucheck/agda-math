@@ -1,23 +1,21 @@
-open import Level using (Level; _⊔_) renaming (zero to lzero; suc to lsuc)
-open import Relation.Binary.PropositionalEquality using (_≡_; cong; cong₂; subst) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using () renaming (zero to lzero)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; cong₂) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; Reflexive; Symmetric; Transitive; IsEquivalence; Decidable)
-open import Relation.Nullary using (Dec; yes; no)
-open import Function using (Congruent; Bijective; Injective; Surjective)
+open import Relation.Binary using (Setoid; Rel; Reflexive; Symmetric; Transitive; IsEquivalence)
+open import Function using (Congruent; Bijective)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Nat using (ℕ; suc; zero; _+_; _∸_; _*_; _/_; _%_; _^_; NonZero; _≤_; _≥_; _<_; _>_; _≤?_)
-open import Data.Nat.Properties using (+-∸-comm; +-∸-assoc; ∸-+-assoc; *-distrib-∸; n∸n≡0; m+n∸m≡n; m+n∸n≡m; m≤m+n; m≤n+m; m<m+n; m<n⇒0<n∸m; ≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <⇒≤; module ≤-Reasoning)
+open import Data.Product using (Σ; _,_; proj₂)
+open import Data.Nat using (ℕ; suc; zero; _+_; _∸_; _*_; _/_; _%_; _^_; NonZero; _≤_; _≥_; _<_; _>_)
+open import Data.Nat.Properties using (+-∸-assoc; ∸-+-assoc; *-distrib-∸; n∸n≡0; m+n∸m≡n; m≤m+n; m≤n+m; m<m+n; m<n⇒0<n∸m; ≤-reflexive; ≤-refl; ≤-trans; <-≤-trans; <⇒≤; module ≤-Reasoning)
     renaming (+-assoc to +-assocℕ; +-comm to +-commℕ; +-identity to +-identityℕ;
-    *-identity to *-identityℕ; *-assoc to *-assocℕ; *-comm to *-commℕ; *-zero to *-zeroℕ; *-distrib-+ to *-distribℕ-+)
-open import Data.Nat.DivMod using ([m+kn]%n≡m%n; [m+n]%n≡m%n; %-congˡ; %-congʳ; %-distribˡ-+; %-distribˡ-*; m/n*n≡m; m≡m%n+[m/n]*n; m%n<n; m%n≤n; m%n≤m; m<n⇒m%n≡m; m%n%n≡m%n)
+        *-assoc to *-assocℕ; *-comm to *-commℕ; *-distrib-+ to *-distribℕ-+)
+open import Data.Nat.DivMod using ([m+kn]%n≡m%n; [m+n]%n≡m%n; %-congˡ; %-distribˡ-+; %-distribˡ-*; m/n*n≡m; m≡m%n+[m/n]*n; m%n<n; m%n≤n; m%n≤m; m<n⇒m%n≡m; m%n%n≡m%n)
 open import Data.Nat.Divisibility using (_∣_; divides)
-open import Data.Fin using (Fin; toℕ; fromℕ<) renaming (zero to zero-fin; suc to suc-fin)
+open import Data.Fin using (Fin; toℕ; fromℕ<)
 open import Data.Fin.Properties using (toℕ-fromℕ<; fromℕ<-toℕ; fromℕ<-cong; toℕ<n)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; _which-is-cong₂_; _←₂_; SetoidFunction; _which-is-cong_; discrete-setoid; from-discrete-cong)
-open import Plasmaduck.Counting.Counting using (IsFinite; HasSize)
-open import Plasmaduck.Data.PropositionalEquality using (≡-isEquivalence)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; SetoidFunction; _which-is-cong_; discrete-setoid; from-discrete-cong)
+open import Plasmaduck.Counting.Counting using (HasSize)
 open import Plasmaduck.Data.Nat using (m∸n+n≡m; ≤-cmp; m+[n∸o]=m∸o+n; [m∸kn]%n≡m%n; +-mono-≤; ∸-mono; m+[n∸m]≡n; ∸-suc)
 open import Plasmaduck.Function.Properties using (Congruent₂; RightInverse; LeftInverse)
 open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective)
@@ -256,9 +254,6 @@ minus-func = record {
 
 open import Algebra.Definitions {A = ℕ} _≃_ hiding (Cancellative; LeftCancellative; RightCancellative)
 open import Algebra.Definitions using (Cancellative; LeftCancellative; RightCancellative)
-open import Algebra.Consequences.Setoid NatModSetoid
-  using (comm∧cancelʳ⇒cancelˡ; comm∧distrʳ⇒distrˡ; comm∧distrˡ⇒distrʳ
-        ; comm⇒sym[distribˡ])
 
 minus-is-∸ : ∀ {m n} → .(m ≥ n) → m - n ≃ m ∸ n
 minus-is-∸ {m} {n} m≥n =
@@ -326,7 +321,7 @@ minus-reverse m n = +-comm m (neg n)
         }
     }
 
-open AbelianGroup +-group using () renaming (
+open AbelianGroup +-group public using () renaming (
     identity to +-identity;
     inv-is-involution to neg-involutive;
     ∙-cancel to +-cancel-≃;
@@ -337,7 +332,7 @@ open AbelianGroup +-group using () renaming (
     m∸n∙n=m to m-n+n≃m;
     m∙n∙o=m∙o∙n to m+n+o≃m+o+n;
     ∙-∸-assoc to +-minus-assoc
-    ) public
+    )
 
 *-identity : Identity 1 _*_
 *-identity = (λ x → +-identity .proj₂ x) , (λ x → ≃-trans (*-comm x 1) (+-identity .proj₂ x))

@@ -1,7 +1,6 @@
 open import Level using (Level; _⊔_)
-open import Relation.Unary using (_⊆′_; _≐′_) renaming (Pred to Pred')
-open import Relation.Binary using (Rel; Reflexive; Symmetric; Antisymmetric; Transitive; IsEquivalence; IsPreorder; IsPartialOrder; _⇒_)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Relation.Binary using (Rel; Reflexive; Antisymmetric; IsEquivalence; IsPreorder; IsPartialOrder; _⇒_)
+open import Data.Product using (_×_; _,_; proj₁)
 
 
 

@@ -1,16 +1,13 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_)
 open import Relation.Binary.PropositionalEquality using (_≡_; refl; sym; trans)
-open import Function using (id; _∘_; flip)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Relation.Binary using (Rel; IsEquivalence; Reflexive; Symmetric; Transitive; Sym; Trans)
-open import Relation.Nullary using (¬_; contraposition)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Function using (id; _∘_)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Relation.Binary using (IsEquivalence; Reflexive; Symmetric; Transitive; Sym; Trans)
 
 
 module Plasmaduck.Function where
 
-variable
+private variable
     α β γ ℓ : Level
     A : Set α
     B : Set β

@@ -1,21 +1,20 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
 open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence)
-open import Function using (Bijection; flip)
-open import Data.Product using (Σ; _,_; proj₁; proj₂)
+open import Function using (Bijection)
+open import Data.Product using (Σ; _,_; proj₁)
 open import Data.Unit using (⊤; tt)
 
-open import Plasmaduck.Function.Bijection using (_∘-bijection_; id-bijection; same-bijection; BijectionSetoid; same-bijection-left-cancel; invert-bijection; ∘-bijection-respects)
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (indiscrete-setoid; SetoidFunctionEquality; SetoidFunctionEquality-eq)
-open import Plasmaduck.Category.Category using (Category; RawCategory; IsSidedInverse; IsCategory)
-open import Plasmaduck.Category.Net using (Net; IsNet; make-net)
+open import Plasmaduck.Function.Bijection using (_∘-bijection_; id-bijection; same-bijection; BijectionSetoid; same-bijection-left-cancel; ∘-bijection-respects)
+open import Plasmaduck.Category.Category using (Category)
+open import Plasmaduck.Category.Net using (Net; make-net)
 
 
 -- Goal: define dependent setoid functions
 module Plasmaduck.SetoidExperiment.SetoidNet where
 
 
-variable
+private variable
     a b c d l α β γ δ : Level
 
 {-
@@ -57,7 +56,7 @@ record SetoidNet (c l a b : Level) : Set (lsuc a ⊔ lsuc c ⊔ lsuc l ⊔ lsuc 
         where
             open import Relation.Binary.Reasoning.Setoid (BijectionSetoid (A .proj₁) (B .proj₁))
             module _ {ℓ₃ ℓ₄ ℓ₅ ℓ₆ : Level} {S₁ : Setoid ℓ₃ ℓ₄} {S₂ : Setoid ℓ₅ ℓ₆} where
-                open Setoid (BijectionSetoid S₁ S₂) using (refl; sym; trans) public
+                open Setoid (BijectionSetoid S₁ S₂) public using (refl; sym; trans)
 
             A~A : A ~-setoid A
             A~A = ~-setoid-eq .IsEquivalence.refl

@@ -1,30 +1,28 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; inspect; cong; Reveal_·_is_; [_]; ≢-sym) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level) renaming (zero to lzero)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; Reveal_·_is_; ≢-sym) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Function using (_∘_; id; flip; Bijective; Injective; Surjective; Bijection; Injection; Surjection; Congruent)
+open import Function using (_∘_; id; flip; Bijective; Injective; Surjective; Bijection; Surjection; Congruent)
 open import Relation.Binary.Bundles using (Setoid)
 open import Relation.Binary using (Rel; Decidable; IsEquivalence; tri<; tri≈; tri>)
 open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
-open import Data.Maybe using (Maybe; just; nothing)
+open import Relation.Nullary.Decidable using (yes; no)
+open import Data.Maybe using (Maybe)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Nat using (ℕ; _+_; _*_; _/_; _≤_; _≥_; _<_; z≤n; s≤s; s≤s⁻¹) renaming (zero to zero-ℕ; suc to suc-ℕ)
-open import Data.Nat.Properties using (≤-reflexive; <-trans; ≤-trans; ≤-<-trans; <-cmp; _<?_)
-open import Data.Fin using (Fin; zero; suc; _↑ˡ_; _↑ʳ_; splitAt; join; combine; toℕ; fromℕ<) renaming (_≟_ to _≟-fin_)
-open import Data.Fin.Properties using (join-splitAt; splitAt-↑ˡ; splitAt-↑ʳ; combine-injective; combine-surjective; toℕ-fromℕ<; fromℕ<-toℕ; fromℕ<-cong; toℕ<n)
+open import Data.Nat using (ℕ; _+_; _*_; _/_; _<_) renaming (suc to suc-ℕ)
+open import Data.Nat.Properties using (<-cmp; _<?_)
+open import Data.Fin using (Fin; zero; suc; toℕ; fromℕ<) renaming (_≟_ to _≟-fin_)
+open import Data.Fin.Properties using (fromℕ<-toℕ; fromℕ<-cong; toℕ<n)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; ⊎-setoid; ×-setoid; maybe-setoid; rel₁; rel₂; property-subset-setoid; SetoidFunction; _which-is-cong_; equality→setoid)
-open import Plasmaduck.Function.Bijection using (invert-bijection; _∘-bijection_; ⊎-bijection; ×-bijection; ⊎-discrete-distributivity; ⊎-property-split-bijection; ×-discrete-distributivity; discrete-id-bijection; module InverseFunction)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; ⊎-setoid; property-subset-setoid; equality→setoid)
+open import Plasmaduck.Function.Bijection using (invert-bijection; _∘-bijection_; ⊎-bijection; ⊎-discrete-distributivity; ⊎-property-split-bijection; discrete-id-bijection; module InverseFunction)
 open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection)
 open import Plasmaduck.Function.Properties using (Idempotent)
-open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty; rel-property)
+open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty)
 open import Plasmaduck.Property.Defs using (DecidableProperty)
-open import Plasmaduck.Data.Nat using (n<sn; n≤sn; ≤⇒<≡; s≡s⁻¹; n≤n)
+open import Plasmaduck.Data.Nat using (n<sn)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Util.Negation using (¬¬-lift)
-open import Plasmaduck.Counting.Counting using (fin-setoid; HasSize; fin-⊎-bijection; IsFinite; any)
+open import Plasmaduck.Counting.Counting using (fin-setoid; HasSize; fin-⊎-bijection; any)
 open import Plasmaduck.Counting.Pigeonhole using (pigeonhole-principle-fin)
 open import Plasmaduck.Counting.Minimum using (module Minimum; module TransformMinimumTypes)
 open import Plasmaduck.Counting.DeleteOne using (delete-one-bijection)
@@ -35,7 +33,7 @@ open import Plasmaduck.Counting.DeleteOne using (delete-one-bijection)
 
 module Plasmaduck.Counting.StrongCounting where
 
-variable
+private variable
     a ℓ ℓ₁ ℓ₂ : Level
 
 private
@@ -109,7 +107,7 @@ module _
 
         to = size-n .Bijection.to
 
-        open IsEquivalence (A-setoid .Setoid.isEquivalence) renaming (refl to f-refl; sym to f-sym; trans to f-trans)
+        open IsEquivalence (A-setoid .Setoid.isEquivalence) renaming (refl to f-refl) hiding (sym; trans)
         open IsEquivalence ~-eq using () renaming (refl to c-refl; sym to c-sym; trans to c-trans)
         open InverseFunction size-n using (inv)
 
@@ -140,8 +138,8 @@ module _
         exists : Σ ℕ related-to-x-index
         exists = toℕ (inv x) , reflexive-related c-refl
 
-        open Minimum related-to-x-index using (module FindMinimum; IsMinimum; minimum-has-value) public
-        open FindMinimum related-to-x-dec using (find-minimum; to-minimum-value; to-minimum-value-idempotent; is-minimum-dec) public
+        open Minimum related-to-x-index public using (module FindMinimum; IsMinimum; minimum-has-value)
+        open FindMinimum related-to-x-dec public using (find-minimum; to-minimum-value; to-minimum-value-idempotent; is-minimum-dec)
 
         canonize : A
         canonize = to (fromℕ< {m = i} i<n)
@@ -191,7 +189,6 @@ module _
     idempotent : Idempotent _~-fine_ canonize
     idempotent x = canonize-makes-fine (canonize-related x)
 
-    open import Plasmaduck.SetoidExperiment.CanonicalElement A-setoid (canonize which-is-cong canonize-cong) idempotent using (on-bijection)
 
 
     -- canonize-preserves-relatedness : (x : A) (i : ℕ) → related-to-x-index x i → related-to-x-index (canonize x) i

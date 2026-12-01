@@ -1,7 +1,6 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Nullary using (Dec; yes; no)
-open import Relation.Binary using (Rel; IsEquivalence; Decidable; _Respects₂_)
+open import Relation.Binary.PropositionalEquality using (Reveal_·_is_) renaming (refl to ≡-refl)
+open import Relation.Binary using (Rel; IsEquivalence; _Respects₂_)
 open import Relation.Binary.Bundles using (Setoid)
 open import Data.Product using (_,_)
 
@@ -10,7 +9,7 @@ open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid)
 
 module Plasmaduck.Relation.Defs where
 
-variable
+private variable
     ℓ₁ ℓ₂ : Level
 
 open Setoid using (Carrier)

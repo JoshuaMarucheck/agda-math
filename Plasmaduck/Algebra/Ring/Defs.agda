@@ -2,7 +2,6 @@ open import Level using (Level; _⊔_) renaming (suc to lsuc)
 open import Relation.Binary.PropositionalEquality using (subst)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence; IsPartialOrder; IsPreorder; Reflexive; Symmetric; Transitive; Antisymmetric)
 open import Relation.Nullary using (¬_; Dec; yes; no)
-open import Function using ()
 open import Data.Empty using (⊥)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
@@ -20,7 +19,7 @@ open import Plasmaduck.Algebra.Lattice.Semilattice using (MeetSemilatticeWithExt
 
 module Plasmaduck.Algebra.Ring.Defs where
 
-variable
+private variable
     α β γ c ℓ : Level
 
 record RawRing (c ℓ : Level) : Set (lsuc c ⊔ lsuc ℓ) where

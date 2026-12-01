@@ -30,7 +30,7 @@ module _ (d : ℕ) .{{_ : ℕ.NonZero d}} where
     open import Data.Nat.DivMod using ([m+n]%n≡m%n; n%n≡0; m<n⇒m%n≡m; m%n≤n)
     open import Data.Nat.Properties as Nat using (<ᵇ⇒<; <⇒≤)
     open import Plasmaduck.Data.Nat using (m∸n<m; ¬<ᵇ⇒≥; ∸-suc; [m∸n]%n≡m%n)
-    open import Plasmaduck.Number.NatModSetoid d using (∸-partial-cong; _≃_; m%mod≃m)
+    open import Plasmaduck.Number.NatModSetoid d using (∸-partial-cong; m%mod≃m)
     open ≡-Reasoning
 
     -1+m%ℕd=nat-thing : ∀ m → -[1+ m ] %ℕ d ≡ (d ℕ.∸ (suc m ℕ.% d)) ℕ.% d

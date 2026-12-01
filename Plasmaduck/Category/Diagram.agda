@@ -1,26 +1,18 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; Transitive)
-open import Function using (flip; _∋_; Congruent)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Level using (Level; _⊔_) renaming (zero to lzero)
+open import Relation.Binary.PropositionalEquality using (cong; Reveal_·_is_) renaming (refl to ≡-refl)
+open import Relation.Binary using (Setoid)
+open import Function using (flip)
+open import Data.Product using (_,_)
+open import Data.Unit using (tt)
+open import Data.Empty using (⊥-elim)
 open import Data.Nat using (z≤n; s≤s)
-open import Data.Nat.Properties using (<-irrefl; ≤-<-trans)
-open import Data.Fin using (Fin; zero; suc; _<_; toℕ; fromℕ<; _≤_)
+open import Data.Nat.Properties using (<-irrefl)
+open import Data.Fin using (Fin; zero; suc; _<_)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; _←_; discrete-setoid; indiscrete-setoid; from-discrete-cong; into-indiscrete-cong; SetoidFunctionEquality; SetoidFunctionEquality-eq; SetoidFunction₂)
-open import Plasmaduck.Relation.RelationVector using (module RelationList; module Flattening; module Mapping; tree→list; branch→cons; cons→branch; trans-flatten-branch; tree→list-branch→cons-same; _++_; _++'_; []; _∷_; _∷'_; foldl; ++-left-cons; ++-left-cons-make; ++-right-empty)
-open import Plasmaduck.Function.Properties using (Congruent₂)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (indiscrete-setoid)
+open import Plasmaduck.Relation.RelationVector using (module RelationList; module Flattening; module Mapping; _++_; _++'_; []; _∷_; _∷'_; foldl; ++-left-cons; ++-right-empty)
 open import Plasmaduck.Category.Category using (RawCategory; Category; ExtraRawFunctor; Functor; module CategoryProperties; module MakeFunctor; module MakeFunctor')
-open import Plasmaduck.Util.TypeChange using (change-type; change-type-trans'; change-type-proof-irrelevance; change-type-relation-dependence-irrelevance; change-type-flatten; change-type-elim)
-open import Plasmaduck.Function using (≈-isEquivalence)
-open import Plasmaduck.Data.Product using (×≡)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Relation.OperatorDefs using (SameRel)
-open import Plasmaduck.Relation.Operator using (IsEquivalence-transferrable)
 
 
 
@@ -31,7 +23,7 @@ open import Plasmaduck.Relation.Operator using (IsEquivalence-transferrable)
 -}
 module Plasmaduck.Category.Diagram where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 make-commutative-diagram' :
@@ -104,7 +96,7 @@ module Diagram
         Morphism₂ : Object₁ → Object₁ → Set _
         Morphism₂ x y = Category.Morphism TargetCategory (mapₒ x) (mapₒ y)
 
-        open Category DomainCategory using () renaming (_∘_ to _∘₁_; id to id₁; _~_ to _~₁_)
+        open Category DomainCategory using () renaming (_∘_ to _∘₁_; id to id₁)
         open Category TargetCategory using () renaming (_∘_ to _∘₂_; id to id₂; _~_ to _~₂_)
         open Mapping {A = Object} {_~_ = BaseMorphism} {_#_ = Morphism₂} Function.id mapₘ using (map-cons; map-cons-++')
 
@@ -153,7 +145,7 @@ module Diagram
                 open import Relation.Binary.Reasoning.Setoid (Category.Morphism' TargetCategory (mapₒ x) (mapₒ z))
                 open Category TargetCategory using (~-reflexive; ~-refl; ~-sym; ~-trans)
 
-    open MakeFunctor DomainCategory TargetCategory mapₒ diagram-embedding using (IsValidEmbedding; IsExplicitlyCongruent; make-functor)
+    open MakeFunctor DomainCategory TargetCategory mapₒ diagram-embedding using (IsExplicitlyCongruent; make-functor)
 
     IsValidDiagramEmbedding : Set _
     IsValidDiagramEmbedding = IsExplicitlyCongruent

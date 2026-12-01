@@ -1,5 +1,5 @@
 open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; cong; Reveal_·_is_) renaming (refl to ≡-refl)
+open import Relation.Binary.PropositionalEquality using (cong) renaming (refl to ≡-refl)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Binary using (Setoid)
 open import Function using (flip)
@@ -14,7 +14,7 @@ open import Plasmaduck.Function using (≈-isEquivalence)
 
 module Plasmaduck.Category.ExampleCategories.SimpleCategories where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 𝟘 : Category lzero lzero lzero

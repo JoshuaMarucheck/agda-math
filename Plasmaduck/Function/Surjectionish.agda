@@ -1,14 +1,14 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_)
 
-open import Data.Empty using (⊥; ⊥-elim)
+open import Data.Empty using (⊥-elim)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Function using (Bijective; Injective; Surjective; Congruent; Bijection; Injection; Surjection; _∘_; id)
+open import Data.Product using (_,_)
+open import Function using (Surjection; _∘_)
 open import Relation.Binary.Bundles using (Setoid)
-open import Relation.Binary using (IsEquivalence; Decidable)
+open import Relation.Binary using (Decidable)
 open import Relation.Nullary using (¬_; Dec; yes; no)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (⊎-setoid; ⊎-rel; rel₁; rel₂; ×-setoid; ×-rel; discrete-setoid; from-discrete-cong; SetoidFunction; _which-is-cong_; property-subset-setoid)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid)
 open import Plasmaduck.Relation.Defs using (CongruentProperty)
 open import Plasmaduck.Property.Defs using (DecidableProperty; _Extends_)
 open import Plasmaduck.Function.InjectionSurjection using (_∘-surjection_; surjection-weak-right-inv; subset-surjection; property-extension-surjection)
@@ -20,7 +20,7 @@ module Plasmaduck.Function.Surjectionish where
 
 open Setoid using (Carrier)
 
-variable
+private variable
     a b c ℓ ℓ₁ ℓ₂ ℓ₃ ℓ' : Level
 
 
@@ -62,7 +62,6 @@ module _
     private
         A = A-setoid .Setoid.Carrier
         _~_ = A-setoid .Setoid._≈_
-        open IsEquivalence (A-setoid .Setoid.isEquivalence) using (reflexive; refl; sym; trans)
 
     -- Remember that `any` from Plasmaduck.Counting.Counting is designed
     -- to find Dec (any-type P) from general decidability of P,

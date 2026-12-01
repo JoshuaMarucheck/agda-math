@@ -1,21 +1,20 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary using (Setoid; Rel)
-open import Function using (Congruent)
+open import Function using ()
 open import Data.Bool using (Bool)
 
 open import Plasmaduck.Category.Category using (Category; Functor)
 open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (discrete-category)
 open import Plasmaduck.Category.Functor.SimpleFunctors using (constant-functor)
-open import Plasmaduck.Category.Functor.NaturalTransformation using (NaturalTransformation; NaturalTransformationSetoid) renaming (id to id-NaturalTransformation; compose-func to NaturalTransformation-compose-func; ∘-assoc to ∘-NaturalTransformation-assoc; ∘-left-id to ∘-NaturalTransformation-left-id; ∘-right-id to ∘-NaturalTransformation-right-id)
+open import Plasmaduck.Category.Functor.NaturalTransformation using (NaturalTransformationSetoid) renaming (id to id-NaturalTransformation; compose-func to NaturalTransformation-compose-func; ∘-assoc to ∘-NaturalTransformation-assoc; ∘-left-id to ∘-NaturalTransformation-left-id; ∘-right-id to ∘-NaturalTransformation-right-id)
 
 
 
 module Plasmaduck.Category.ExampleCategories.FunctorCategory where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
-open Functor using (mapₒ; mapₘ)
+open Functor using (mapₒ)
 
 -- Functors from 𝔸 to 𝔹
 FunctorCategory : (𝔸 : Category a b c) (𝔹 : Category α β γ) → Category (a ⊔ b ⊔ c ⊔ α ⊔ β ⊔ γ) (a ⊔ b ⊔ β ⊔ γ) (a ⊔ γ)
@@ -62,4 +61,3 @@ infixr 45 _^_
 
 product-category : (ℂ : Category a b c) → Category (a ⊔ b ⊔ c) (b ⊔ c) c
 product-category ℂ = FunctorCategory (discrete-category Bool) ℂ
-

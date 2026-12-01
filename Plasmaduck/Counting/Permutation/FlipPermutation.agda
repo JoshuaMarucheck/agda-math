@@ -1,26 +1,24 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; _≗_; cong; cong-app; refl; sym; trans; [_])
+open import Relation.Binary.PropositionalEquality using (_≡_; _≗_; cong; cong-app; refl; sym; trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel)
-open import Relation.Nullary using (¬_; Dec; no)
-open import Function using (_∘_; ∣_⟩-_; id; Bijection)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≤_; _<_; _>_; z≤n; _∸_; _+_)
+open import Relation.Binary using (Setoid)
+open import Function using (_∘_; ∣_⟩-_; id)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Data.Nat using (ℕ; zero; suc; _<_; z≤n)
 open import Data.Nat.Properties using (≤-isDecTotalOrder)
-open import Data.List using (List; foldl; _∷_; []; _∷ʳ_; lookup; drop; _++_; reverse; map; concat)
-open import Data.List.Properties using (foldl-map; foldl-cong; concat-map; map-∘; reverse-map; map-cong; reverse-involutive)
+open import Data.List using (List; foldl; []; reverse; map; concat)
+open import Data.List.Properties using (foldl-map; foldl-cong; concat-map; map-∘; reverse-map; reverse-involutive)
 open import Data.List.Relation.Unary.All using (All)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; discrete-function-setoid)
-open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Data.Nat using (n<sn)
-open import Plasmaduck.Data.List using (foldl-concat; foldl-reverse'; foldl-reverse; foldl-map-cong; All-concat; All-map)
-open import Plasmaduck.Data.Product using (uncurry; curry)
+open import Plasmaduck.Data.List using (foldl-concat; foldl-reverse'; foldl-map-cong; All-concat; All-map)
+open import Plasmaduck.Data.Product using (uncurry)
 open import Plasmaduck.Function.Properties using (Congruent₂; Identity)
 
 open import Plasmaduck.Counting.Permutation.Swap using (swp)
 open import Plasmaduck.Counting.Permutation.SwapPermutation as SwapPermutation using ()
-open import Plasmaduck.Counting.Permutation.Defs using (IsNFunc; IsNFuncPermutation)
+open import Plasmaduck.Counting.Permutation.Defs using (IsNFuncPermutation)
 open import Plasmaduck.Counting.Permutation.SwapList using (SwapList; IsLowPair<; swap-with-list)
 open import Plasmaduck.Counting.Permutation.FlipList using (FlipList; IsValidFlipList; flip-swap-list; flip-swap-list-is-valid; flip-swap-using-list; flip; flip-swap-list-is-swap-decomposition)
 
@@ -28,7 +26,7 @@ open import Plasmaduck.Counting.Permutation.FlipList using (FlipList; IsValidFli
 
 module Plasmaduck.Counting.Permutation.FlipPermutation where
 
-variable
+private variable
     a b c α β γ : Level
 
 open import Plasmaduck.Counting.Permutation.SwapSort ≤-isDecTotalOrder using (module SwapDecomposition)

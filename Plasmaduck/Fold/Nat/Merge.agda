@@ -1,20 +1,19 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; _≗_; cong; cong₂; Reveal_·_is_; [_]; ≢-sym) renaming (subst to ≡-subst; refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≗_; cong; cong₂; Reveal_·_is_; ≢-sym) renaming (subst to ≡-subst; refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel)
+open import Relation.Binary using (Setoid)
 import Relation.Unary as Unary
-open import Relation.Nullary using (¬_; Dec; yes; no)
+open import Relation.Nullary using (¬_; yes; no)
 open import Function using (_∘_; Bijective; Bijection; Injective; Surjective)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Unit using (tt)
+open import Data.Empty using (⊥-elim)
 open import Data.Maybe using (Maybe; just; nothing)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Product using (Σ; _,_; proj₁; proj₂)
 open import Data.Sum using (inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; _≟_; _≤_; _<_; _>_; _<?_; s≤s; s≤s⁻¹; _∸_; _+_; _*_; NonZero)
+open import Data.Nat using (ℕ; zero; suc; _≟_; _≤_; _<_; _<?_; s≤s⁻¹; _∸_; _+_; _*_; NonZero)
 open import Data.Nat.DivMod using (_%_; _/_; [m+kn]%n≡m%n; m<n⇒m%n≡m)
-open import Data.Nat.Properties using (≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; ≮⇒≥; <⇒≢; ≤∧≢⇒<; <-irrefl; +-comm; m≤n+m; m+n∸n≡m)
+open import Data.Nat.Properties using (≤-reflexive; ≤-trans; ≤-<-trans; <-≤-trans; ≮⇒≥; <⇒≢; ≤∧≢⇒<; <-irrefl; +-comm; m≤n+m; m+n∸n≡m)
 open import Data.List using (List; []; _∷_; _∷ʳ_; length)
-open import Data.List.Relation.Unary.All as All using (All)
+open import Data.List.Relation.Unary.All as All using ()
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; SetoidFunction₂; _which-is-cong₂_; SetoidFunction; _which-is-cong_; property-subset-setoid)
 open import Plasmaduck.Function.Properties using (exchange-middle)
@@ -32,7 +31,7 @@ open import Plasmaduck.Function.Properties using (DistributiveFunction; Associat
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; _which-is-cong₂_; SetoidFunction; _which-is-cong_; maybe-setoid; maybe-rel-just; maybe-rel-nothing)
 open import Plasmaduck.Counting.Permutation.FlipPermutation using (decompose-permutation; is-permutation-decomposition; decompose-permutation-valid)
 open import Plasmaduck.Counting.Permutation.FlipList using (flip; FlipList; IsValidFlipList; flip-swap-using-list; flip-swap-using-list-pop-last)
-open import Plasmaduck.Counting.Permutation.Defs using (IsNFuncLower; IsNFuncUpper; IsNFunc; IsNFuncPermutation; swp)
+open import Plasmaduck.Counting.Permutation.Defs using (IsNFuncLower; IsNFuncUpper; IsNFunc; IsNFuncPermutation)
 open import Plasmaduck.Counting.Permutation.Swap using (swp-no-match⇒id)
 
 
@@ -42,7 +41,7 @@ open import Plasmaduck.Counting.Permutation.Swap using (swp-no-match⇒id)
 -}
 module Plasmaduck.Fold.Nat.Merge where
 
-variable
+private variable
     ℓ ℓ₁ b c α β : Level
 
 

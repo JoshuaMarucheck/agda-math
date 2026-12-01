@@ -1,16 +1,9 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; Reflexive; Symmetric; Transitive)
-open import Data.Unit using (⊤; tt)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Maybe using (Maybe; just; nothing)
-open import Relation.Binary.PropositionalEquality using (_≡_)
-open import Function using (Congruent; _∘_; _on_; id; Bijection)
+open import Level using (Level; _⊔_)
+open import Relation.Binary using (Setoid; Rel; IsEquivalence)
+open import Data.Product using (Σ; _,_)
+open import Function using (_on_; id; Bijection)
 
-open import Plasmaduck.Function using (_⇔_; ⇔-isEquivalence)
-open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence)
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid; _which-is-cong_; SetoidFunction)
-open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective; LeftInverse; RightInverse)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid)
 
 
 

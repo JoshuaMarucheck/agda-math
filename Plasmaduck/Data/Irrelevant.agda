@@ -1,6 +1,5 @@
 open import Level using (Level; _⊔_)
-open import Data.Product using (Σ; _,_; proj₁; proj₂)
-open import Function using (_∘_)
+open import Data.Product using (Σ; _,_)
 
 open import Plasmaduck.Data.Squash using (Squash; squash)
 
@@ -8,7 +7,7 @@ open import Plasmaduck.Data.Squash using (Squash; squash)
 
 module Plasmaduck.Data.Irrelevant where
 
-variable
+private variable
     a b c d α β : Level
 
 

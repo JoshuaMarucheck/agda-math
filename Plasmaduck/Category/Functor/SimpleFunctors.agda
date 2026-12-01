@@ -1,6 +1,5 @@
 open import Level using (Level)
 import Function
-open import Relation.Binary using (Setoid)
 
 open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor)
 open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝟙)
@@ -10,7 +9,7 @@ open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝟙)
 
 module Plasmaduck.Category.Functor.SimpleFunctors where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 module ObjectPicker (ℂ : Category a b c) where

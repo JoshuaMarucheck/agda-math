@@ -1,29 +1,25 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level; _⊔_)
+open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
-open import Data.Nat using (ℕ; suc; zero; _+_; _∸_; _<_; _≤_; z≤n; s≤s; s≤s⁻¹)
-open import Data.Nat.Properties using (m∸n+n≡m; _≟_; ≤-total; ≤-trans; <-cmp)
-open import Data.Vec using (Vec; _∷_)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂; curry; uncurry)
+open import Relation.Nullary.Decidable using (yes; no)
+open import Data.Nat using (ℕ; suc; zero; z≤n; s≤s; s≤s⁻¹)
+open import Data.Nat.Properties using (≤-trans; <-cmp)
+open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂; uncurry)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Unit using (⊤; tt)
 open import Data.Empty using (⊥; ⊥-elim)
-open import Function using (_∘_; flip; id; Injective; Surjective; Bijection; Congruent)
-open import Relation.Binary using (TotalOrder; DecTotalOrder; IsTotalOrder; IsStrictTotalOrder; Reflexive; Irreflexive; Symmetric; Asymmetric; Transitive; Trans; Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Decidable; IsStrictPartialOrder; Trichotomous; Tri; tri<; tri≈; tri>; IsDecStrictPartialOrder)
+open import Function using (_∘_; id; Injective; Surjective; Bijection; Congruent)
+open import Relation.Binary using (IsEquivalence; Decidable; tri<; tri≈; tri>)
 open import Relation.Binary.Bundles using (Setoid)
 
-open import Plasmaduck.Function.InjectionSurjection using (RightInverse; HasRightInverse; right-inv→surjective; HasRightInverse-conjunct; weak-right-inv→surjective)
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; property-subset-setoid; discrete-setoid; _∘'_; _which-is-cong_)
+open import Plasmaduck.Function.InjectionSurjection using (HasRightInverse; right-inv→surjective; HasRightInverse-conjunct; weak-right-inv→surjective)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; _∘'_; _which-is-cong_)
 open import Plasmaduck.Function.Sequence using (module Repeat)
-open import Plasmaduck.Function using (_⇔_)
+open import Plasmaduck.Function using ()
 open import Plasmaduck.Property.Defs using (DecidableProperty; CongruentProperty)
 open import Plasmaduck.Property.Negation using (negation-cong)
-open import Plasmaduck.Relation.Decidable using (decidable-push)
-open import Plasmaduck.Counting.Counting using (any)
 open import Plasmaduck.Data.Nat using (n≤sn; n≤n; ≤⇒<≡)
-open import Plasmaduck.Util.Negation using (¬¬-lift; invert-product)
+open import Plasmaduck.Util.Negation using (invert-product)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Util.TypeChange using (change-type)
 
@@ -32,7 +28,7 @@ open import Plasmaduck.Util.TypeChange using (change-type)
 module Plasmaduck.Function.CollidingSequence where
 
 
-variable
+private variable
     a b c d ℓ ℓ₁ ℓ₂ ℓ₃ : Level
 
 open Setoid using (Carrier; _≈_)
@@ -67,7 +63,7 @@ module _
         -- Does not open DecidableExtensions; please do that yourself
 
         open import Plasmaduck.Counting.SequenceProperty A-setoid UnbrokenAt BreaksAt using (module PQForwardBackward; module Extensions; module ContradictExtensions; module DecidableExtensions) renaming (module Cong to SequenceCong)
-        open Extensions using () renaming (
+        open Extensions public using () renaming (
             EverQ to EverBreaks;
             AlwaysP to NeverBreaks;
             QBefore to BreaksBefore;
@@ -75,17 +71,16 @@ module _
             MinimumQAt to TerminatesAt;
             NotMinimumQAt to NotTerminatesAt;
             NeverMinimumQ to NeverTerminates;
-
             ever-minimum→ever-q to ever-terminates→ever-breaks
-            ) public
+            )
 
-        open ContradictExtensions contradict-broken-unbroken using () renaming (
+        open ContradictExtensions contradict-broken-unbroken public using () renaming (
             contradict-minimum to contradict-terminates;
             contradict-always-ever to contradict-breaks;
             contradict-always-minimum to contradict-breaks-terminates
-            ) public
+            )
 
-        open PQForwardBackward f-func contradict-broken-unbroken unbroken-pass-forward unbroken-pass-back breaks-at-pass-forward breaks-at-pass-backward using () renaming (
+        open PQForwardBackward f-func contradict-broken-unbroken unbroken-pass-forward unbroken-pass-back breaks-at-pass-forward breaks-at-pass-backward public using () renaming (
             always-p-pass-forward to never-breaks-pass-forward;
             always-p-pass-backward to never-breaks-pass-backward;
             ever-q-pass-forward to ever-breaks-pass-forward;
@@ -94,14 +89,14 @@ module _
             ever-minimum-pass-backward to ever-terminates-pass-backward;
             never-minimum-pass-forward to never-terminates-pass-forward;
             never-minimum-pass-backward to never-terminates-pass-backward
-            ) public
+            )
 
-        open SequenceCong unbroken-at-cong-in-x breaks-at-cong-in-x using () renaming (
+        open SequenceCong unbroken-at-cong-in-x breaks-at-cong-in-x public using () renaming (
             always-p-cong to never-breaks-cong;
             ever-q-cong to ever-breaks-cong;
             q-before-cong-in-x to breaks-before-cong-in-x;
             ever-minimum-cong to ever-terminates-cong
-            ) public
+            )
 
 module SequenceBreak
     (A-setoid : Setoid a ℓ)
@@ -144,7 +139,7 @@ module SequenceBreak
         ... | yes pf = inj₂ pf
         ... | no pf = inj₁ pf
 
-        open DecidableExtensions apply breaks-at-dec using () renaming (
+        open DecidableExtensions apply breaks-at-dec public using () renaming (
             not-is-minimum→is-not-minimum to ¬terminates-at→not-terminates-at;
             ever-q→ever-minimum to ever-breaks→ever-terminates;
             q-before-dec to breaks-before-dec;
@@ -152,7 +147,7 @@ module SequenceBreak
             not-ever-q-is-always-p to not-ever-breaks-is-never-breaks;
             never-minimum→always-p to never-terminates→never-breaks;
             contradict-minimum-q to contradict-terminates-breaks
-            ) public
+            )
 
     unbroken-pass-forward : (x : A) (m : ℕ) → UnbrokenAt x (suc m) → UnbrokenAt (f x) m
     unbroken-pass-forward x m x-unbroken-at-sm =  (begin
@@ -183,10 +178,10 @@ module SequenceBreak
     breaks-at-cong-in-x n = negation-cong A-setoid (λ x → UnbrokenAt x n) (unbroken-at-cong-in-x n)
 
     -- Since BreaksAt is negated UnbrokenAt
-    open ContradictForwardBackward f-func apply unbroken-pass-forward unbroken-pass-back using () renaming (
+    open ContradictForwardBackward f-func apply unbroken-pass-forward unbroken-pass-back public using () renaming (
         contradict-forward to breaks-at-pass-forward;
         contradict-backward to breaks-at-pass-backward
-        ) public
+        )
     open ContradictingSequenceProperties A-setoid f-func UnbrokenAt BreaksAt apply unbroken-pass-forward unbroken-pass-back breaks-at-pass-forward breaks-at-pass-backward unbroken-at-cong-in-x breaks-at-cong-in-x public
 
 module Stability
@@ -314,8 +309,8 @@ module BijectionBuilding
 
         open IsEquivalence (A-setoid .Setoid.isEquivalence) using () renaming (reflexive to reflexive₁; refl to refl₁; sym to sym₁; trans to trans₁)
         open IsEquivalence (B-setoid .Setoid.isEquivalence) using () renaming (reflexive to reflexive₂; refl to refl₂; sym to sym₂; trans to trans₂)
-    open Repeat (f-func ∘' g-func) using () renaming (repeat to repeat-fg; repeat-pf-swap to repeat-pf-swap-fg; repeat' to repeat'-fg; repeat'-f to repeat'-fg-swap; repeat'-cong-in-x to repeat'-fg-cong-in-x)
-    open Repeat (g-func ∘' f-func) using () renaming (repeat to repeat-gf; repeat-pf-swap to repeat-pf-swap-gf; repeat' to repeat'-gf; repeat'-f to repeat'-gf-swap; repeat'-cong-in-x to repeat'-gf-cong-in-x)
+    open Repeat (f-func ∘' g-func) using () renaming (repeat' to repeat'-fg)
+    open Repeat (g-func ∘' f-func) using () renaming (repeat' to repeat'-gf; repeat'-f to repeat'-gf-swap; repeat'-cong-in-x to repeat'-gf-cong-in-x)
     open SequenceBreak A-setoid (g-func ∘' f-func) (f-inv-func ∘' g-inv-func) using (Unbroken; UnbrokenAt; BreaksBefore; EverBreaks; NeverBreaks; EverTerminates; ever-terminates-cong; not-ever-terminates-is-never-terminates; never-terminates→never-breaks; ever-breaks→ever-terminates; contradict-breaks-terminates; never-breaks-cong; unbroken-pass-forward; unbroken-pass-back; breaks-at-pass-forward; breaks-at-pass-backward; ever-terminates-pass-backward; ever-terminates-pass-forward; never-breaks-pass-forward; never-breaks-pass-backward; unbroken-at-cong-in-x)
     open SequenceBreak using () renaming (BreaksAt to BreaksAt'; EverBreaks to EverBreaks'; EverTerminates to EverTerminates'; breaks-at-dec to breaks-at-dec'; Unbroken to Unbroken'; ever-terminates→ever-breaks to ever-terminates→ever-breaks'; ever-breaks→ever-terminates to ever-breaks→ever-terminates')
 
@@ -347,7 +342,7 @@ module BijectionBuilding
         BreaksAtF : ℕ → Set ℓ₁
         BreaksAtF n = ¬ UnbrokenAtF n
 
-        open import Plasmaduck.Counting.GeneralizedMinimum BreaksAtF UnbrokenAtF using () renaming (NoValueBelow to UnbrokenBeforeF) public
+        open import Plasmaduck.Counting.GeneralizedMinimum BreaksAtF UnbrokenAtF public using () renaming (NoValueBelow to UnbrokenBeforeF)
 
 
         UnbrokenG : Set ℓ₂
@@ -359,7 +354,7 @@ module BijectionBuilding
         BreaksAtG : ℕ → Set ℓ₂
         BreaksAtG n = ¬ UnbrokenAtG n
 
-        open import Plasmaduck.Counting.GeneralizedMinimum BreaksAtG UnbrokenAtG using () renaming (NoValueBelow to UnbrokenBeforeG) public
+        open import Plasmaduck.Counting.GeneralizedMinimum BreaksAtG UnbrokenAtG public using () renaming (NoValueBelow to UnbrokenBeforeG)
 
 
         -- and the equivalence:
@@ -426,17 +421,17 @@ module BijectionBuilding
 
     module _ where
         open import Plasmaduck.Counting.SequenceProperty A-setoid UnbrokenAtF BreaksAtF using (module ContradictForwardBackward)
-        open ContradictForwardBackward (g-func ∘' f-func) apply unbroken-at-f-pass-forward unbroken-at-f-pass-backward using () renaming (
+        open ContradictForwardBackward (g-func ∘' f-func) apply unbroken-at-f-pass-forward unbroken-at-f-pass-backward public using () renaming (
             contradict-forward to breaks-at-f-pass-forward;
             contradict-backward to breaks-at-f-pass-backward
-            ) public
+            )
 
     module _ where
         open import Plasmaduck.Counting.SequenceProperty A-setoid UnbrokenAtG BreaksAtG using (module ContradictForwardBackward)
-        open ContradictForwardBackward (g-func ∘' f-func) apply unbroken-at-g-pass-forward unbroken-at-g-pass-back using () renaming (
+        open ContradictForwardBackward (g-func ∘' f-func) apply unbroken-at-g-pass-forward unbroken-at-g-pass-back public using () renaming (
             contradict-forward to breaks-at-g-pass-forward;
             contradict-backward to breaks-at-g-pass-backward
-            ) public
+            )
 
     unbroken-at-f-cong-in-x : (n : ℕ) → CongruentProperty A-setoid (λ x → UnbrokenAtF x n)
     unbroken-at-f-cong-in-x n {x} {y} x~y x-unbroken-on-f-at-n = begin
@@ -460,7 +455,7 @@ module BijectionBuilding
     breaks-at-g-cong-in-x : (n : ℕ) → CongruentProperty A-setoid (λ x → BreaksAtG x n)
     breaks-at-g-cong-in-x n = negation-cong A-setoid (λ x → UnbrokenAtG x n) (unbroken-at-g-cong-in-x n)
 
-    open ContradictingSequenceProperties A-setoid (g-func ∘' f-func) UnbrokenAt BreaksAtF (λ {x} {n} f-broken unbroken → f-broken (unbroken-at-step₁ x n unbroken)) unbroken-pass-forward unbroken-pass-back breaks-at-f-pass-forward breaks-at-f-pass-backward unbroken-at-cong-in-x breaks-at-f-cong-in-x using () renaming (
+    open ContradictingSequenceProperties A-setoid (g-func ∘' f-func) UnbrokenAt BreaksAtF (λ {x} {n} f-broken unbroken → f-broken (unbroken-at-step₁ x n unbroken)) unbroken-pass-forward unbroken-pass-back breaks-at-f-pass-forward breaks-at-f-pass-backward unbroken-at-cong-in-x breaks-at-f-cong-in-x public using () renaming (
         EverBreaks to EverBreaksOnF;
         BreaksBefore to BreaksBeforeF;
         EverTerminates to EverTerminatesOnF;
@@ -468,7 +463,7 @@ module BijectionBuilding
         ever-terminates-pass-forward to ever-terminates-f-pass-forward;
         ever-terminates-pass-backward to ever-terminates-f-pass-backward;
         ever-terminates-cong to ever-terminates-on-f-cong
-        ) public
+        )
 
 
     module _ where
@@ -492,7 +487,6 @@ module BijectionBuilding
                 EverTerminates to SpecialEverTerminatesOnG;
                 TerminatesAt to SpecialTerminatesAtG;
                 ever-terminates-pass-forward to special-ever-terminates-g-pass-forward;
-                ever-terminates-pass-backward to special-ever-terminates-g-pass-backward;
                 ever-terminates-cong to special-ever-terminates-g-cong
                 )
 
@@ -526,17 +520,17 @@ module BijectionBuilding
 
             ever-terminates-on-g-cong : CongruentProperty A-setoid EverTerminatesOnG
             ever-terminates-on-g-cong x~y = ever-special→normal ∘ special-ever-terminates-g-cong x~y ∘ ever-normal→special
-        open MessyGTypes using (
+        open MessyGTypes public using (
             TerminatesAtG;
             EverTerminatesOnG;
             ever-terminates-g-pass-forward;
             ever-terminates-on-g-cong
-            ) public
+            )
 
-        open ContradictingSequenceProperties A-setoid (g-func ∘' f-func) UnbrokenAt BreaksAtG (λ {x} {n} g-broken unbroken → g-broken (unbroken-at-step₂ x n unbroken)) unbroken-pass-forward unbroken-pass-back breaks-at-g-pass-forward breaks-at-g-pass-backward unbroken-at-cong-in-x breaks-at-g-cong-in-x using () renaming (
+        open ContradictingSequenceProperties A-setoid (g-func ∘' f-func) UnbrokenAt BreaksAtG (λ {x} {n} g-broken unbroken → g-broken (unbroken-at-step₂ x n unbroken)) unbroken-pass-forward unbroken-pass-back breaks-at-g-pass-forward breaks-at-g-pass-backward unbroken-at-cong-in-x breaks-at-g-cong-in-x public using () renaming (
             EverBreaks to EverBreaksOnG;
             BreaksBefore to BreaksBeforeG
-            ) public
+            )
 
 
     module _ (x : A) where
@@ -959,4 +953,4 @@ module BijectionBuilding
                 to-surj : Surjective _~₁_ _~₂_ to
                 to-surj = weak-right-inv→surjective A-setoid B-setoid (to which-is-cong to-cong) (to-inv , ba)
 
-open BijectionBuilding using (build-bijection) public
+open BijectionBuilding public using (build-bijection)

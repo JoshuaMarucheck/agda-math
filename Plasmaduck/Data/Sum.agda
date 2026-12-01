@@ -7,7 +7,7 @@ open import Relation.Nullary using (¬_)
 
 module Plasmaduck.Data.Sum where
 
-variable
+private variable
     α β : Level
     A : Set α
     B : Set β

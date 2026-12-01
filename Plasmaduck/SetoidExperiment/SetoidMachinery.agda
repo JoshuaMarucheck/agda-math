@@ -1,17 +1,17 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≗_) renaming (subst to ≡-subst; cong to ≡-cong; refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; Reflexive; Symmetric; Transitive)
+open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≗_) renaming (subst to ≡-subst; refl to ≡-refl)
+open import Relation.Binary using (Setoid; Rel; IsEquivalence)
 open import Data.Unit using (⊤; tt)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Maybe using (Maybe; just; nothing)
-open import Function using (Congruent; _∘_; _on_; flip; Bijection)
+open import Function using (Congruent; _∘_; _on_; flip)
 
 open import Plasmaduck.Data.PropositionalEquality using (≗-eq)
 open import Plasmaduck.Function using (_⇔_; ⇔-isEquivalence; FunctionalProperty)
 open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence)
 open import Plasmaduck.Function.Properties using (Congruent₂; Idempotent)
-open import Plasmaduck.Util.TypeChange using (change-type; change-type-proof-irrelevance)
+open import Plasmaduck.Util.TypeChange using (change-type)
 
 
 
@@ -19,7 +19,7 @@ module Plasmaduck.SetoidExperiment.SetoidMachinery where
 
 open Setoid using (Carrier; _≈_; isEquivalence)
 
-variable
+private variable
     a b c d e f ℓ ℓ₁ ℓ₂ ℓ₃ : Level
 
 

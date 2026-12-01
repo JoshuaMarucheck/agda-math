@@ -1,11 +1,8 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; [_]) renaming (refl to ≡-refl; sym to ≡-sym)
-open import Relation.Binary using (Setoid; Rel)
-open import Relation.Nullary using (Dec; no)
-open import Function using (id)
-open import Data.Product using (_,_)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym)
+open import Relation.Binary using (Setoid)
 open import Data.Sum using (inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≤_; _<_; _>_; s≤s; _∸_; _+_)
+open import Data.Nat using (ℕ; zero; suc; _<_; s≤s)
 open import Data.Nat.Properties using (≤-trans)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid)
@@ -16,7 +13,7 @@ open import Plasmaduck.Util.TypeChange using (change-type)
 
 module Plasmaduck.Fold.Nat.Foldl where
 
-variable
+private variable
     c ℓ ℓ₁ : Level
 
 

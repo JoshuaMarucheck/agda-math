@@ -1,4 +1,4 @@
-open import Level using (Level; _⊔_; Lift; lift; Setω) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level)
 open import Relation.Nullary.Negation using (¬_)
 open import Data.Empty using (⊥-elim)
 open import Data.Product using (Σ; _×_; _,_)
@@ -8,7 +8,7 @@ open import Relation.Nullary.Decidable using (Dec; yes; no)
 
 module Plasmaduck.Util.Negation where
 
-variable
+private variable
     a : Level
     A : Set a
 
@@ -24,7 +24,7 @@ dec-¬-lift (no ¬a) = yes ¬a
 dec-¬-lift (yes a) = no (¬¬-lift a)
 
 module DependentInversion where
-    variable
+    private variable
         b : Level
         B : A → Set b
 
@@ -48,7 +48,7 @@ module DependentInversion where
     -- invert-sum' (¬A , ¬B) (inj₂ y) = ¬B y
 
 module SimpleInversion where
-    variable
+    private variable
         b : Level
         B : Set b
 

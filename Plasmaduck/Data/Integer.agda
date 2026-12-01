@@ -1,21 +1,20 @@
-open import Level using (Level) renaming (zero to lzero; suc to lsuc)
-open import Relation.Binary.PropositionalEquality using (_≡_; cong; cong₂; inspect; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; cong₂; inspect; [_]) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Nullary using (Dec; yes; no)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim; ⊥-elim-irr)
-open import Data.Product using (Σ; _×_; proj₁; proj₂)
+open import Relation.Nullary using (yes; no)
+open import Data.Unit using (tt)
+open import Data.Empty using (⊥-elim-irr)
+open import Data.Product using (proj₁; proj₂)
 open import Data.Bool using (false; true)
 open import Data.Nat as ℕ using (ℕ)
 open import Data.Nat.Properties as NatProperties using (<-irrefl; ≤-<-trans; <ᵇ⇒<)
-open import Data.Nat.DivMod using (m≡m%n+[m/n]*n; m%n≡m∸m/n*n; m*n/n≡m; m/n*n≡m; m≥n⇒m/n>0; m%n<n; 0/n≡0) renaming (/-mono-≤ to /-ℕ-mono-≤)
-open import Data.Nat.Divisibility using (divides-refl; m%n≡0⇒n∣m) renaming (divides to dividesℕ)
+open import Data.Nat.DivMod using (m≥n⇒m/n>0)
+open import Data.Nat.Divisibility using (m%n≡0⇒n∣m)
 open import Data.Sign.Base as Sign using (Sign)
 import Data.Sign.Properties as SignProperties
-open import Data.Integer using (ℤ; 0ℤ; 1ℤ; -1ℤ; +_; -_; _⊖_; +0; -[1+_]; +[1+_]; _+_; _-_; _*_; _/_; _/ℕ_; _%ℕ_; Positive; NonNegative; Negative; NonZero; ≢-nonZero; ∣_∣; sign; _◃_; _≟_)
-open import Data.Integer.Properties using (i≡j⇒i-j≡0; ◃-inverse; +-assoc; +-comm; +-identity; +-inverse; *-assoc; *-comm; *-identity; *-zero; *-distrib-+; abs-*; abs-◃; -1*i≡-i; +◃n≡+n; -◃n≡-n; ◃-distrib-*)
-open import Data.Integer.DivMod using (a≡a%ℕn+[a/ℕn]*n; a≡a%n+[a/n]*n; div-pos-is-/ℕ; div-neg-is-neg-/ℕ)
-open import Data.Integer.Divisibility using () renaming (_∣_ to _∣'_)
+open import Data.Integer using (ℤ; 0ℤ; 1ℤ; -1ℤ; +_; -_; _⊖_; +0; -[1+_]; +[1+_]; _+_; _-_; _*_; _/_; _/ℕ_; Positive; NonZero; ≢-nonZero; ∣_∣; sign; _◃_; _≟_)
+open import Data.Integer.Properties using (i≡j⇒i-j≡0; +-assoc; +-identity; +-inverse; *-assoc; *-comm; *-identity; *-zero; *-distrib-+; -1*i≡-i; +◃n≡+n)
+open import Data.Integer.DivMod using (div-pos-is-/ℕ; div-neg-is-neg-/ℕ)
 
 open import Plasmaduck.Data.Nat using (m∣n⇒m≤n)
 open import Plasmaduck.Data.Bool using (form-T-true)
@@ -24,7 +23,7 @@ open import Plasmaduck.Data.Bool using (form-T-true)
 
 module Plasmaduck.Data.Integer where
 
-variable
+private variable
     ℓ : Level
 
 inject-sign : Sign → ℤ

@@ -1,9 +1,9 @@
-open import Level using (Level; _⊔_) renaming (zero to lzero; suc to lsuc)
+open import Level using (Level)
 open import Function using (_∘_)
-open import Data.Product using (∃; Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Product using (∃; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 
-open import Plasmaduck.Monad.Defs using (Monad) renaming (join to join')
+open import Plasmaduck.Monad.Defs using (Monad)
 
 
 
@@ -13,7 +13,7 @@ open import Plasmaduck.Monad.Properties monad public
 
 open Monad monad
 private
-    variable
+    private variable
         S T : Set α
         U : S → Set α
 

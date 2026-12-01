@@ -1,18 +1,15 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc)
-open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level; _⊔_)
+open import Relation.Binary.PropositionalEquality using () renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence)
-open import Function using (Congruent)
+open import Relation.Binary using (Setoid)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Data.Bool using (Bool; true; false)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; _←_)
-open import Plasmaduck.Category.Category using (Category; Functor; RawFunctor'; opposite-category; opposite-functor; Isomorphic; IsSidedInverse)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction)
+open import Plasmaduck.Category.Category using (Category; Functor; opposite-functor; Isomorphic; IsSidedInverse)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Category.Functor.SimpleFunctors using (id-functor)
-open import Plasmaduck.Category.Functor.Properties using (FunctorSetoid; Functor-compose-func)
 open import Plasmaduck.Category.CommutativeSquare using (commutative-square-compose)
-open import Plasmaduck.Category.ExampleCategories.FunctorCategory using (FunctorCategory; _^_; Δ; product-category)
+open import Plasmaduck.Category.ExampleCategories.FunctorCategory using (_^_; Δ; product-category)
 open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (discrete-category; 𝐒𝐞𝐭)
 open import Plasmaduck.Category.Functor.NaturalTransformation using (NaturalTransformation)
 open import Plasmaduck.Data.Product using (Σ≡)
@@ -22,7 +19,7 @@ open import Plasmaduck.Util.TypeChange using (change-type-elim)
 
 module Plasmaduck.Category.UniversalMorphism where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 open Functor using (mapₒ; mapₘ)
@@ -277,7 +274,7 @@ module _ {𝔸 : Category a b c} {𝔹 : Category α β γ} (F : Functor 𝔸 �
 
             module _ {X Y : Category.Object 𝔸} where
                 open import Relation.Binary.Reasoning.Setoid (Category.Morphism' 𝔸 X Y) public
-                open Category 𝔸 using (∘-respects; ~-refl; ~-sym; ~-trans) public
+                open Category 𝔸 public using (∘-respects; ~-refl; ~-sym; ~-trans)
 
     -- TODO show that induced-functor is adjoint to F
 

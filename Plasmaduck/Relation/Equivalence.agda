@@ -1,27 +1,15 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]; refl; sym; trans)
-open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
-open import Data.Maybe using (Maybe; just; nothing)
-open import Data.Product using (Σ; _×_; _,_)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Function using (_∘_)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ)
-open import Data.Fin using (Fin)
-open import Data.Vec using (Vec)
-open import Data.List using (List)
-open import Relation.Binary using (TotalOrder; DecTotalOrder; IsTotalOrder; IsStrictTotalOrder; Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_)
+open import Level using (Level; _⊔_) renaming (suc to lsuc)
+open import Relation.Binary.PropositionalEquality using (_≡_; Reveal_·_is_; refl)
+open import Relation.Binary using (Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_)
 
 
 
 module Plasmaduck.Relation.Equivalence where
 
-open import Plasmaduck.Util.TypeChange using (cong₂-dependent) public
-open import Plasmaduck.Data.PropositionalEquality using (≡-isEquivalence) public
+open import Plasmaduck.Util.TypeChange public using (cong₂-dependent)
+open import Plasmaduck.Data.PropositionalEquality public using (≡-isEquivalence)
 
-variable
+private variable
     ℓ α β a b : Level
     A : Set ℓ
     B : Set α

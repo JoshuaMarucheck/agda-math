@@ -1,8 +1,6 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; Reveal_·_is_) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Nullary.Recomputable using (Recomputable)
-open import Relation.Nullary using (¬_)
-open import Function using (_∘_)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Bool using (Bool; true; false; T)
 
@@ -12,7 +10,7 @@ open import Plasmaduck.Util.TypeChange using (change-type)
 
 module Plasmaduck.Data.Product where
 
-variable
+private variable
     a b c : Level
     A : Set a
     B : Set b

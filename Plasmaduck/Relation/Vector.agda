@@ -1,12 +1,10 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level; _⊔_)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence; Reflexive; Symmetric; Transitive)
-open import Relation.Nullary.Negation using (¬_)
 open import Data.Vec using (Vec; []; _∷_; lookup; head; tail)
-open import Data.Vec.Properties using ()
-open import Data.Nat using (ℕ; _+_; _≤_; _≥_) renaming (zero to zero-ℕ; suc to suc-ℕ)
+open import Data.Nat using (ℕ) renaming (zero to zero-ℕ; suc to suc-ℕ)
 open import Data.Fin using (Fin) renaming (zero to zero-fin; suc to suc-fin)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Product using (Σ; _,_)
 
 open import Plasmaduck.Util.TypeChange using (change-type)
 
@@ -21,7 +19,7 @@ private
 
     open IsEquivalence (A-setoid .Setoid.isEquivalence) using (refl; sym; trans)
 
-variable
+private variable
     b c ℓ₁ : Level
 
 

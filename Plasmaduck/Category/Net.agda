@@ -1,9 +1,7 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary using (Setoid; Rel)
-open import Function using (flip)
+open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
+open import Relation.Binary using (Setoid)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (indiscrete-setoid)
-open import Plasmaduck.Category.Category using (Category; RawCategory; IsSidedInverse; IsCommutative)
+open import Plasmaduck.Category.Category using (Category; IsSidedInverse; IsCommutative)
 open import Plasmaduck.Category.Diagram using (setoid-category)
 
 
@@ -11,7 +9,7 @@ open import Plasmaduck.Category.Diagram using (setoid-category)
 -- This is definitely not what this concept is called normally, but idk what to call it.
 module Plasmaduck.Category.Net where
 
-variable
+private variable
     a b c : Level
 
 module _ (category : Category a b c) where

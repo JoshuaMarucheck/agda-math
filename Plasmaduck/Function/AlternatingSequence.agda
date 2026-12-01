@@ -1,23 +1,18 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
-open import Data.Nat using (ℕ; suc; zero; _+_; _∸_; _<_; _≤_; z≤n; s≤s; s≤s⁻¹)
-open import Data.Nat.Properties using (m∸n+n≡m; _≟_; ≤-total; ≤-trans)
-open import Data.Vec using (Vec; _∷_)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Function using (_∘_; _on_; flip; id; Injective; Surjective; Bijection; Congruent)
-open import Relation.Binary using (TotalOrder; DecTotalOrder; IsTotalOrder; IsStrictTotalOrder; Reflexive; Irreflexive; Symmetric; Asymmetric; Transitive; Trans; Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Decidable; IsStrictPartialOrder; Trichotomous; Tri; tri<; tri≈; tri>; IsDecStrictPartialOrder)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; Reveal_·_is_) renaming (refl to ≡-refl; sym to ≡-sym)
+open import Relation.Nullary.Decidable using (yes; no)
+open import Data.Nat using (ℕ; suc; zero; _+_; _<_; _≤_; z≤n; s≤s)
+open import Data.Nat.Properties using (_≟_; ≤-total; ≤-trans)
+open import Data.Product using (Σ; _×_; _,_; proj₁)
+open import Data.Sum using (inj₁; inj₂)
+open import Data.Empty using (⊥-elim)
+open import Function using (_∘_; id)
+open import Relation.Binary using (Irreflexive; Symmetric; Rel; IsEquivalence; Decidable)
 open import Relation.Binary.Bundles using (Setoid)
 
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Util.TypeChange using (change-type)
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; discrete-setoid; property-subset-setoid)
 open import Plasmaduck.Property.Defs using (DecidableProperty)
-open import Plasmaduck.Relation.Decidable using (decidable-push)
 open import Plasmaduck.Data.Nat using (+-induction; ≤-induction; n≤n; n≤sn; ≤⇒<≡)
 open import Plasmaduck.Counting.Counting using (any; fin-nat-bijection)
 open import Plasmaduck.Function.Sequence using (module Repeat)
@@ -28,7 +23,7 @@ open import Plasmaduck.Function.Sequence using (module Repeat)
 -- See file CollidingSequence.agda for surjections to bijection.
 module Plasmaduck.Function.AlternatingSequence where
 
-variable
+private variable
     a b c d ℓ ℓ₁ ℓ₂ ℓ₃ : Level
 
 open Setoid using (Carrier; _≈_)
@@ -47,7 +42,7 @@ module _
         f = f-func .func
         f-respects = f-func .respects
 
-        open IsEquivalence (A-setoid .Setoid.isEquivalence) using (reflexive; refl; sym; trans)
+        open IsEquivalence (A-setoid .Setoid.isEquivalence) using (reflexive; refl; sym)
         open import Relation.Binary.Reasoning.Setoid A-setoid
         open Repeat f-func using (repeat; repeat-f)
 

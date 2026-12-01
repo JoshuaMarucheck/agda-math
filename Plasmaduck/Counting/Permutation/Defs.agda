@@ -1,33 +1,30 @@
 open import Level using (Level) renaming (zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; _≗_; cong; subst; refl; sym; trans; [_])
+open import Relation.Binary.PropositionalEquality using (_≡_; _≗_; cong; subst; refl; sym; trans)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel)
-open import Relation.Nullary using (¬_; Dec; yes; no) renaming (recompute to dec-recompute)
+open import Relation.Binary using (Setoid)
+open import Relation.Nullary using (Dec; yes; no) renaming (recompute to dec-recompute)
 open import Relation.Nullary.Recomputable using (Recomputable; _×-recompute_)
 open import Function using (_∘_; id; Bijective; Bijection; Injective; Surjective)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Unit using (tt)
+open import Data.Empty using (⊥-elim)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _≥_; _<_; _>_; s≤s; s≤s⁻¹; _∸_; _+_)
-open import Data.Nat.Properties using (≤-reflexive; ≤-refl; ≤-trans; <-≤-trans; <-irrefl)
+open import Data.Nat using (ℕ; zero; suc; _≟_; _≤_; _≥_; _<_; s≤s; s≤s⁻¹)
+open import Data.Nat.Properties using (≤-reflexive; ≤-trans; <-≤-trans; <-irrefl)
 open import Data.Fin using (Fin; toℕ; fromℕ<)
 open import Data.Fin.Properties using (toℕ<n; toℕ-fromℕ<; fromℕ<-injective; toℕ-injective)
-open import Data.List using (List; foldl; _∷_; _∷ʳ_; lookup; drop; _++_; reverse; map)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Data.FakeFin using (FakeFin)
 open import Plasmaduck.Data.Squash using (Squash; squash)
 open import Plasmaduck.Data.Nat using (≤-recompute; ≤-cmp)
-open import Plasmaduck.Function using (_≈_)
 open import Plasmaduck.Counting.StrongCounting using (inj⇒surj-fin)
 
 
 
 module Plasmaduck.Counting.Permutation.Defs where
 
-variable
+private variable
     a b c : Level
     m n : ℕ
 

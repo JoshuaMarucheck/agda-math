@@ -1,11 +1,11 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary using (Rel; Decidable; Irreflexive; Reflexive; Transitive; Asymmetric; Trans; IsEquivalence; IsStrictTotalOrder; IsStrictPartialOrder; tri<; tri≈; tri>; _Respects₂_)
+open import Level using (Level; _⊔_)
+open import Relation.Binary using (Rel; Reflexive; Trans)
 
 
 
 module Plasmaduck.Relation.OrderHelpers where
 
-variable
+private variable
     a b c d ℓ₁ ℓ₂ ℓ₃ : Level
     A : Set a
 

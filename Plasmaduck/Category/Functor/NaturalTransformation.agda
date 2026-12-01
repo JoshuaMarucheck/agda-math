@@ -1,7 +1,7 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence)
-open import Function using (Congruent)
-open import Data.Product using (_,_; proj₁; proj₂)
+open import Relation.Binary using (Setoid; IsEquivalence)
+open import Function using ()
+open import Data.Product using (proj₁; proj₂)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂)
 open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; module RawMorphismProperties)
@@ -15,7 +15,7 @@ open import Plasmaduck.Relation.On using (on-preserves-equality)
 
 module Plasmaduck.Category.Functor.NaturalTransformation where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ l₁ l₂ l₃ : Level
 
 

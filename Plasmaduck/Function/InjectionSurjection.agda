@@ -1,15 +1,13 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_)
 
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Relation.Binary.PropositionalEquality using (cong) renaming (sym to ≡-sym)
+open import Data.Empty using (⊥-elim)
+open import Data.Product using (Σ; _,_; proj₁; proj₂)
 open import Function using (Bijective; Injective; Surjective; Congruent; Bijection; Injection; Surjection; _∘_; id)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; Decidable)
-open import Relation.Nullary using (Dec; yes; no)
+open import Relation.Binary using (Setoid; IsEquivalence; Decidable)
+open import Relation.Nullary using (yes; no)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (⊎-setoid; ⊎-rel; rel₁; rel₂; ×-setoid; ×-rel; discrete-setoid; from-discrete-cong; SetoidFunction; _which-is-cong_; property-subset-setoid; SetoidFunctionalProperty; _∘'_; _←_)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; _which-is-cong_; property-subset-setoid; SetoidFunctionalProperty; _∘'_; _←_)
 open import Plasmaduck.Relation.Defs using (CongruentProperty)
 open import Plasmaduck.Property.Defs using (DecidableProperty; _Extends_)
 open import Plasmaduck.Function using (FunctionalProperty)
@@ -19,10 +17,10 @@ open import Plasmaduck.Function.Properties using (module GenericFunction)
 
 module Plasmaduck.Function.InjectionSurjection where
 
-open Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; _which-is-cong_) public
+open Plasmaduck.SetoidExperiment.SetoidMachinery public using (SetoidFunction; _which-is-cong_)
 open Setoid using (Carrier; isEquivalence)
 
-variable
+private variable
     ℓ' : Level
 
 
@@ -61,7 +59,7 @@ module _
         ≈-trans = B-setoid .isEquivalence .IsEquivalence.trans
 
 
-    open GenericFunction _~_ _≈_ f using (LeftInverse; RightInverse; BothInverse) public
+    open GenericFunction _~_ _≈_ f public using (LeftInverse; RightInverse; BothInverse)
     {-
         Note that BothInverse is not enough to show that g is congruent.
         Counterexample:

@@ -1,11 +1,10 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans; cong to ≡-cong)
+open import Level using (Level; _⊔_)
+open import Relation.Binary.PropositionalEquality using (_≡_) renaming (cong to ≡-cong)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Nullary.Negation using (¬_)
 open import Relation.Binary using (Setoid)
 open import Function using (Bijection)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Bool using (Bool; true; false; not)
+open import Data.Bool using (Bool; not)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunctionSetoid; SetoidFunction; _←_; discrete-setoid)
 open import Plasmaduck.Function.Bijection using (invert-bijection; invert-is-right-inverse)
@@ -16,7 +15,7 @@ open import Plasmaduck.Data.Bool using (not-opposite)
 module Plasmaduck.Puzzles.Cantor where
 
 open Setoid using (Carrier)
-variable
+private variable
     a b c : Level
 
 ℙ : Setoid a b → Setoid (a ⊔ b) (a ⊔ b)

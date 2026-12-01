@@ -1,22 +1,19 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; ≢-sym; subst; cong) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; ≢-sym; subst; cong) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (tri<; tri≈; tri>)
 import Relation.Unary as Unary
-open import Relation.Nullary using (Dec; yes; no; ¬_)
-open import Function using (_∘_; Injective; Surjective; Bijective; Congruent)
-open import Data.Empty using (⊥; ⊥-elim; ⊥-elim-irr)
-open import Data.Maybe using (Maybe; just; nothing)
+open import Relation.Nullary using (yes; no)
+open import Function using (_∘_; Injective; Surjective; Bijective)
+open import Data.Empty using (⊥; ⊥-elim-irr)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _<_; _≥_; _>_; s≤s; s≤s⁻¹; <-cmp; NonZero; >-nonZero⁻¹; ≢-nonZero; _+_; _∸_)
-open import Data.Nat.Properties using (suc-injective; <-irrefl; ≤-refl; ≤-reflexive; ≤-antisym; ≤-<-trans; <-≤-trans; ≤-trans; <-trans; <⇒≤; ≮⇒≥; ≤∧≢⇒<; ∸-monoʳ-≤; ∸-monoˡ-≤; module ≤-Reasoning; m≤n+m; +-comm; +-assoc; +-suc; m+n∸n≡m)
+open import Data.Nat using (ℕ; zero; suc; _≟_; _≤_; _<_; _≥_; _>_; s≤s; s≤s⁻¹; NonZero; _+_; _∸_)
+open import Data.Nat.Properties using (<-irrefl; ≤-refl; ≤-reflexive; ≤-antisym; ≤-<-trans; ≤-trans; <-trans; <⇒≤; ≮⇒≥; ≤∧≢⇒<; ∸-monoˡ-≤; module ≤-Reasoning; m≤n+m; +-comm; +-suc; m+n∸n≡m)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; property-subset-setoid; _which-is-cong_; from-discrete-cong)
 open import Plasmaduck.Data.Empty using (⊥-recompute)
-open import Plasmaduck.Data.Sum using (⊎-force₁)
 open import Plasmaduck.Data.Nat using (≤-cmp; m∸n+n≡m; m<n⇒n∸m-nonZero; monotonic⇒injective; n<sn; n≤sn; ∸-suc)
-open import Plasmaduck.Function.Properties using (LeftInverse; RightInverse; Idempotent)
+open import Plasmaduck.Function.Properties using (RightInverse; Idempotent)
 open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective)
 open import Plasmaduck.Util.Case using (case_of_; inspect-case_of_)
 {-
@@ -249,7 +246,6 @@ module CeilToGenerator
 
         open import Plasmaduck.Counting.GeneralizedMinimum P Q using (Minimum; module FindMinimum; module IsMinimum)
         open FindMinimum PQ-dec using (find-minimum)
-        open IsMinimum (λ {m} → PQ-contradict m) using (minimum-unique)
 
 
         gen-count : ∀ n → gen (count n) ≡ ceil n

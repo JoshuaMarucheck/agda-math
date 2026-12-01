@@ -1,7 +1,7 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans; cong to ≡-cong)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥-elim; ⊥-elim-irr)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_) renaming (refl to ≡-refl)
+open import Data.Unit using (tt)
+open import Data.Empty using (⊥-elim-irr)
 open import Data.Bool using (Bool; T; true; false; not; if_then_else_)
 import Relation.Nullary as Nullary
 open import Relation.Nullary using (¬_)
@@ -10,7 +10,7 @@ open import Relation.Nullary using (¬_)
 
 module Plasmaduck.Data.Bool where
 
-variable
+private variable
     a : Level
     A : Set a
 

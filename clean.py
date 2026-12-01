@@ -5,7 +5,12 @@ import glob
 import re
 
 agda_dir = Path(__file__).parent / "Plasmaduck"
-targets = list(map(lambda p: agda_dir / p, glob.glob("*/**/*.agda", root_dir=agda_dir)))
+targets = list(
+    map(
+        lambda p: agda_dir / p,
+        glob.glob("**/*.agda", root_dir=agda_dir, recursive=True),
+    )
+)
 assert (
     Path(
         "/home/joshuascardboardbox/Desktop/Agda/classical/Plasmaduck/Relation/DecStrictPartialOrder/Trees.agda"
@@ -16,6 +21,21 @@ assert (
 # doesn't seek through all subdirectories somehow??? I added a star to the glob,
 #   but I don't think that's the right fix since now it just searches one directory lower,
 #   and it needs to search one down, meaning it won't find top-level files.
+
+
+NEWLINE_REGEX = re.compile(" *\n")
+ENDPAREN_REGEX = re.compile("\n *\\)")
+KEYWORD_REGEX = re.compile("[ \n](using|renaming|hiding|as|public)[ \n]")
+VARIABLE_REGEX = re.compile("( *)variable")
+
+
+def escape(s: str) -> str:
+    r = ""
+    for c in s:
+        if c in "\\^$.|?+*[](){}":
+            r += "\\"
+        r += c
+    return r
 
 
 def min_existing(*idx: int) -> int:
@@ -220,11 +240,6 @@ class OpenBlock:
         return f"OpenBlock(is_import={repr(self.is_import)}, name={repr(self.name)}, as_name={repr(self.as_name)}, public={repr(self.public)}, newline_before_using={repr(self.newline_before_using)}, newline_before_renaming={repr(self.newline_before_renaming)}, newline_before_hiding={repr(self.newline_before_hiding)}, using_imports={repr(self.using_imports)}, renaming_imports={repr(self.renaming_imports)}, hiding_imports={repr(self.hiding_imports)})"
 
 
-NEWLINE_REGEX = re.compile(" *\n")
-ENDPAREN_REGEX = re.compile("\n *\\)")
-KEYWORD_REGEX = re.compile("[ \n](using|renaming|hiding|as|public)[ \n]")
-
-
 def parse_block(line: str, start: int) -> list[str | None] | None:
     """
     :start: an index before or at the opening parenthesis.
@@ -335,7 +350,11 @@ def process_open_line(
                             item_name.startswith("module ")
                             and ("open " + item_name.removeprefix("module ")) in l
                         )
-                        or any(n in l for n in item_names)
+                        or any(
+                            re.search(f"[(){{}} \n_;.]{escape(n)}[(){{}} \n_;.]", l)
+                            is not None
+                            for n in item_names
+                        )
                     ):
                         using_imports1.append(item_name)
                         found = True
@@ -367,7 +386,11 @@ def process_open_line(
                 for i, l in enumerate(lines):
                     if not (line_start_idx <= i and i < line_end_idx) and (
                         (name1.startswith("module ") and ("open " + name2) in l)
-                        or any(n in l for n in names)
+                        or any(
+                            re.search(f"[(){{}} \n_;.]{escape(n)}[(){{}} \n_;.]", l)
+                            is not None
+                            for n in names
+                        )
                     ):
                         renaming_imports1.append((f"{name1} to {name2}"))
                         found = True
@@ -404,6 +427,7 @@ def process_open_line(
         )
         and renaming_imports1 is None
     ):
+        # Last-ditch search; maybe something uses the module name itself
         i = name.find(" ")
         if i == -1:
             qualified_name = name
@@ -414,7 +438,10 @@ def process_open_line(
         for i, l in enumerate(lines):
             if (
                 not (line_start_idx <= i and i < line_end_idx)
-                and qualified_name in l
+                and re.search(
+                    f"[(){{}} \n_;.]{escape(qualified_name)}[(){{}} \n_;.]", l
+                )
+                is not None
                 and not ("open " + qualified_name in l)
                 and not ("open import " + qualified_name in l)
                 and not l.lstrip().startswith("open")
@@ -440,31 +467,50 @@ def process_open_line(
     return open_block.to_str(line[: line.index("open")])
 
 
+def clean_file_once(lines: list[str]) -> list[str]:
+    output_lines: list[str] = []
+    for line_start_idx, line_end_idx, line in EnumerateImportBlockIterator(lines):
+        if line.lstrip().startswith("open"):
+            out = process_open_line(line_start_idx, line_end_idx, line, lines)
+            if out is True:
+                pass
+            elif out != False:
+                output_lines.append(out)
+        else:
+            match = VARIABLE_REGEX.match(line)
+            if match is None:
+                output_lines.append(line)
+            else:
+                output_lines.append(
+                    match[1] + "private variable" + line[len(match[0]) :]
+                )
+
+    new_lines = "".join(output_lines).split("\n")
+    while new_lines[-1] == "":
+        new_lines.pop()
+    for i, line in enumerate(new_lines):
+        new_lines[i] = line.rstrip() + "\n"
+
+    return new_lines
+
+
 def clean_file(target: Path) -> None:
     with open(target, "r") as f:
         lines = f.readlines()
 
     rescan = True
     while rescan:
+        print(f"cleaning {target}, which is {len(lines)} lines long")
         rescan = False
-        output_lines: list[str] = []
-        for line_start_idx, line_end_idx, line in EnumerateImportBlockIterator(lines):
-            if line.lstrip().startswith("open"):
-                out = process_open_line(line_start_idx, line_end_idx, line, lines)
-                if out is True:
-                    rescan = True
-                elif out != False:
-                    output_lines.append(out)
-            else:
-                output_lines.append(line)
+        output_lines = clean_file_once(lines)
 
-        if rescan:
-            lines = "".join(output_lines).split("\n")
-            for i, line in enumerate(lines):
-                lines[i] = line + "\n"
-        else:
+        if all(map(lambda s: s[0] == s[1], zip(lines, output_lines))):
+            rescan = False
             with open(target, "w") as f:
                 f.writelines(output_lines)
+        else:
+            lines = output_lines
+            rescan = True
 
 
 for target in targets:

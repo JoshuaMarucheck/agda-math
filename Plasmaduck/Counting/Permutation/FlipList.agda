@@ -1,24 +1,20 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; _≗_; cong; cong-app; refl; sym; trans; inspect; [_]; ≢-sym)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≗_; cong; cong-app; refl; sym; trans; ≢-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel)
-open import Relation.Nullary using (¬_; Dec; yes; no)
-open import Function using (_∘_; ∣_⟩-_; id; Bijection)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Product using (Σ; _×_; _,_)
+open import Relation.Nullary using (yes; no)
+open import Function using (_∘_; ∣_⟩-_; id)
+open import Data.Empty using (⊥-elim)
 open import Data.Sum using (inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _<_; _>_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_)
-open import Data.Nat.Properties using (≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; <⇒≤; ≤-antisym; <-irrefl; n>0⇒n≢0; n∸n≡0; m∸n+n≡m)
-open import Data.List using (List; foldl; _∷_; []; _∷ʳ_; lookup; drop; _++_; reverse; map)
+open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _<_; z≤n; s≤s⁻¹; _∸_; _+_)
+open import Data.Nat.Properties using (≤-reflexive; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; <⇒≤; ≤-antisym; <-irrefl; n>0⇒n≢0; n∸n≡0; m∸n+n≡m)
+open import Data.List using (List; foldl; _∷_; []; _∷ʳ_; _++_; map)
 open import Data.List.Properties using (foldl-map; foldl-∷ʳ; map-++; foldl-++)
 open import Data.List.Relation.Unary.All using (All)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-function-setoid)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Data.Squash using (Squash)
 open import Plasmaduck.Data.Nat using (≤-recompute; ≤-cmp; n≤n; n≤sn; ≤⇒<≡; ∸-suc; m≡spm)
 open import Plasmaduck.Data.List using (foldl-pop; All-++)
-open import Plasmaduck.Function using (_≈_)
 
 
 open import Plasmaduck.Counting.Permutation.Defs using (IsNFunc; IsNFunc-transferrable)
@@ -28,7 +24,7 @@ open import Plasmaduck.Counting.Permutation.Swap using (swp; swp-flip; swp-nfunc
 
 module Plasmaduck.Counting.Permutation.FlipList where
 
-variable
+private variable
     a b c : Level
     m n : ℕ
 

@@ -1,25 +1,22 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]; refl; sym; trans)
-open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
+open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
+open import Relation.Binary.PropositionalEquality using (_≡_; Reveal_·_is_; refl; sym; trans)
+open import Relation.Nullary.Decidable using (no)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Function using (_∘_; flip; Bijection)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Function using (flip; Bijection)
+open import Data.Empty using (⊥)
 open import Data.Unit using (⊤; tt)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; _+_; _≤_; _≥_) renaming (zero to zero-ℕ; suc to suc-ℕ)
-open import Data.Nat.Properties using (+-comm)
-open import Data.Fin using (Fin; zero; suc; _↑ˡ_) renaming (_<_ to _<-fin_)
-open import Data.Vec using (Vec; lookup; head; drop; []; _∷_; length)
-open import Relation.Binary using (TotalOrder; DecTotalOrder; IsTotalOrder; IsStrictTotalOrder; Irreflexive; Transitive; Rel; IsEquivalence; _Respects₂_; Decidable; IsStrictPartialOrder; Trichotomous; Tri; tri<; tri≈; tri>; Asymmetric; IsDecStrictPartialOrder; DecStrictPartialOrder)
+open import Data.Nat using (ℕ; _≤_; _≥_) renaming (suc to suc-ℕ)
+open import Data.Fin using (Fin; zero; suc)
+open import Data.Vec using (Vec; lookup; head; length)
+open import Relation.Binary using (IsStrictTotalOrder; Irreflexive; Transitive; Rel; Decidable; IsStrictPartialOrder; Tri; tri<; tri≈; tri>; Asymmetric; IsDecStrictPartialOrder; DecStrictPartialOrder)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (equality→setoid; discrete-setoid)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence; all-respects-≡)
 open import Plasmaduck.Relation.Order using (show-total-order; Total)
 open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃; _Extends_)
-open import Plasmaduck.Util.TypeChange using (change-type)
-open import Plasmaduck.Data.Fin using (fin-≡-dec; _∸-fin_; _↑ˡ-inverted_)
+open import Plasmaduck.Data.Fin using (fin-≡-dec; _↑ˡ-inverted_)
 open import Plasmaduck.Counting.DiscreteCounting using (SubsetHasSize)
 open import Plasmaduck.Relation.Order using (ComparableAt; show-total-order)
 open import Plasmaduck.AdversarialGames.AdversarialGames using (module Types)
@@ -29,7 +26,7 @@ open import Plasmaduck.Relation.DecStrictPartialOrder using (module MassRelExten
 
 module Plasmaduck.Puzzles.FiveHorses where
 
-variable
+private variable
     ℓ ℓ₂ : Level
 
 
@@ -159,7 +156,7 @@ module FiveHorsesPuzzle (ℓ₃ : Level) (horses : ℕ) (race-size : ℕ) (goal-
         }
 
     module _ (race : Race) where
-        open MassRelExtension (discrete-setoid Horse) (race .proj₂) using (extend-dec-strict-partial; extend-imposes-pairwise-cmp; extend-extends) renaming (_<'_ to extend-rel-with-race) public
+        open MassRelExtension (discrete-setoid Horse) (race .proj₂) public using (extend-dec-strict-partial; extend-imposes-pairwise-cmp; extend-extends) renaming (_<'_ to extend-rel-with-race)
 
     module _ {ℓ : Level} where
         open import Plasmaduck.Relation.DecStrictPartialOrder.Trees {ℓ₂ = ℓ} {A = Horse} {_≈_ = _≡_} using (GlobalTopN)

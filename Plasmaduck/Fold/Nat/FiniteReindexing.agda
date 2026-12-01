@@ -3,13 +3,11 @@ open import Relation.Binary.PropositionalEquality using (_≡_; _≗_; cong) ren
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Binary using (Setoid; Rel; Reflexive; Transitive; Trans; Irreflexive; Asymmetric)
 open import Relation.Nullary using (¬_; yes; no)
-open import Function using (_∘_; Congruent; Bijective; Bijection)
-open import Data.Empty using (⊥)
+open import Function using (Congruent; Bijective; Bijection)
 open import Data.Unit using (tt)
 open import Data.Maybe using (just)
 open import Data.Product using (Σ; _,_; proj₁)
-open import Data.Nat using (ℕ; zero; suc; _≤_; _<_; _>_; _<?_; _≮_; z≤n; s≤s; _*_; NonZero; >-nonZero; >-nonZero⁻¹)
-open import Data.Nat.DivMod using (_%_)
+open import Data.Nat using (ℕ; zero; suc; _≤_; _<_; _<?_; z≤n; s≤s; NonZero; >-nonZero⁻¹)
 open import Data.Nat.Properties using (module ≤-Reasoning; ≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; <⇒≤; <-irrefl; <-asym; n<1⇒n≡0)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (_which-is-cong_; discrete-function-setoid)
@@ -37,7 +35,7 @@ open import Plasmaduck.Fold.Nat.InfiniteReindexing as InfiniteReindexing using (
 -}
 module Plasmaduck.Fold.Nat.FiniteReindexing where
 
-variable
+private variable
     a b c ℓ : Level
     m n : ℕ
 
@@ -260,4 +258,3 @@ module Bijections
 
     FiniteVectorsFinite : HasSize (LesserFiniteVectorSetoid basesVec) N
     FiniteVectorsFinite = finite-vector-bijection ∘-bijection size-mod
-

@@ -1,6 +1,5 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence)
-open import Function using (Congruent)
+open import Relation.Binary using (Setoid; IsEquivalence)
 open import Data.Product using (Σ; _,_)
 
 open import Plasmaduck.Category.Category using (RawCategory; Category; RawFunctor; Functor; opposite-functor)
@@ -27,7 +26,7 @@ module Plasmaduck.Category.Functor.Adjoint where
       are identity morphisms on F and G, respectively.
 -}
 
-variable
+private variable
     a b c α β γ : Level
 
 module HomSetAdjoint {ℂ : Category a b c} {𝔻 : Category α β γ} (F : Functor 𝔻 ℂ) (G : Functor ℂ 𝔻) where

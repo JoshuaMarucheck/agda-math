@@ -1,22 +1,18 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; refl; sym; trans; inspect; [_])
-open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; IsDecTotalOrder; IsTotalOrder; Total; IsPartialOrder; IsPreorder; Antisymmetric; _⇒_; Transitive; Decidable)
-open import Relation.Nullary using (¬_; Dec; yes; no)
-open import Function using (_∘_; id; Bijective; Bijection; Injective; Surjective)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ) renaming (zero to zeroℕ; suc to sucℕ; _≤_ to _≤ℕ_; _<_ to _<ℕ_; _≥_ to _≥ℕ_; _>_ to _>ℕ_; _≟_ to _≟ℕ_; _≤?_ to _≤ℕ?_; _<?_ to _<ℕ?_)
+open import Level using () renaming (zero to lzero)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; refl; sym; trans)
+open import Relation.Binary using (Rel; IsDecTotalOrder; IsTotalOrder; Total; IsPartialOrder; IsPreorder; Antisymmetric; _⇒_; Transitive; Decidable)
+open import Relation.Nullary using (yes; no)
+open import Function using (_∘_; Bijective; Bijection)
+open import Data.Product using (Σ; _,_)
+open import Data.Nat using (ℕ) renaming (_≤_ to _≤ℕ_; _<_ to _<ℕ_; _≥_ to _≥ℕ_; _>_ to _>ℕ_; _≟_ to _≟ℕ_; _≤?_ to _≤ℕ?_)
 open import Data.Nat.Properties using (≤-<-trans; <-≤-trans) renaming (≤-reflexive to ≤ℕ-reflexive; ≤-refl to ≤ℕ-refl; ≤-trans to ≤ℕ-trans; ≤-total to ≤ℕ-total; ≤-antisym to ≤ℕ-antisym)
-open import Data.Fin using (Fin; toℕ; fromℕ<) renaming (zero to zero-fin; suc to suc-fin; _<_ to _<-fin_; _≤_ to _≤-fin_; _≟_ to _≟-fin_; _≤?_ to _≤-fin?_; _<?_ to _<-fin?_)
+open import Data.Fin using (Fin; toℕ; fromℕ<) renaming (_<_ to _<-fin_; _≤_ to _≤-fin_)
 open import Data.Fin.Properties using (toℕ<n; fromℕ<-toℕ; toℕ-fromℕ<)
 
-open import Plasmaduck.Data.Product using (Σ≡; ×≡)
+open import Plasmaduck.Data.Product using (Σ≡)
 open import Plasmaduck.Data.Squash using (Squash; squash; squash-irrelevant; squash-change-type)
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; from-discrete-cong; _which-is-cong_)
 open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective)
-open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence)
 
 
@@ -24,7 +20,7 @@ open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence)
 -- This pattern keeps appearing, so let's just formalize it
 module Plasmaduck.Data.FakeFin where
 
-variable
+private variable
     m n : ℕ
     i j k : Fin n
 

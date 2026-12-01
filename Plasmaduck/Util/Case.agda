@@ -1,10 +1,10 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; [_]) renaming (refl to ≡-refl)
-open import Data.Product using (Σ; _,_; proj₁; proj₂)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl)
+open import Data.Product using (Σ; _,_)
 
 
 module Plasmaduck.Util.Case where
-variable
+private variable
     α β : Level
     A : Set α
     B : Set β

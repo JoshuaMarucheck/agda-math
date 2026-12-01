@@ -1,10 +1,9 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (cong; Reveal_·_is_; [_])
+open import Relation.Binary.PropositionalEquality using (cong; Reveal_·_is_)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence)
-open import Function using (Congruent)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Unit using (tt)
-open import Data.Fin using (Fin; zero; suc; _<_; _≤_)
+open import Data.Fin using (Fin; zero)
 
 open import Plasmaduck.Relation.RelationVector using ([]; _∷_)
 open import Plasmaduck.Category.Category using (RawCategory; Category; Functor; opposite-category)
@@ -15,7 +14,7 @@ open import Plasmaduck.Category.CommutativeSquare using (commutative-square-comp
 
 module Plasmaduck.Category.ExampleCategories.CommaCategory where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 

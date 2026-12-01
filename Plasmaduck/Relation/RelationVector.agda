@@ -1,16 +1,13 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level; _⊔_)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; Reveal_·_is_) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Data.Empty using (⊥-elim)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Unit using (⊤; tt)
+open import Data.Product using (Σ; _×_; _,_)
 open import Data.Maybe using (Maybe; just; nothing)
-open import Data.Nat using (ℕ; z≤n; s≤s; s≤s⁻¹) renaming (zero to zero-ℕ; suc to suc-ℕ)
-open import Data.Nat.Properties using (+-suc)
-open import Data.Fin using (Fin; zero; suc; toℕ) renaming (_<_ to _<-fin_)
+open import Data.Nat using (ℕ) renaming (suc to suc-ℕ)
+open import Data.Fin using (suc)
 -- open import Data.Vec using (Vec; []; _∷_; head; tail; lookup)
 open import Relation.Binary using (Rel; REL; Transitive; IsEquivalence)
-open import Function using (flip; _∘_)
+open import Function using (flip)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (equality→setoid)
 open import Plasmaduck.Function.Properties using (Congruent₂)
@@ -19,7 +16,7 @@ open import Plasmaduck.Function.Properties using (Congruent₂)
 
 module Plasmaduck.Relation.RelationVector where
 
-variable
+private variable
     a b c ℓ ℓ₁ ℓ₂ : Level
 
 

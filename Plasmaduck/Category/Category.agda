@@ -1,17 +1,17 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; Transitive)
-open import Function using (flip; _∋_; Congruent)
+open import Level using (Level; _⊔_) renaming (suc to lsuc)
+open import Relation.Binary.PropositionalEquality using (cong; Reveal_·_is_)
+open import Relation.Binary using (Setoid; Rel; IsEquivalence)
+open import Function using (flip)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; SetoidFunction₂; _←_; discrete-setoid; indiscrete-setoid; from-discrete-cong; into-indiscrete-cong)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; SetoidFunction₂; _←_)
 open import Plasmaduck.Function.Properties using (ExplicitlyCongruent; Congruent₂)
 
 
 
 module Plasmaduck.Category.Category where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 
@@ -48,7 +48,7 @@ record RawCategory (a b c : Level) : Set (lsuc a ⊔ lsuc b ⊔ lsuc c) where
     infixr 9 _∘_
 
     module _ {x y : Object} where
-        open Setoid (Morphism' x y) using () renaming (refl to ~-refl; sym to ~-sym; trans to ~-trans; reflexive to ~-reflexive) public
+        open Setoid (Morphism' x y) public using () renaming (refl to ~-refl; sym to ~-sym; trans to ~-trans; reflexive to ~-reflexive)
 
 
 record IsCategory (rawCategory : RawCategory a b c) : Set (a ⊔ b ⊔ c) where
@@ -91,12 +91,12 @@ module RawCategoryProperties (rawCategory : RawCategory a b c) where
 
 module CategoryProperties (category : Category a b c) where
     open Category category
-    open RawCategoryProperties rawCategory using (
+    open RawCategoryProperties rawCategory public using (
         AtMostOneMorphism;
         AtLeastOneMorphism;
         UniqueMorphism;
         IsCommutative
-        ) public
+        )
 
 opposite-category' : RawCategory a b c → RawCategory a b c
 opposite-category' category = record {

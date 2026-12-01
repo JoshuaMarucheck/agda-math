@@ -2,7 +2,7 @@ open import Level using (Level)
 open import Relation.Binary.PropositionalEquality using (_≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Binary using (Setoid; Rel; IsEquivalence)
-open import Function using (Congruent)
+open import Function using ()
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; discrete-setoid; SetoidFunction₂)
@@ -21,7 +21,7 @@ open import Plasmaduck.Relation.On using (on-preserves-equality)
 
 module Plasmaduck.Category.Functor.Properties where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ l₁ l₂ l₃ : Level
 
 

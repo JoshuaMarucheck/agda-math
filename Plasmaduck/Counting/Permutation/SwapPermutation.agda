@@ -1,30 +1,28 @@
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; subst; refl; sym; trans; [_])
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; subst; refl; sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel; tri<; tri≈; tri>)
-open import Relation.Nullary using (¬_; Dec; no)
-open import Function using (_∘_; id; Bijection; Injective)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Relation.Binary using (tri<; tri≈; tri>)
+open import Relation.Nullary using (¬_)
+open import Function using (_∘_; Injective)
+open import Data.Empty using (⊥-elim)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Data.Sum using (inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≤_; _<_; _>_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_; NonZero; >-nonZero)
-open import Data.Nat.Properties using (module ≤-Reasoning; ≤-isDecTotalOrder; <-cmp; suc-pred; ≤-reflexive; ≤-refl; ≤-trans; ≤-<-trans; <-≤-trans; <-trans; <⇒≱; ≮⇒≥; <⇒≤; <-irrefl; ∸-mono; m∸n≤m; ∸-monoʳ-<; m∸[m∸n]≡n)
-open import Data.List using (List; foldl; _∷_; []; _∷ʳ_; lookup; drop; _++_; reverse; map)
+open import Data.Nat using (ℕ; zero; suc; pred; _≤_; _<_; _>_; z≤n; s≤s; s≤s⁻¹; _∸_; NonZero; >-nonZero)
+open import Data.Nat.Properties using (module ≤-Reasoning; ≤-isDecTotalOrder; <-cmp; suc-pred; ≤-reflexive; ≤-trans; ≤-<-trans; <-≤-trans; <⇒≱; ≮⇒≥; <⇒≤; <-irrefl; m∸n≤m; ∸-monoʳ-<; m∸[m∸n]≡n)
+open import Data.List using (List; []; reverse)
 open import Data.List.Relation.Unary.All using (All)
 
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Data.Empty using (⊥-recompute; ⊥-irr-elim)
 open import Plasmaduck.Data.Nat using (≤-recompute; ≤-cmp; n≤sn; n<sn; ≤⇒<≡; ∸-suc)
-open import Plasmaduck.Function using (_≈_)
 
-open import Plasmaduck.Counting.Permutation.Swap using ()
 open import Plasmaduck.Counting.Permutation.SwapList using (SwapList; IsValidSwapList; IsSwapDecomposition; IsValidSwapList-reverse; swap-with-list; swap-with-list-bijective; swap-with-list-reverse-is-right-inverse; swap-with-list-nfunc)
-open import Plasmaduck.Counting.Permutation.Defs using (IsNFunc; IsNFuncLower; IsNFuncPermutation)
+open import Plasmaduck.Counting.Permutation.Defs using (IsNFuncLower; IsNFuncPermutation)
 
 
 
 module Plasmaduck.Counting.Permutation.SwapPermutation where
 
-variable
+private variable
     m n : ℕ
 
 

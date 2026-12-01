@@ -1,14 +1,12 @@
 open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
 open import Relation.Binary.PropositionalEquality using (_≡_; _≗_; inspect; Reveal_·_is_; [_]; cong)
 open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
 open import Data.Maybe using (Maybe; just; nothing)
-open import Data.Product using (_,_; _×_)
 open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Data.Empty using (⊥)
 open import Function using (_∘_)
 
-open import Plasmaduck.Data.Squash using (Squash; squash; squash-function; unsquash-function)
+open import Plasmaduck.Data.Squash using (Squash; squash)
 open import Plasmaduck.Util.Case using (case_of_)
 
 
@@ -248,7 +246,7 @@ record ProofEquivalent {α β γ : Level} (m : Monad α β) (n : Monad α γ) : 
 
 module MonadLemmas {α β : Level} (m : Monad α β) where
     open Monad m
-    variable
+    private variable
         A B : Set α
 
 

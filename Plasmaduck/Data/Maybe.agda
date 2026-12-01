@@ -1,13 +1,12 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]; refl; sym; trans)
-open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 open import Data.Maybe using (Maybe; just; nothing)
 
 
 
 module Plasmaduck.Data.Maybe where
 
-variable
+private variable
     a : Level
     A : Set a
 

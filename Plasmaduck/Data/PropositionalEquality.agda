@@ -5,7 +5,7 @@ open import Relation.Binary using (IsEquivalence; Reflexive; Symmetric; Transiti
 
 module Plasmaduck.Data.PropositionalEquality where
 
-variable
+private variable
     a b : Level
     A : Set a
     B : Set b

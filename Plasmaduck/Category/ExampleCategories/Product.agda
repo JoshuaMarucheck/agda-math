@@ -1,5 +1,4 @@
 open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (_≡_; Reveal_·_is_)
 open import Relation.Binary using (Setoid)
 open import Data.Product using (_,_) renaming (_×_ to _×-set_)
 
@@ -10,7 +9,7 @@ open import Plasmaduck.Category.Category using (Category; Functor)
 
 module Plasmaduck.Category.ExampleCategories.Product where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ l₁ l₂ l₃ : Level
 
 

@@ -1,14 +1,9 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; [_]) renaming (refl to ≡-refl; sym to ≡-sym)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Rel)
-open import Relation.Nullary using (Dec; no)
-open import Function using (_∘_; id)
-open import Data.Product using (_,_)
 open import Data.Sum using (inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≤_; _<_; _>_; z≤n; s≤s; s≤s⁻¹; _∸_; _+_)
+open import Data.Nat using (ℕ; zero; suc; _≤_; _<_; z≤n; s≤s; s≤s⁻¹)
 open import Data.Nat.Properties using (≤-trans; ≤-<-trans; <-≤-trans; <-trans)
-open import Data.List using (List; foldl; _∷_; _∷ʳ_; drop; _++_; reverse; map; concat)
 
 open import Plasmaduck.Relation.Equivalence using (irrelevant-cong)
 open import Plasmaduck.Data.Nat using (n≤sn; n<sn; ≤⇒<≡)
@@ -18,7 +13,7 @@ open import Plasmaduck.Util.TypeChange using (change-type)
 
 module Plasmaduck.Fold.BoundedNat.Foldl where
 
-variable
+private variable
     ℓ ℓ₁ : Level
 
 

@@ -1,15 +1,15 @@
 open import Level using (Level) renaming (suc to lsuc; _⊔_ to _⊔ℓ_)
 open import Relation.Binary using (Rel; Setoid; IsPartialOrder; IsEquivalence)
-open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Data.Product using (_×_; _,_)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; SetoidFunction₂; _which-is-cong_; _which-is-cong₂_)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction₂; _which-is-cong₂_)
 open import Plasmaduck.Function.Properties using (Congruent₂)
 
 
 
 module Plasmaduck.Algebra.Lattice.Semilattice where
 
-variable
+private variable
     α β γ : Level
 
 

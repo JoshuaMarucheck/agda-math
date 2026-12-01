@@ -1,27 +1,24 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; Transitive)
-open import Function using (flip; _∋_; Congruent)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Level using (Level; _⊔_) renaming (zero to lzero)
+open import Relation.Binary.PropositionalEquality using (cong; Reveal_·_is_) renaming (refl to ≡-refl; sym to ≡-sym)
+open import Relation.Binary using (Setoid; IsEquivalence)
+open import Function using (flip)
+open import Data.Product using (Σ)
+open import Data.Sum using (inj₁; inj₂)
+open import Data.Unit using (tt)
 open import Data.Nat using (z≤n; s≤s)
-open import Data.Nat.Properties using (<-irrefl; ≤-<-trans)
-open import Data.Fin using (Fin; zero; suc; _<_; toℕ; fromℕ<; _≤_)
+open import Data.Fin using (Fin; zero; suc; _<_)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; _←_; discrete-setoid; indiscrete-setoid; from-discrete-cong; into-indiscrete-cong)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; indiscrete-setoid)
 open import Plasmaduck.Relation.Operator using (transitive-closure-fold)
-open import Plasmaduck.Relation.RelationVector using (module RelationTree; module RelationList; module Flattening; module Mapping; tree→list; branch→cons; cons→branch; trans-flatten-branch; PairwiseRelationList; PairwiseRelationListCons; []; _∷_; init; cons; tree→list-branch→cons-same)
+open import Plasmaduck.Relation.RelationVector using (module RelationTree; module RelationList; module Flattening; module Mapping; tree→list; branch→cons; cons→branch; trans-flatten-branch; PairwiseRelationList; []; _∷_; init; cons; tree→list-branch→cons-same)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Function.Properties using (Congruent₂)
-open import Plasmaduck.Category.Category using (RawCategory; Category; ExtraRawFunctor; Functor; module ExtraRawFunctorProperties; module CategoryProperties; module MakeFunctor; module MakeFunctor')
+open import Plasmaduck.Category.Category using (RawCategory; Category; ExtraRawFunctor; Functor; module CategoryProperties; module MakeFunctor; module MakeFunctor')
 
 
 
 module Plasmaduck.Category.TreeDiagram where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 
@@ -98,7 +95,7 @@ module Diagram
     diagram-embedding {x} {.x} (inj₂ ≡-refl) = Category.id TargetCategory (mapₒ x)
 
     open MakeFunctor DomainCategory TargetCategory mapₒ diagram-embedding using (IsValidEmbedding; make-functor)
-    open MakeFunctor DomainCategory TargetCategory mapₒ diagram-embedding using (IsCongruent) public
+    open MakeFunctor DomainCategory TargetCategory mapₒ diagram-embedding public using (IsCongruent)
 
     IsValidDiagramEmbedding : Set _
     IsValidDiagramEmbedding = IsValidEmbedding
@@ -132,7 +129,7 @@ module Diagram
         (λ {w x y z} {f g h} → Category.assoc TargetCategory h g f)
         (flip (Category.∘-respects TargetCategory))
         using (foldl-flatten-same; fold; flatten)
-    open Mapping {A = Object} {_~_ = BaseMorphism} {_#_ = has-morphism-in-target} Function.id mapₘ using (map-list; map-cons; map-branch; map-tree; tree→list-mapping-commutes)
+    open Mapping {A = Object} {_~_ = BaseMorphism} {_#_ = has-morphism-in-target} Function.id mapₘ using (map-list; map-branch; map-tree; tree→list-mapping-commutes)
 
     -- inject-list : {x y : Object} → PairwiseRelationList BaseMorphism x y → Category.Morphism DomainCategory x y
     -- inject-list (init _) = inj₂ ≡-refl
@@ -233,10 +230,10 @@ module ExampleCategories where
         (F : ExtraRawFunctor (commutative-square .Category.rawCategory) Target)
         where
         open ExtraRawFunctor F using (mapₒ; mapₘ)
-        open RawCategory Target using (Object; Morphism; _~_) renaming (_∘_ to _∘₂_)
+        open RawCategory Target using (Object; Morphism; _~_)
         open Category commutative-square using () renaming (_∘_ to _∘₁_)
 
-        open RelationTree CommutativeSquareBaseMorphism using (leaf; branch; branch-type)
+        open RelationTree CommutativeSquareBaseMorphism using (branch; branch-type)
         open RelationList CommutativeSquareBaseMorphism using (init; cons; _∷_; _∷'_; [])
 
         private
@@ -252,7 +249,7 @@ module ExampleCategories where
         thing : MakeFunctor'.IsExplicitlyCongruent (commutative-square .Category.rawCategory) Target mapₒ mapₘ → P
         thing cong = cong {zero} {(suc ∘ suc ∘ suc) zero} (inj m₁₃ ∘₁ inj m₀₁) (inj m₂₃ ∘₁ inj m₀₂) tt
 
-        variable
+        private variable
             Whatever : Set
 
         incr-lemma' : {i j : Fin 4} → branch-type i j → i < j

@@ -1,8 +1,7 @@
-open import Level using (Level; _⊔_) renaming (zero to lzero; suc to lsuc)
+open import Level using (Level; _⊔_)
 open import Function using (_∘_)
 open import Relation.Nullary using (¬_; Dec; yes; no)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Product using (∃; Σ; _×_; _,_; proj₁; proj₂)
+open import Data.Product using (∃; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 
 open import Plasmaduck.Monad.Defs using (Monad)
@@ -13,7 +12,7 @@ module Plasmaduck.Monad.Properties {α β : Level} (monad : Monad α β) where
 
 open Monad monad
 private
-    variable
+    private variable
         A B : Set α
         C : A → Set α
 

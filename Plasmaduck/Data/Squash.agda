@@ -1,5 +1,5 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; cong; refl; sym; trans; Reveal_·_is_; [_])
+open import Relation.Binary.PropositionalEquality using (_≡_; refl; Reveal_·_is_; [_])
 open import Relation.Nullary using (Irrelevant)
 import Relation.Unary as Unary
 open import Function using (_∘_)
@@ -11,7 +11,7 @@ open import Plasmaduck.Util.TypeChange using (change-type)
 
 module Plasmaduck.Data.Squash where
 
-variable
+private variable
     a b α β ℓ : Level
 
 -- shamelessly copied from the wiki: https://agda.readthedocs.io/en/latest/language/irrelevance.html

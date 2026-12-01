@@ -1,16 +1,14 @@
 open import Level using (Level)
 open import Relation.Unary using (_⊆′_; _≐′_) renaming (Pred to Pred')
-open import Relation.Binary using (Reflexive; Symmetric; Antisymmetric; Transitive; IsEquivalence; IsPreorder; IsPartialOrder; _⇒_)
-open import Function using (flip; _∘_)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
+open import Relation.Binary using (Reflexive; Antisymmetric; IsEquivalence; IsPreorder; IsPartialOrder; _⇒_)
+open import Data.Product using (_,_; proj₁)
 
-open import Plasmaduck.Function using (_⇔_)
 
 
 
 module Plasmaduck.Relation.Unary {α : Level} (A : Set α) where
 
-variable
+private variable
     β γ ε : Level
 
 

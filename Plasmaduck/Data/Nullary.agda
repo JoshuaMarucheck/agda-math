@@ -1,13 +1,12 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; cong-app; refl; sym; trans; inspect; [_]; ≢-sym)
-open import Relation.Nullary using (¬_; Dec; yes; no)
+open import Relation.Binary.PropositionalEquality using (_≡_; refl)
+open import Relation.Nullary using (Dec; yes; no)
 open import Data.Empty using (⊥-elim)
-open import Data.Bool using (true; false)
 
 
 module Plasmaduck.Data.Nullary where
 
-variable
+private variable
     α : Level
     A : Set α
 

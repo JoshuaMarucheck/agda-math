@@ -1,33 +1,22 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc)
+open import Relation.Binary.PropositionalEquality using (Reveal_·_is_)
 open import Relation.Nullary.Negation using (¬_)
 open import Relation.Nullary.Decidable using (Dec; yes; no)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Function using (_∘_; _on_; flip; id; Injective; Surjective; Bijection; Congruent)
+open import Data.Empty using (⊥-elim)
+open import Function using (_∘_; flip)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; _+_; _∸_; _*_; z≤n; s≤s) renaming (suc to suc-ℕ; zero to zero-ℕ; _≤_ to _≤ℕ_; _<_ to _<ℕ_; _≥_ to _≥ℕ_; _>_ to _>ℕ_)
-open import Data.Fin using () renaming (suc to suc-fin; zero to zero-fin)
-open import Relation.Binary using (TotalOrder; DecTotalOrder; IsTotalOrder; IsStrictTotalOrder; Reflexive; Irreflexive; Transitive; Trans; Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Decidable; IsStrictPartialOrder; Trichotomous; Tri; tri<; tri≈; tri>; Asymmetric; IsDecStrictPartialOrder)
+open import Data.Nat using (ℕ; _*_)
+open import Relation.Binary using (Reflexive; Irreflexive; Transitive; Trans; Rel; IsEquivalence; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Decidable; IsStrictPartialOrder; Tri; tri<; tri≈; tri>; IsDecStrictPartialOrder)
 open import Relation.Binary.Bundles using (Setoid)
 
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Relation.OperatorDefs using (SameRel)
-open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence; all-respects-≡)
-open import Plasmaduck.Relation.Order using (ComparableAt; show-total-order; if-extends-then-same-comparable-at)
+open import Plasmaduck.Relation.Order using (ComparableAt; if-extends-then-same-comparable-at)
 open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃; _Extends_; extends-trans)
-open import Plasmaduck.Counting.Counting using (HasSize; IsFinite; AtMostSize; SubsetHasSize; any; all; subset-of-finite-is-upper-bounded; one-equal-item; fin-setoid; ⊎-size-theorem; ×-size-theorem; _∘-at-most-size_; fold; fold-all-theorem; fold-carrying-theorem)
-open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty; respects→cong-rel; rel-property) renaming (≈-cong to ≈-cong')
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid; from-discrete-cong; ⊎-setoid; rel₁; rel₂; ×-setoid)
-open import Plasmaduck.Counting.Strengthening using (subset-of-finite-is-finite; strengthen-core; at-most-size-subset-decr; n∸1-unequal-items)
-open import Plasmaduck.Function.Bijection using (invert-bijection; id-bijection; ⊎-bijection; _∘-bijection_)
-open import Plasmaduck.Util.Negation using (¬¬-lift)
-open import Plasmaduck.Relation.Restriction using (restrict-relation-dec)
-open import Plasmaduck.Property.Restriction using (restrict-property; restrict-property-dec; restrict-collapse)
-open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection; _∘-surjection_)
-open import Plasmaduck.Function.Surjectionish using (surjection→surjectionish)
-open import Plasmaduck.Relation.RelationVector using (module RelationTree)
+open import Plasmaduck.Counting.Counting using (HasSize; SubsetHasSize; ×-size-theorem; fold; fold-all-theorem; fold-carrying-theorem)
+open import Plasmaduck.Relation.Defs using (CongruentRel; respects→cong-rel) renaming (≈-cong to ≈-cong')
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid; ×-setoid)
 open import Plasmaduck.Relation.Operator using (MinimalExtension; lift-rel; lift-rel-same-rel; IsDecStrictPartialOrder-transferrable)
 
 
@@ -36,8 +25,8 @@ module Plasmaduck.Relation.DecStrictPartialOrder where
 
 module Helpers {a ℓ ℓ₂ : Level} {A : Set a} {_≈_ : Rel A ℓ} {_<_ : Rel A ℓ₂} (isDecStrictPartialOrder : IsDecStrictPartialOrder _≈_ _<_) where
 
-    open IsStrictPartialOrder (isDecStrictPartialOrder .IsDecStrictPartialOrder.isStrictPartialOrder) using (isEquivalence; irrefl; asym; <-resp-≈) renaming (trans to <-trans) public
-    open IsEquivalence (isDecStrictPartialOrder .IsDecStrictPartialOrder.isStrictPartialOrder .IsStrictPartialOrder.isEquivalence) using (refl; sym; trans) public
+    open IsStrictPartialOrder (isDecStrictPartialOrder .IsDecStrictPartialOrder.isStrictPartialOrder) public using (isEquivalence; irrefl; asym; <-resp-≈) renaming (trans to <-trans)
+    open IsEquivalence (isDecStrictPartialOrder .IsDecStrictPartialOrder.isStrictPartialOrder .IsStrictPartialOrder.isEquivalence) public using (refl; sym; trans)
 
     A-setoid : Setoid a ℓ
     A-setoid = record {
@@ -159,7 +148,7 @@ module _ {a ℓ : Level} (A-setoid : Setoid a ℓ) where
         _≈_ : Rel A ℓ
         _≈_ = A-setoid .Setoid._≈_
 
-        open IsEquivalence (A-setoid .Setoid.isEquivalence) using (refl; sym; trans; reflexive)
+        open IsEquivalence (A-setoid .Setoid.isEquivalence) using (refl; sym; trans)
 
     module _ {ℓ₂ : Level} {_<_ : Rel A ℓ₂} (isDecStrictPartialOrder : IsDecStrictPartialOrder _≈_ _<_) where
         open Helpers isDecStrictPartialOrder hiding (A-setoid; refl; sym; trans)

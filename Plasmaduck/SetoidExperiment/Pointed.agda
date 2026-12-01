@@ -1,15 +1,15 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc)
+open import Level using (Level)
 open import Function using (_∘_)
 open import Relation.Nullary using (¬_)
 open import Relation.Binary using (Setoid; Rel)
 
-open import Plasmaduck.Relation.Defs using (CongruentRel; CongruentProperty; CongruentProperty')
+open import Plasmaduck.Relation.Defs using (CongruentProperty)
 
 
 
 module Plasmaduck.SetoidExperiment.Pointed {c ℓ : Level} (setoid : Setoid c ℓ) (e : setoid .Setoid.Carrier) where
 
-open Setoid setoid using (Carrier; _≈_; refl; sym; trans)
+open Setoid setoid using (Carrier; _≈_; trans)
 
 
 _≉_ : Rel Carrier ℓ

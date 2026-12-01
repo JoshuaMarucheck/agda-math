@@ -1,33 +1,29 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≢_; _≡_; cong) renaming (refl to ≡-refl; sym to ≡-sym)
 open import Relation.Binary.Bundles using (Setoid)
-open import Relation.Binary using (Rel; IsEquivalence; Decidable)
+open import Relation.Binary using (IsEquivalence; Decidable)
 open import Relation.Nullary.Negation using (¬_)
 open import Relation.Nullary.Decidable using (Dec; yes; no)
-open import Function using (_∋_; _∘_; id; typeOf; Bijective; Injective; Surjective; Congruent; Bijection; Injection; Surjection)
-open import Data.Maybe using (Maybe; just; nothing)
+open import Function using (_∘_; Injective; Surjective; Congruent; Bijection; Surjection)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Unit using (⊤; tt)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Nat using (ℕ; pred; _≟_; _∸_; _+_; _*_; _≤_; _≥_; _<_; _>_; _<?_; <-cmp; s≤s; z≤n; s≤s⁻¹) renaming (zero to zero-ℕ; suc to suc-ℕ)
-open import Data.Nat.Properties using (module ≤-Reasoning; +-comm; <-trans; ≤-trans; ≤-<-trans; <-≤-trans; ≤-reflexive; ≤-refl; m+[n∸m]≡n; +-cancelˡ-<; +-mono-≤; +-monoʳ-<; ∸-monoˡ-<; m≤n+m; m≤m+n; +-suc; n∸n≡0; <-irrefl; m+n≤o⇒m≤o)
-open import Data.Fin using (Fin; zero; suc; _↑ˡ_; _↑ʳ_; splitAt; join; combine; fromℕ<; toℕ) renaming (_<_ to _<-fin_; _≤_ to _≤-fin_; reduce≥ to reduce≥-fin)
-open import Data.Fin.Properties using (join-splitAt; splitAt-join; splitAt-↑ˡ; splitAt-↑ʳ; splitAt⁻¹-↑ʳ; combine-injective; combine-surjective; toℕ<n; toℕ-fromℕ<; fromℕ<-toℕ; fromℕ<-cong; toℕ-↑ʳ)
+open import Data.Sum using (inj₁; inj₂)
+open import Data.Empty using (⊥-elim)
+open import Data.Nat using (ℕ; pred; _+_; _≤_; z≤n; s≤s⁻¹) renaming (zero to zero-ℕ; suc to suc-ℕ)
+open import Data.Nat.Properties using (module ≤-Reasoning; +-comm; ≤-trans; ≤-reflexive; ≤-refl; +-mono-≤; +-suc)
+open import Data.Fin using (Fin; zero; suc)
 
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; property-subset-setoid; from-discrete-cong; ⊎-setoid; ×-setoid; maybe-setoid; rel₁; rel₂; SetoidFunction; _which-is-cong_)
-open import Plasmaduck.Function.Bijection using (invert-bijection; _∘-bijection_)
-open import Plasmaduck.Data.Fin using (fin-≡-dec; _↑ˡ-inverted_; splitAt-≥; fromℕ<-cong₂)
-open import Plasmaduck.Data.Nat using (n<sn; n≤n; n≤sn; ≤⇒<≡; s≡s⁻¹; ∸-suc; m≡spm)
-open import Plasmaduck.Util.TypeChange using (change-type; change-type-trans; change-type-trans'; change-type-proof-irrelevance; change-type-input-dependence-irrelevance; change-type-output-dependence-commute; change-type-bijective'; cong₂-dependent)
+open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid; property-subset-setoid; from-discrete-cong)
+open import Plasmaduck.Function.Bijection using (invert-bijection)
+open import Plasmaduck.Data.Fin using (fin-≡-dec)
+open import Plasmaduck.Data.Nat using (n≤n; n≤sn; s≡s⁻¹; m≡spm)
+open import Plasmaduck.Util.TypeChange using (change-type)
 open import Plasmaduck.Util.Case using (case_of_)
-open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection; _∘-surjection_; subset-surjection)
+open import Plasmaduck.Function.InjectionSurjection using (bijection→surjection; _∘-surjection_)
 open import Plasmaduck.Counting.Counting using (HasSize; has-size→at-most-raise)
 open import Plasmaduck.Counting.DeleteOne using (delete-one-bijection)
 
-open import Plasmaduck.Counting.Counting using (HasSize; AtMostSize; IsFinite; IsWeaklyFinite; subset-of-finite-is-upper-bounded; any-via-surjection; any'; one-equal-item)
-open import Plasmaduck.Counting.Pigeonhole using (pigeonhole-principle-fin; any-zero-eq)
+open import Plasmaduck.Counting.Counting using (HasSize; AtMostSize; IsFinite; IsWeaklyFinite; subset-of-finite-is-upper-bounded; any'; one-equal-item)
+open import Plasmaduck.Counting.Pigeonhole using (any-zero-eq)
 open import Plasmaduck.Property.Defs using (DecidableProperty; CongruentProperty)
 open import Plasmaduck.Relation.Decidable using (decidable-push)
 open import Plasmaduck.Relation.Defs using (rel-property; ≈-cong)
@@ -38,7 +34,7 @@ open import Plasmaduck.Function.Surjectionish using (subset-surjectionish; _∘-
 
 module Plasmaduck.Counting.Strengthening where
 
-variable
+private variable
     a b c ℓ ℓ₁ : Level
 
 

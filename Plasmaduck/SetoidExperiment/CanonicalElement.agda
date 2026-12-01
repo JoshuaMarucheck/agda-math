@@ -1,11 +1,6 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary using (Setoid; Rel; IsEquivalence; Reflexive; Symmetric; Transitive)
-open import Data.Unit using (⊤; tt)
-open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Maybe using (Maybe; just; nothing)
-open import Relation.Binary.PropositionalEquality using (_≡_)
-open import Function using (Congruent; _∘_; _on_)
+open import Level using (Level)
+open import Relation.Binary using (Setoid)
+open import Function using (Congruent)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction; IdempotentFunc)
 
@@ -22,9 +17,9 @@ module Plasmaduck.SetoidExperiment.CanonicalElement
     (idempotent : IdempotentFunc canonical-element)
     where
 
-open Setoid using (Carrier; _≈_; isEquivalence)
+open Setoid using (Carrier; _≈_)
 
-variable
+private variable
     b c d e f ℓ₁ ℓ₂ ℓ₃ : Level
 
 
@@ -48,7 +43,7 @@ private
     open import Relation.Binary.Reasoning.Setoid A-setoid
 
 
-open import Plasmaduck.SetoidExperiment.On A-setoid canonize using (_~_; on-bijection) renaming (setoid-on to coarse-setoid; is-in-image to IsCanonicalElement) public
+open import Plasmaduck.SetoidExperiment.On A-setoid canonize public using (_~_; on-bijection) renaming (setoid-on to coarse-setoid; is-in-image to IsCanonicalElement)
 
 canonize-cong : Congruent _~~_ _~_ canonize
 canonize-cong {x = x} {y} x~~y = begin

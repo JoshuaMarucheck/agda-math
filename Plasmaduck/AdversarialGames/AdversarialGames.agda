@@ -1,19 +1,17 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
-open import Relation.Nullary.Negation using (¬_)
-open import Function using (_∘_; flip)
+open import Level using (Level; _⊔_; Lift) renaming (suc to lsuc)
+open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym)
+open import Function using (_∘_)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Maybe using (Maybe; just; nothing)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; _+_; _≤_; _≥_) renaming (zero to zero-ℕ; suc to suc-ℕ)
+open import Data.Nat using (ℕ; _≤_; _≥_) renaming (zero to zero-ℕ; suc to suc-ℕ)
 open import Data.Nat.Properties using (≤-refl; ≤-trans; <-irrefl)
 open import Data.Fin using (Fin) renaming (zero to zero-fin; suc to suc-fin)
-open import Data.Vec using (Vec; lookup; []; _∷_; reverse)
+open import Data.Vec using (Vec; lookup; []; _∷_)
 open import Relation.Binary using (Setoid; REL; Rel; IsEquivalence)
 
 open import Plasmaduck.Relation.Vector using (VectorSetoid; VectorSetoid')
-open import Plasmaduck.SetoidExperiment.SetoidMachinery using (SetoidFunction)
 open import Plasmaduck.SetoidExperiment.On using (setoid-on)
 open import Plasmaduck.Data.Nat using (n≤sn)
 open import Plasmaduck.Data.Product using (Σ≡)
@@ -26,7 +24,7 @@ module Plasmaduck.AdversarialGames.AdversarialGames where
 
 open Setoid using (Carrier)
 
-variable
+private variable
     a b c ℓ ℓ₁ ℓ₂ ℓ₃ ℓ₄ ℓ₅ ℓ₆ : Level
 
 {-

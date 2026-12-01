@@ -1,13 +1,13 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Nullary using (Dec; yes; no)
+open import Level using (Level; _⊔_)
+open import Relation.Nullary using (Dec)
 open import Data.Product using (Σ)
 
 
 module Plasmaduck.Property.Defs where
 
-open import Plasmaduck.Relation.Defs using (CongruentProperty) public
+open import Plasmaduck.Relation.Defs public using (CongruentProperty)
 
-variable
+private variable
     a ℓ₁ ℓ₂ : Level
 
 module _

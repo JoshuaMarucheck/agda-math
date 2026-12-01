@@ -1,4 +1,4 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level)
 open import Function using (_on_)
 open import Relation.Binary using (Rel; IsEquivalence)
 
@@ -6,7 +6,7 @@ open import Relation.Binary using (Rel; IsEquivalence)
 
 module Plasmaduck.Relation.On where
 
-variable
+private variable
     a b c ℓ : Level
     A : Set a
     B : Set b

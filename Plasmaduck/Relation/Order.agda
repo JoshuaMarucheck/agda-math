@@ -1,5 +1,5 @@
-open import Level using (Level; _⊔_) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary using (_⇒_; Rel; Decidable; Irreflexive; Reflexive; Transitive; Asymmetric; Antisymmetric; IsEquivalence; IsStrictTotalOrder; IsStrictPartialOrder; IsPreorder; IsPartialOrder; tri<; tri≈; tri>; _Respects₂_)
+open import Level using (Level; _⊔_)
+open import Relation.Binary using (_⇒_; Rel; Irreflexive; Transitive; Asymmetric; Antisymmetric; IsEquivalence; IsStrictTotalOrder; IsStrictPartialOrder; IsPreorder; IsPartialOrder; tri<; tri≈; tri>; _Respects₂_)
 open import Function using (flip)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Relation.OrderHelpers using (_Extends_; WeakTri; cmp₁; cmp₂; cmp₃)
@@ -11,7 +11,7 @@ module Plasmaduck.Relation.Order
     (_≈_ : Rel S ℓ)   -- The underlying equality relation
     where
 
-variable
+private variable
     a b c ℓ₁ ℓ₂ : Level
 
 
@@ -45,7 +45,7 @@ show-total-order ≈-isEquivalence _<_ <-irrefl <-trans <-cmp <-resp-≈ = recor
         }
     }
     where
-        open IsEquivalence ≈-isEquivalence using (refl; sym)
+        open IsEquivalence ≈-isEquivalence using (sym)
 
         isStrictPartialOrder : IsStrictPartialOrder _≈_ _<_
         isStrictPartialOrder = record {
@@ -59,7 +59,7 @@ show-total-order ≈-isEquivalence _<_ <-irrefl <-trans <-cmp <-resp-≈ = recor
         <-asym = IsStrictPartialOrder.asym isStrictPartialOrder
 
 module _ (≈-isEquivalence : IsEquivalence _≈_) (_≤_ : Rel S a) where
-    open IsEquivalence ≈-isEquivalence using () renaming (refl to ≈-refl; sym to ≈-sym; trans to ≈-trans)
+    open IsEquivalence ≈-isEquivalence using () renaming (sym to ≈-sym)
 
     Transitive-flip : Transitive _≤_ → Transitive (flip _≤_)
     Transitive-flip trans = flip trans

@@ -1,17 +1,15 @@
-open import Level using (Level; _⊔_)
-open import Function using (_∘_; id; Congruent; Bijection; Injective; Surjective)
-open import Relation.Binary using (Rel; IsEquivalence; Decidable)
+open import Level using (Level)
+open import Function using (_∘_; Bijection; Surjective)
 open import Relation.Binary.Bundles using (Setoid)
-open import Data.Product using (Σ; _,_; proj₁; proj₂)
+open import Data.Product using (_,_; proj₁; proj₂)
 
 open import Plasmaduck.Property.Defs using (DecidableProperty; CongruentProperty; _Extends_)
-open import Plasmaduck.Relation.Defs using (CongruentRel)
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid)
 
 
 module Plasmaduck.Property.Restriction where
 
-variable
+private variable
     ℓ₁ ℓ₂ : Level
 
 open Setoid using (Carrier; _≈_)

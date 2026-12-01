@@ -1,15 +1,15 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]; refl; sym; trans)
-open import Relation.Binary using (Rel; IsEquivalence)
-open import Function using (_∋_; _∘_; id; Bijective; Injective; Surjective)
-open import Data.Product using (Σ; _,_)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; cong; Reveal_·_is_; refl; sym; trans)
+open import Relation.Binary using (Rel)
+open import Function using (id; Bijective; Injective; Surjective)
+open import Data.Product using (_,_)
 
-open import Plasmaduck.Relation.OrderHelpers using (WeakTri; cmp₁; cmp₂; cmp₃; _Extends_)
+open import Plasmaduck.Relation.OrderHelpers using (_Extends_)
 open import Plasmaduck.Relation.OperatorDefs using (SameRel)
 
 
 module Plasmaduck.Util.TypeChange where
-variable
+private variable
     ℓ ℓ₁ ℓ₂ a b c : Level
     A B C : Set ℓ
 

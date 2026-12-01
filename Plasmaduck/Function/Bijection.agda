@@ -1,4 +1,4 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level; _⊔_) renaming (suc to lsuc)
 
 open import Relation.Binary.PropositionalEquality using (_≡_; inspect; Reveal_·_is_; [_]) renaming (cong to ≡-cong; refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
 open import Data.Empty using (⊥-elim)
@@ -8,12 +8,11 @@ open import Function using (Bijective; Injective; Surjective; Congruent; Bijecti
 open import Relation.Binary.Bundles using (Setoid)
 open import Relation.Binary using (Rel; IsEquivalence; Reflexive; Symmetric; Transitive)
 open import Relation.Nullary.Negation using (¬_)
-open import Relation.Nullary using (Dec; yes; no)
+open import Relation.Nullary using (yes; no)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (⊎-setoid; ⊎-rel; rel₁; rel₂; ×-setoid; ×-rel; discrete-setoid; from-discrete-cong; property-subset-setoid; _which-is-cong_; SetoidFunction; SetoidFunctionEquality; SetoidFunctionEquality-eq; SetoidFunctionSetoid; SetoidFunctionalProperty)
 open import Plasmaduck.Property.Defs using (DecidableProperty; CongruentProperty)
-open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective; bijective→both-inv; LeftInverse; RightInverse; _∘-injective_; _∘-surjective_; injective-is-functional; surjective-is-functional)
-open import Plasmaduck.Relation.Defs using (CongruentRel)
+open import Plasmaduck.Function.InjectionSurjection using (both-inv→bijective; LeftInverse; RightInverse; _∘-injective_; _∘-surjective_; injective-is-functional; surjective-is-functional)
 open import Plasmaduck.Util.TypeChange using (change-type)
 open import Plasmaduck.SetoidExperiment.On using (setoid-on)
 
@@ -21,7 +20,7 @@ open import Plasmaduck.SetoidExperiment.On using (setoid-on)
 
 module Plasmaduck.Function.Bijection where
 
-variable
+private variable
     a b c d e ℓ₁ ℓ₂ ℓ₃ ℓ₄ ℓ₅ ℓ₆ : Level
 
 open Setoid using (Carrier; _≈_)
@@ -201,7 +200,7 @@ same-bijection-left-cancel {A = A} {B} {C} g f₁ f₂ g∘f₁~g∘f₂ = begin
     where
         open import Relation.Binary.Reasoning.Setoid (BijectionSetoid A B)
         module _ {S₁ : Setoid ℓ₃ ℓ₄} {S₂ : Setoid ℓ₅ ℓ₆} where
-            open Setoid (BijectionSetoid S₁ S₂) using (refl; sym; trans) public
+            open Setoid (BijectionSetoid S₁ S₂) public using (refl; sym; trans)
         g-inv = invert-bijection g
 
 
@@ -460,7 +459,7 @@ module _ (A-setoid : Setoid a ℓ₁) where
     private
         A = A-setoid .Carrier
         _~₁_ = A-setoid ._≈_
-        open IsEquivalence (A-setoid .Setoid.isEquivalence) using () renaming (refl to A-refl; sym to A-sym; trans to A-trans)
+        open IsEquivalence (A-setoid .Setoid.isEquivalence) using () renaming (sym to A-sym)
 
     module _ (make-B-setoid : SetoidFunction A-setoid (bijection-setoid c ℓ₂)) where
         private

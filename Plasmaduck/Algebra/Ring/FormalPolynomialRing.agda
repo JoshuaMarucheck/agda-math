@@ -1,14 +1,13 @@
-open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (subst; _≡_; _≢_; _≗_; module ≡-Reasoning) renaming (cong to ≡-cong; cong₂ to ≡-cong₂; refl to ≡-refl; sym to ≡-sym)
-open import Relation.Binary using (Setoid; Rel; Decidable; IsEquivalence)
-open import Relation.Nullary using (¬_)
-open import Relation.Nullary.Decidable using (Dec; yes; no)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; _≗_; module ≡-Reasoning) renaming (cong to ≡-cong; cong₂ to ≡-cong₂; refl to ≡-refl; sym to ≡-sym)
+open import Relation.Binary using (Setoid; Decidable; IsEquivalence)
+open import Relation.Nullary.Decidable using (yes; no)
 open import Function using (_∘_; Congruent; Bijective)
-open import Data.Empty using (⊥; ⊥-elim; ⊥-elim-irr)
-open import Data.Bool using (Bool; true; false; if_then_else_)
+open import Data.Empty using (⊥-elim-irr)
+open import Data.Bool using (Bool; if_then_else_)
 open import Data.Product using (_,_; proj₁; proj₂)
 open import Data.Sum using (inj₁; inj₂)
-open import Data.Nat using (ℕ; _>_; _<_; _≤_; _≥_; _<?_; _≤ᵇ_; _≡ᵇ_; z≤n; s≤s; s≤s⁻¹; NonZero) renaming (zero to zeroℕ; suc to sucℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _*_ to _*ℕ_; _/_ to _/ℕ_; _%_ to _%ℕ_)
+open import Data.Nat using (ℕ; _>_; _<_; _≤_; _≥_; _<?_; _≤ᵇ_; z≤n; s≤s; s≤s⁻¹; NonZero) renaming (zero to zeroℕ; suc to sucℕ; _+_ to _+ℕ_; _∸_ to _∸ℕ_; _*_ to _*ℕ_; _/_ to _/ℕ_; _%_ to _%ℕ_)
 open import Data.Nat.Properties using (≤-refl; ≤-reflexive; ≤-trans; ≤-antisym; m≤n+m; m≤o∸n⇒m+n≤o; ≤∧≢⇒<; ≤⇒≤ᵇ; ≤ᵇ⇒≤; n∸n≡0; m∸n≤m; ≮⇒≥; <-irrefl; +-mono-≤; *-mono-≤; n<1⇒n≡0; module ≤-Reasoning) renaming (+-comm to +ℕ-comm)
 open import Data.Nat.DivMod using (%-congˡ; m%n<n; m<n*o⇒m/o<n; m≡m%n+[m/n]*n; [m+kn]%n≡m%n; m<n⇒m%n≡m; m<n⇒m/n≡0)
 
@@ -22,9 +21,9 @@ open import Plasmaduck.Data.Nat using (≤-recompute; ≤-cmp; <-≤-trans; ≤-
 open import Plasmaduck.Data.FakeFin using (FakeFin)
 open import Plasmaduck.Fold.Nat.Merge using (merge; merge-merge; module MergeSubstitute; module MergeOnSetoid; module Reindex)
 open import Plasmaduck.Fold.Nat.Foldl using (foldl)
-open import Plasmaduck.Fold.Nat.InfiniteReindexing using (_≺_; all-index-vectors; InfiniteVector; IsNonZero; HasOneTail; LesserInfiniteVector; LesserInfiniteVectorSetoid; module Cube)
+open import Plasmaduck.Fold.Nat.InfiniteReindexing using (_≺_; InfiniteVector; LesserInfiniteVector; LesserInfiniteVectorSetoid; module Cube)
 open import Plasmaduck.Algebra.Ring.Defs using (Ring; RawRing; IsRing; IsCommutativeRing; CommutativeRing; opposite-ring)
-open import Plasmaduck.Algebra.Group.Defs using (Group; IsAbelianGroup)
+open import Plasmaduck.Algebra.Group.Defs using (IsAbelianGroup)
 open import Plasmaduck.Util.Case using (case_of_)
 
 
@@ -41,7 +40,7 @@ open import Plasmaduck.Util.Case using (case_of_)
 -}
 module Plasmaduck.Algebra.Ring.FormalPolynomialRing where
 
-variable
+private variable
     c ℓ : Level
 
 module RawFormalPolynomial (ring : RawRing c ℓ) where

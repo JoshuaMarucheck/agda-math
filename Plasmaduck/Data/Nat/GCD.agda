@@ -3,10 +3,10 @@ open import Relation.Binary.PropositionalEquality using (_≡_; cong; cong₂; s
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
 open import Relation.Nullary using (¬_; yes; no)
 open import Function using ()
-open import Data.Empty using (⊥; ⊥-elim)
+open import Data.Empty using (⊥-elim)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _*_; _/_; _%_; NonZero; ≢-nonZero; >-nonZero; _≟_; _≤_; _≥_; _<_; _>_; z≤n; s≤s; s≤s⁻¹)
+open import Data.Nat using (ℕ; zero; suc; pred; _*_; _/_; _%_; NonZero; ≢-nonZero; >-nonZero; _≟_; _≤_; _<_; z≤n; s≤s; s≤s⁻¹)
 open import Data.Nat.Properties using (*-assoc; *-comm; *-identity; *-zero; m*n≡1⇒n≡1; ≤-reflexive; ≤-refl; <-≤-trans; ≤-trans; <-irrefl; *-mono-≤; *-monoˡ-<; *-cancelʳ-≡)
 open import Data.Nat.DivMod using (m%n<n; m*n/n≡m; /-congʳ; /-congˡ; n/n≡1; n/1≡n; m/n/o≡m/[n*o]; *-/-assoc)
 open import Data.Nat.Divisibility using (_∣_; divides; n/m≡quotient; *-monoˡ-∣; *-monoʳ-∣; m∣m*n; n∣m*n)
@@ -25,7 +25,7 @@ open import Plasmaduck.Function.Properties using (assoc-middle)
 
 module Plasmaduck.Data.Nat.GCD where
 
-variable
+private variable
     α β : Level
 
 -- generally, we let m < n

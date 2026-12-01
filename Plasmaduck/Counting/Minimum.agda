@@ -1,14 +1,13 @@
-open import Level using (Level; _⊔_)
-open import Relation.Binary.PropositionalEquality using (_≡_; inspect; cong; Reveal_·_is_; [_]) renaming (refl to ≡-refl; sym to ≡-sym; trans to ≡-trans)
+open import Level using (Level)
+open import Relation.Binary.PropositionalEquality using (_≡_) renaming (refl to ≡-refl)
 open import Function using (_∘_; id)
 open import Relation.Nullary.Negation using (¬_)
 open import Relation.Nullary.Decidable using (Dec; yes; no)
 open import Relation.Nullary using (Dec; yes; no)
-open import Relation.Binary using (Rel; IsEquivalence; Decidable; _Respects₂_; tri<; tri≈; tri>)
-open import Relation.Binary.Bundles using (Setoid)
+open import Relation.Binary using (Decidable; tri<; tri≈; tri>)
 open import Data.Empty using (⊥-elim)
 open import Data.Product using (Σ; _,_; proj₁; proj₂; _×_)
-open import Data.Nat using (ℕ; zero; suc; _<_; _≤_; s≤s; s≤s⁻¹; <-cmp)
+open import Data.Nat using (ℕ; zero; suc; _<_; _≤_; s≤s⁻¹; <-cmp)
 open import Data.Nat.Properties using (≤-trans)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (property-subset-setoid; discrete-setoid)
@@ -17,7 +16,6 @@ open import Plasmaduck.Counting.Counting using (any; fin-nat-bijection)
 open import Plasmaduck.Data.Nat using (n≤n; n≤sn)
 open import Plasmaduck.Property.Defs using (DecidableProperty; CongruentProperty)
 open import Plasmaduck.Relation.Defs using (from-discrete-cong-property)
-open import Plasmaduck.Function using (_⇔_)
 
 
 
@@ -105,7 +103,7 @@ module Forward {a b : Level} (P : ℕ → Set a) (Q : ℕ → Set b) (forward : 
 
 module ForwardBackward {a b : Level} (P : ℕ → Set a) (Q : ℕ → Set b) (forward : ∀ {n} → P n → Q n) (backward : ∀ {n} → Q n → P n) where
     open Forward P Q forward public
-    open Forward Q P backward using () renaming (has-value-forward to has-value-forward-backward; value-below-forward to value-below-backward) public
+    open Forward Q P backward public using () renaming (has-value-forward to has-value-forward-backward; value-below-forward to value-below-backward)
 
     is-minimum-forward : ∀ {n} → IsMinimum P n → IsMinimum Q n
     is-minimum-forward (P[n] , P-nothing-below-n) = forward P[n] , (λ Q-below-n → P-nothing-below-n (value-below-backward Q-below-n))
@@ -121,4 +119,4 @@ module ForwardBackward {a b : Level} (P : ℕ → Set a) (Q : ℕ → Set b) (fo
 
 module TransformMinimumTypes {a b : Level} (P : ℕ → Set a) (Q : ℕ → Set b) (forward : ∀ {n} → P n → Q n) (backward : ∀ {n} → Q n → P n) where
     open ForwardBackward P Q forward backward public
-    open ForwardBackward Q P backward forward using () renaming (is-minimum-forward to is-minimum-backward; minimum-forward to minimum-backward) public
+    open ForwardBackward Q P backward forward public using () renaming (is-minimum-forward to is-minimum-backward; minimum-forward to minimum-backward)

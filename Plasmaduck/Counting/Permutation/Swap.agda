@@ -1,21 +1,18 @@
 open import Level using (Level)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; refl; sym; trans; [_]; ≢-sym)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; cong; refl; sym; trans; ≢-sym)
 open import Relation.Binary.PropositionalEquality.Properties using (module ≡-Reasoning)
-open import Relation.Binary using (Setoid; Rel)
-open import Relation.Nullary using (¬_; Dec; yes; no)
-open import Function using (_∘_; id; Bijective; Bijection; Injective; Surjective)
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
-open import Data.Nat using (ℕ; zero; suc; pred; _≟_; _≤_; _≥_; _<_; _>_; _∸_; _+_)
-open import Data.Nat.Properties using (≤-<-trans; <-trans; <-irrefl)
-open import Data.List using (List; foldl; _∷_; _∷ʳ_; lookup; drop; _++_; reverse; map)
+open import Relation.Nullary using (yes; no)
+open import Function using (_∘_; Bijective; Injective; Surjective)
+open import Data.Empty using (⊥-elim)
+open import Data.Product using (_,_; proj₁)
+open import Data.Nat using (ℕ; _≟_; _≤_; _≥_; _<_)
+open import Data.Nat.Properties using (≤-<-trans; <-irrefl)
 
 open import Plasmaduck.SetoidExperiment.SetoidMachinery using (from-discrete-cong)
 open import Plasmaduck.Util.Case using (case_of_)
 open import Plasmaduck.Data.FakeFin using (FakeFin)
 open import Plasmaduck.Data.Squash using (squash; squash-irrelevant)
 open import Plasmaduck.Data.Product using (Σ≡; proj₁≡)
-open import Plasmaduck.Function using (_≈_)
 
 open import Plasmaduck.Counting.Permutation.Defs using (FakeFinPermutation; fakefin-setoid; IsNFuncLower; IsNFuncUpper; IsNFunc; swp≤; swp<)
 
@@ -26,7 +23,7 @@ open import Plasmaduck.Counting.Permutation.Defs using (FakeFinPermutation; fake
 module Plasmaduck.Counting.Permutation.Swap where
 open import Plasmaduck.Counting.Permutation.Defs public using (swp; swp-fakefin)
 
-variable
+private variable
     a b c : Level
     m n : ℕ
 

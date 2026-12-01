@@ -12,7 +12,7 @@ open import Plasmaduck.Category.ExampleCategories.Product using (restrict-bifunc
 
 module Plasmaduck.Category.ExampleFunctors.Hom where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ : Level
 
 

@@ -7,7 +7,7 @@ open import Relation.Binary using (Setoid; IsEquivalence; Reflexive; Sym; Trans)
 
 open import Plasmaduck.Data.Product using (×≡)
 open import Plasmaduck.Util.TypeChange using (change-type; change-type-relation-dependence-irrelevance')
-open import Plasmaduck.Category.Category using (Category; RawFunctor; Functor)
+open import Plasmaduck.Category.Category using (Category; Functor)
 open import Plasmaduck.Category.ExampleCategories.SimpleCategories using (𝟙)
 open import Plasmaduck.Category.Functor.SimpleFunctors using (id-functor)
 open import Plasmaduck.Category.Functor.Properties using (module RawFunctorEquality; module FunctorEquality) renaming (_∘_ to _∘-Functor_; _≈_ to _≈-Functor_)
@@ -19,7 +19,7 @@ open import Plasmaduck.Category.Functor.Properties using (module RawFunctorEqual
 -}
 module Plasmaduck.Category.Functor.InverseFunctors where
 
-variable
+private variable
     a b c α β γ ℓ₁ ℓ₂ ℓ₃ l₁ l₂ l₃ : Level
 
 open Functor using (mapₒ; mapₘ)

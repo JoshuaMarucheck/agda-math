@@ -1,14 +1,14 @@
-open import Level using (Level; _⊔_; Lift; lift) renaming (suc to lsuc; zero to lzero)
+open import Level using (Level)
 open import Relation.Binary.PropositionalEquality using (_≢_)
 import Relation.Binary as Binary
 open import Relation.Nullary as Nullary using (¬_)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Data.Empty using (⊥)
 
 
 
 module Plasmaduck.Data.Empty where
 
-variable
+private variable
     α : Level
     A : Set α
 

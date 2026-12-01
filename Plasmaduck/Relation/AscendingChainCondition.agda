@@ -1,20 +1,20 @@
 open import Level using (Level; _⊔_; Lift; lift; lower) renaming (zero to lzero; suc to lsuc)
 open import Relation.Binary.PropositionalEquality using (_≡_; inspect; [_]) renaming (refl to ≡-refl)
-open import Relation.Binary using (Rel; Decidable; Reflexive; Irreflexive; Transitive; IsStrictPartialOrder)
-open import Relation.Nullary using (¬_; Dec; yes; no)
+open import Relation.Binary using (Rel; Decidable; Irreflexive; Transitive; IsStrictPartialOrder)
+open import Relation.Nullary using (¬_; yes; no)
 open import Function using (_∘_)
 open import Data.Unit using (⊤; tt)
 open import Data.Maybe using (Maybe; just; nothing; Is-just; to-witness; Is-nothing)
 open import Data.Maybe.Relation.Unary.Any using (Any)
-open import Data.Product using (Σ; _×_; _,_; proj₁ ;proj₂)
+open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
-open import Data.Nat using (ℕ; zero; suc; _≤_; _<_; s≤s) renaming (_⊔_ to _⊔ℕ_)
-open import Data.Nat.Properties using (≤-trans; <-≤-trans; ≤-<-trans; <⇒≤; <-irrefl)
+open import Data.Nat using (ℕ; zero; suc; _<_; s≤s) renaming (_⊔_ to _⊔ℕ_)
+open import Data.Nat.Properties using (<-≤-trans; <⇒≤; <-irrefl)
 open import Data.List using (List; _∷_; [])
 
-open import Plasmaduck.Property.Defs using (DecidableProperty; CongruentProperty)
+open import Plasmaduck.Property.Defs using (DecidableProperty)
 open import Plasmaduck.Relation.Equivalence using (≡-isEquivalence)
-open import Plasmaduck.Data.Nat using (n<sn; n≤sn; ⊔≥₂; ⊔≥₁)
+open import Plasmaduck.Data.Nat using (n<sn; ⊔≥₂; ⊔≥₁)
 open import Plasmaduck.Relation.RelationVector using (PairwiseRelationList)
 open import Plasmaduck.Util.Case using (case_of_; inspect-case_of_)
 
@@ -63,7 +63,7 @@ module AscendingChains
     _maybe-≺_ (just x) nothing = Lift _ ⊤
     _maybe-≺_ nothing _ = Lift _ ⊤
 
-    variable
+    private variable
         γ : Level
 
     -- Essentially a (possibly terminating) coinductive generator (though it guaranteed has one element)
@@ -80,7 +80,7 @@ module AscendingChains
         field
             descriptor : AscendingChainDescriptor γ
 
-        open AscendingChainDescriptor descriptor using (Context) public
+        open AscendingChainDescriptor descriptor public using (Context)
         open AscendingChainDescriptor descriptor using (hd; tl; nxt)
         open Data.Maybe using (map; _>>=_)
 
@@ -255,14 +255,14 @@ module DescendingChains
     {ℓ α β : Level} {A : Set ℓ} {_≈_ : Rel A α} {_≻_ : Rel A β}
     (≻-isStrictPartialOrder : IsStrictPartialOrder _≈_ _≻_)
     where
-    open AscendingChains ≻-isStrictPartialOrder using (
+    open AscendingChains ≻-isStrictPartialOrder public using (
         ) renaming (
-            AscendingChainDescriptor to DescendingChainDescriptor;
-            AscendingChain to DescendingChain;
-            AscendingChainIsFinite to DescendingChainIsFinite;
-            AscendingChainLength to DescendingChainLength;
-            AscendingChainCondition to DescendingChainCondition
-        ) public
+        AscendingChainDescriptor to DescendingChainDescriptor;
+        AscendingChain to DescendingChain;
+        AscendingChainIsFinite to DescendingChainIsFinite;
+        AscendingChainLength to DescendingChainLength;
+        AscendingChainCondition to DescendingChainCondition
+        )
 
 open AscendingChains public
 open DescendingChains public
@@ -291,7 +291,6 @@ private
     height (thing-suc' x y) = suc (height x ⊔ℕ height y)
 
     open import Plasmaduck.Relation.RelationVector using (PairwiseRelationList; PairwiseRelationListCons; _++'_; init; cons)
-    open import Plasmaduck.SetoidExperiment.SetoidMachinery using (discrete-setoid)
 
     _~_ : Rel Thing lzero
     _~_ = PairwiseRelationListCons _is-child_
